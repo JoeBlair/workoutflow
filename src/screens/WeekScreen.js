@@ -4,21 +4,21 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
 import { useApp } from '../context/AppContext';
-import { weekSessions, weekIndexFor, weekPhase, GOALS } from '../utils/schedule';
+import { weekSessions, weekIndexFor, weekPhase, daysLabel } from '../utils/schedule';
 import { Masthead, Eyebrow, Card } from '../components/ui';
 import { colors, fonts, sessionColor } from '../theme/colors';
 
 export default function WeekScreen() {
   const navigation = useNavigation();
-  const { goal, startDate, fitnessLevel, recentSessions, streak } = useApp();
+  const { days, startDate, fitnessLevel, recentSessions, streak } = useApp();
 
   const weekIndex = useMemo(
     () => (startDate ? weekIndexFor(startDate, new Date()) : 0),
     [startDate]
   );
   const sessions = useMemo(
-    () => weekSessions(goal, weekIndex, fitnessLevel),
-    [goal, weekIndex, fitnessLevel]
+    () => weekSessions(days, weekIndex, fitnessLevel),
+    [days, weekIndex, fitnessLevel]
   );
   const doneSlots = useMemo(() => {
     const s = new Set();
@@ -36,7 +36,7 @@ export default function WeekScreen() {
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <Eyebrow color={colors.accent}>
-          {GOALS[goal]?.label || 'Your plan'} · Week {weekIndex + 1} · {weekPhase(weekIndex).label}
+          {days ? daysLabel(days) : 'Your plan'} · Week {weekIndex + 1} · {weekPhase(weekIndex).label}
         </Eyebrow>
         <Masthead size={36} style={{ marginTop: 4 }}>
           This week

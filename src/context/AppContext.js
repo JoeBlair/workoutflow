@@ -90,16 +90,20 @@ export function AppProvider({ children }) {
     [phase?.id, refreshDynamic]
   );
 
-  const setGoal = useCallback(async (goal) => {
+  // Save onboarding / profile edits. `days` (1–6 per week) is stored in the
+  // profile `goal` column (kept as a string) so there's no schema migration.
+  const setDays = useCallback(async (days) => {
     try {
-      await api.setGoal(goal);
+      await api.setGoal(String(days));
       setProfile(await api.getProfile());
+      return true;
     } catch (e) {
-      reportError("Couldn't save your goal", e);
+      reportError("Couldn't save your plan", e);
+      return false;
     }
   }, []);
 
-  // Save onboarding / profile edits (goal, fitness level, owned equipment).
+  // Save onboarding / profile edits (days, fitness level, owned equipment).
   const saveProfile = useCallback(async (fields) => {
     try {
       await api.saveProfile(fields);
@@ -122,15 +126,17 @@ export function AppProvider({ children }) {
       recentSessions,
       progress,
       streak,
-      goal: profile?.goal ?? null,
+      // days/week lives in the profile `goal` column as a string; null if unset
+      // or holding a legacy value (e.g. old 'sc'/'running') → forces onboarding.
+      days: /^[1-6]$/.test(String(profile?.goal)) ? parseInt(profile.goal, 10) : null,
       startDate: profile?.startDate ?? null,
       fitnessLevel: profile?.fitnessLevel ?? null,
       ownedEquipment: profile?.ownedEquipment ?? [],
       completeWorkout,
-      setGoal,
+      setDays,
       saveProfile,
     }),
-    [booting, equipment, phase, gap, movements, complexes, recentSessions, progress, streak, profile, completeWorkout, setGoal, saveProfile]
+    [booting, equipment, phase, gap, movements, complexes, recentSessions, progress, streak, profile, completeWorkout, setDays, saveProfile]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

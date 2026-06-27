@@ -32,13 +32,19 @@ function pickCandidate(cands, roll) {
 
 // Pick up to `count` exercises: one per top muscle-deficit group, simplest-first,
 // preferring pattern variety (no three squats), matching today's equipment.
-function pickExercises({ gap, movements, selectedEquip, count, roll = 0, intensity = 1, progress = null }) {
+// `focusGroups` (array of muscle-group names, or null = full body) restricts the
+// session to a region — an Upper day only pulls upper-body movements, etc. The
+// deficit still orders selection WITHIN the region.
+function pickExercises({ gap, movements, selectedEquip, count, roll = 0, intensity = 1, progress = null, focusGroups = null }) {
   const used = new Set();
   const usedPatterns = new Set();
   const chosen = [];
 
+  const region = focusGroups ? new Set(focusGroups) : null;
+  // Full body: deficit-driven (only groups below their floor). Focus day: every
+  // group in the region, deficit-ordered, so it always fills from that region.
   const targets = gap
-    .filter((g) => g.deficitToFloor > 0)
+    .filter((g) => (region ? region.has(g.name) : g.deficitToFloor > 0))
     .sort((a, b) => b.deficitToFloor - a.deficitToFloor);
 
   for (const g of targets) {
@@ -65,9 +71,9 @@ function pickExercises({ gap, movements, selectedEquip, count, roll = 0, intensi
 }
 
 // Build today's workout for an app-chosen format. Returns { format, exercises }.
-function buildWorkout({ format, gap, movements, selectedEquip, roll = 0, intensity = 1, progress = null }) {
+function buildWorkout({ format, gap, movements, selectedEquip, roll = 0, intensity = 1, progress = null, focusGroups = null }) {
   const count = exerciseCount(format);
-  const exercises = pickExercises({ gap, movements, selectedEquip, count, roll, intensity, progress });
+  const exercises = pickExercises({ gap, movements, selectedEquip, count, roll, intensity, progress, focusGroups });
   return { format, exercises };
 }
 

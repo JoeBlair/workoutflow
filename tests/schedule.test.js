@@ -1,39 +1,62 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { GOALS, LEVELS, weekSessions, weekIndexFor, mondayOf, weekPhase } = require('../src/utils/schedule');
+const {
+  LEVELS,
+  SPLITS,
+  FOCUS_GROUPS,
+  clampDays,
+  weekSessions,
+  weekIndexFor,
+  mondayOf,
+  weekPhase,
+} = require('../src/utils/schedule');
 
 function ymd(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-test('a week is workouts only — right count, no runs', () => {
-  const counts = (goal) => {
-    const s = weekSessions(goal, 0);
-    return {
-      workout: s.filter((x) => x.kind === 'workout').length,
-      run: s.filter((x) => x.kind === 'run').length,
-    };
-  };
-  assert.deepEqual(counts('strength'), { workout: 5, run: 0 });
-  assert.deepEqual(counts('sc'), { workout: 3, run: 0 });
+test('a week has one workout per chosen day, all workouts', () => {
+  for (let d = 1; d <= 6; d++) {
+    const s = weekSessions(d, 0);
+    assert.equal(s.length, d);
+    assert.ok(s.every((x) => x.kind === 'workout'));
+  }
 });
 
-test('sessions are labelled by format · focus, with stable ids', () => {
-  const s = weekSessions('sc', 0);
-  const wo = s.find((x) => x.kind === 'workout');
+test('days clamp to 1–6; invalid falls back to 3', () => {
+  assert.equal(clampDays(0), 1);
+  assert.equal(clampDays(9), 6);
+  assert.equal(clampDays('sc'), 3); // legacy goal value → default
+  assert.equal(weekSessions('running', 0).length, 3);
+});
+
+test('split is smart: full body on low counts, lower/upper as days rise', () => {
+  assert.deepEqual(SPLITS[1], ['Full body']);
+  assert.deepEqual(SPLITS[3], ['Full body', 'Lower body', 'Upper body']);
+  assert.deepEqual(SPLITS[4], ['Lower body', 'Upper body', 'Lower body', 'Upper body']);
+  const focuses = weekSessions(3, 0).map((s) => s.focus);
+  assert.deepEqual(focuses, ['Full body', 'Lower body', 'Upper body']);
+});
+
+test('each session carries the muscle region for its focus', () => {
+  const s = weekSessions(3, 0);
+  const full = s.find((x) => x.focus === 'Full body');
+  const lower = s.find((x) => x.focus === 'Lower body');
+  assert.equal(full.focusGroups, null); // full body = no restriction
+  assert.deepEqual(lower.focusGroups, FOCUS_GROUPS['Lower body']);
+  assert.ok(lower.focusGroups.includes('quads'));
+  assert.ok(!lower.focusGroups.includes('chest'));
+});
+
+test('sessions are labelled by format · focus, with stable week-scoped ids', () => {
+  const wo = weekSessions(3, 0)[0];
   assert.ok(/^(AMRAP|EMOM|TABATA) · /.test(wo.label));
   assert.ok(wo.id.startsWith('w0-'));
-  assert.ok(s.every((x) => x.kind === 'workout'));
+  assert.notEqual(weekSessions(3, 0)[0].id, weekSessions(3, 1)[0].id);
 });
 
-test('workout formats rotate week to week (variety pre-periodisation)', () => {
-  const f0 = weekSessions('sc', 0).find((x) => x.kind === 'workout').format;
-  const f1 = weekSessions('sc', 1).find((x) => x.kind === 'workout').format;
-  assert.notEqual(f0, f1);
-});
-
-test('session ids are week-scoped (so completions do not bleed across weeks)', () => {
-  assert.notEqual(weekSessions('sc', 0)[0].id, weekSessions('sc', 1)[0].id);
+test('workout formats rotate week to week (variety)', () => {
+  assert.notEqual(weekSessions(3, 0)[0].format, weekSessions(3, 1)[0].format);
 });
 
 test('weekIndexFor counts weeks from the plan start', () => {
@@ -51,30 +74,26 @@ test('weeks 4 and 8 deload; build weeks ramp; block progresses', () => {
   assert.equal(weekPhase(3).type, 'deload');
   assert.equal(weekPhase(7).type, 'deload');
   assert.equal(weekPhase(0).type, 'build');
-  // build ramps within a meso, deload pulls back
   assert.ok(weekPhase(2).intensity > weekPhase(0).intensity);
   assert.ok(weekPhase(3).intensity < weekPhase(2).intensity);
-  // second mesocycle peak is harder than the first
   assert.ok(weekPhase(6).intensity > weekPhase(2).intensity);
 });
 
 test('workout rep targets scale with the week intensity', () => {
-  const w0 = weekSessions('sc', 0).find((s) => s.kind === 'workout');
-  const w2 = weekSessions('sc', 2).find((s) => s.kind === 'workout');
-  assert.ok(w2.intensity > w0.intensity);
+  assert.ok(weekSessions(3, 2)[0].intensity > weekSessions(3, 0)[0].intensity);
 });
 
 // ── fitness level (onboarding personalisation) ──
 test('fitness level scales workout targets: new < returning < strong', () => {
-  const at = (level) => weekSessions('sc', 0, level).find((s) => s.kind === 'workout').intensity;
+  const at = (level) => weekSessions(3, 0, level)[0].intensity;
   assert.ok(at('new') < at('returning'));
   assert.ok(at('returning') < at('strong'));
 });
 
 test('unknown / missing level falls back to returning (scalar 1)', () => {
-  const base = weekSessions('sc', 0, 'returning')[0].intensity;
-  assert.equal(weekSessions('sc', 0)[0].intensity, base);
-  assert.equal(weekSessions('sc', 0, 'bogus')[0].intensity, base);
+  const base = weekSessions(3, 0, 'returning')[0].intensity;
+  assert.equal(weekSessions(3, 0)[0].intensity, base);
+  assert.equal(weekSessions(3, 0, 'bogus')[0].intensity, base);
 });
 
 test('LEVELS expose three ascending options with scalars', () => {
@@ -82,4 +101,3 @@ test('LEVELS expose three ascending options with scalars', () => {
   assert.deepEqual(LEVELS.map((l) => l.key), ['new', 'returning', 'strong']);
   assert.ok(LEVELS[0].scalar < LEVELS[2].scalar);
 });
-

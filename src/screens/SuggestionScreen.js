@@ -35,7 +35,16 @@ export default function SuggestionScreen() {
   const format = session?.format || fallback;
 
   const workout = useMemo(
-    () => buildWorkout({ format, gap, movements, selectedEquip, intensity: session?.intensity ?? 1, progress }),
+    () =>
+      buildWorkout({
+        format,
+        gap,
+        movements,
+        selectedEquip,
+        intensity: session?.intensity ?? 1,
+        progress,
+        focusGroups: session?.focusGroups ?? null,
+      }),
     [format, gap, movements, selectedEquip, session, progress]
   );
 

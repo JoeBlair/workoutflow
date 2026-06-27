@@ -20,9 +20,10 @@ export default function AboutScreen() {
         <Text style={styles.tag}>20 minutes. Every day. No fuss.</Text>
 
         <Text style={styles.body}>
-          A coach in your pocket: pick a goal, and the app builds your week — strength,
-          conditioning and running — then tells you exactly what to do each session. It
-          adapts to how hard things feel, so it stays the right amount of challenging.
+          A coach in your pocket: pick how many days a week you can train, and the app
+          builds a balanced week — full body, upper and lower — then tells you exactly
+          what to do each session. It adapts to how hard things feel, so it stays the
+          right amount of challenging.
         </Text>
 
         <Rule style={{ marginVertical: 24 }} />

@@ -5,9 +5,9 @@ import { useNavigation } from '@react-navigation/native';
 import * as Haptics from 'expo-haptics';
 
 import { useApp } from '../context/AppContext';
-import { GOALS, LEVELS } from '../utils/schedule';
+import { LEVELS } from '../utils/schedule';
 import { getReminder, setReminder } from '../utils/reminders';
-import { Masthead, Eyebrow, Card, Button } from '../components/ui';
+import { Masthead, Eyebrow, DaysPicker } from '../components/ui';
 import { colors, fonts } from '../theme/colors';
 
 const REMINDER_TIMES = [
@@ -21,7 +21,7 @@ const hhmm = (h) => `${String(h).padStart(2, '0')}:00`;
 
 export default function ProfileScreen() {
   const navigation = useNavigation();
-  const { goal, fitnessLevel, ownedEquipment, equipment, saveProfile } = useApp();
+  const { days, fitnessLevel, ownedEquipment, equipment, saveProfile, setDays } = useApp();
 
   const equipCats = useMemo(() => {
     const seen = new Set();
@@ -83,17 +83,9 @@ export default function ProfileScreen() {
           You
         </Masthead>
 
-        {/* Goal */}
-        <Text style={styles.section}>GOAL</Text>
-        <Card style={styles.goalCard}>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.goalTitle}>{GOALS[goal]?.label || 'Not set'}</Text>
-            <Text style={styles.goalBlurb}>{GOALS[goal]?.blurb || ''}</Text>
-          </View>
-          <Pressable onPress={() => navigation.navigate('Goal')} hitSlop={8}>
-            <Text style={styles.change}>Change</Text>
-          </Pressable>
-        </Card>
+        {/* Days per week */}
+        <Text style={styles.section}>DAYS A WEEK</Text>
+        <DaysPicker value={days} onChange={(d) => setDays(d)} />
 
         {/* Fitness level */}
         <Text style={styles.section}>FITNESS LEVEL</Text>
@@ -153,14 +145,7 @@ export default function ProfileScreen() {
           </View>
         )}
 
-        <Button
-          title="Change my plan"
-          kind="ghost"
-          onPress={() => navigation.navigate('Goal')}
-          style={{ marginTop: 28 }}
-        />
-
-        <Pressable onPress={() => navigation.navigate('About')} style={styles.aboutRow}>
+        <Pressable onPress={() => navigation.navigate('About')} style={[styles.aboutRow, { marginTop: 28 }]}>
           <Text style={styles.aboutText}>About WorkoutFlow</Text>
           <Text style={styles.aboutChevron}>›</Text>
         </Pressable>

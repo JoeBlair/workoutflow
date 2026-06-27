@@ -1,6 +1,29 @@
 import React from 'react';
 import { Text, View, Pressable, StyleSheet } from 'react-native';
 import { colors, fonts } from '../theme/colors';
+import { DAY_OPTIONS, SPLITS } from '../utils/schedule';
+
+const abbr = (f) => f.replace(' body', '');
+
+// 1–6 days/week selector with a live preview of that week's split.
+export function DaysPicker({ value, onChange }) {
+  const split = SPLITS[value] || [];
+  return (
+    <View>
+      <View style={styles.daysRow}>
+        {DAY_OPTIONS.map((d) => {
+          const on = value === d;
+          return (
+            <Pressable key={d} onPress={() => onChange(d)} style={[styles.dayPill, on && styles.dayPillOn]}>
+              <Text style={[styles.dayPillText, on && styles.dayPillTextOn]}>{d}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      {value ? <Text style={styles.daysSplit}>{split.map(abbr).join('  ·  ')}</Text> : null}
+    </View>
+  );
+}
 
 // Quiet headline.
 export function Masthead({ children, style, size = 30 }) {
@@ -76,6 +99,21 @@ const styles = StyleSheet.create({
   dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.line },
   dotOn: { width: 22, backgroundColor: colors.accent },
   dotDone: { backgroundColor: colors.accent },
+  daysRow: { flexDirection: 'row', gap: 8 },
+  dayPill: {
+    flex: 1,
+    aspectRatio: 1,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: colors.line,
+    backgroundColor: colors.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  dayPillOn: { borderColor: colors.ink, backgroundColor: colors.accentSoft },
+  dayPillText: { fontSize: 20, fontWeight: fonts.weightBlack, color: colors.muted },
+  dayPillTextOn: { color: colors.ink },
+  daysSplit: { marginTop: 12, fontSize: 13, color: colors.muted, fontWeight: fonts.weightBold, letterSpacing: 0.3 },
   eyebrow: {
     fontSize: 11.5,
     fontWeight: fonts.weightMed,

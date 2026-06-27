@@ -75,6 +75,30 @@ test('targets + units come from the movement (time vs reps)', () => {
   assert.equal(quad.target, 12);
 });
 
+test('focusGroups restricts the session to that muscle region', () => {
+  // Lower-body day: only quads/core are in the region here → never picks upper moves.
+  const lower = buildWorkout({
+    format: 'amrap',
+    gap,
+    movements,
+    selectedEquip: new Set(['kettlebell', 'dumbbell']),
+    focusGroups: ['quads', 'hamstrings', 'glutes', 'calves', 'core'],
+  });
+  for (const x of lower.exercises) {
+    assert.ok(['quads', 'core'].includes(x.targetGroup), `unexpected ${x.targetGroup}`);
+  }
+  // Upper-body day: never picks quads.
+  const upper = buildWorkout({
+    format: 'amrap',
+    gap,
+    movements,
+    selectedEquip: new Set(['kettlebell', 'dumbbell']),
+    focusGroups: ['chest', 'back', 'shoulders', 'grip', 'core'],
+  });
+  assert.ok(upper.exercises.every((x) => x.targetGroup !== 'quads'));
+  assert.ok(upper.exercises.some((x) => ['shoulders', 'back', 'chest', 'core'].includes(x.targetGroup)));
+});
+
 test('no equipment → bodyweight only', () => {
   const w = buildWorkout({ format: 'amrap', gap, movements, selectedEquip: new Set() });
   for (const x of w.exercises) assert.equal(x.movement.category, 'bodyweight');

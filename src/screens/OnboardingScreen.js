@@ -4,19 +4,18 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 
 import { useApp } from '../context/AppContext';
-import { GOAL_LIST, LEVELS } from '../utils/schedule';
-import { Masthead, Eyebrow, Button, Dots } from '../components/ui';
+import { LEVELS } from '../utils/schedule';
+import { Masthead, Eyebrow, Button, Dots, DaysPicker } from '../components/ui';
 import { colors, fonts } from '../theme/colors';
 
-// First-run personalisation. Three quick steps — goal, fitness level, the kit you
-// own — then we build a plan fitted to you. Also reused (single steps) from the
-// Profile tab via the `only` route param.
-const STEPS = ['goal', 'level', 'equipment'];
+// First-run personalisation. Three quick steps — days/week, fitness level, the kit
+// you own — then we build a plan fitted to you.
+const STEPS = ['days', 'level', 'equipment'];
 
 export default function OnboardingScreen() {
-  const { saveProfile, equipment, goal, fitnessLevel, ownedEquipment } = useApp();
+  const { saveProfile, equipment, days, fitnessLevel, ownedEquipment } = useApp();
   const [step, setStep] = useState(0);
-  const [pickGoal, setPickGoal] = useState(goal || null);
+  const [pickDays, setPickDays] = useState(days || 3);
   const [pickLevel, setPickLevel] = useState(fitnessLevel || 'returning');
   const [owned, setOwned] = useState(() => new Set(ownedEquipment || []));
   const [saving, setSaving] = useState(false);
@@ -52,15 +51,15 @@ export default function OnboardingScreen() {
   const finish = async () => {
     setSaving(true);
     await saveProfile({
-      goal: pickGoal,
+      goal: String(pickDays), // days/week stored in the profile goal column
       fitnessLevel: pickLevel,
       ownedEquipment: [...owned],
     });
-    // No navigation needed — the root gate swaps to the tabs once goal is set.
+    // No navigation needed — the root gate swaps to the tabs once days is set.
   };
 
   const which = STEPS[step];
-  const canNext = which === 'goal' ? !!pickGoal : which === 'level' ? !!pickLevel : true;
+  const canNext = which === 'days' ? !!pickDays : which === 'level' ? !!pickLevel : true;
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -74,23 +73,17 @@ export default function OnboardingScreen() {
       </View>
 
       <ScrollView contentContainerStyle={styles.scroll}>
-        {which === 'goal' && (
+        {which === 'days' && (
           <>
-            <Eyebrow color={colors.accent}>Step 1 · Your goal</Eyebrow>
+            <Eyebrow color={colors.accent}>Step 1 · Your week</Eyebrow>
             <Masthead size={34} style={styles.title}>
-              What are you training for?
+              How many days a week?
             </Masthead>
-            <Text style={styles.sub}>This sets your weekly mix of workouts and runs.</Text>
-            <View style={styles.list}>
-              {GOAL_LIST.map((g) => {
-                const on = pickGoal === g.key;
-                return (
-                  <Pressable key={g.key} onPress={() => setPickGoal(g.key)} style={[styles.card, on && styles.cardOn]}>
-                    <Text style={[styles.cardTitle, on && { color: colors.accent }]}>{g.label}</Text>
-                    <Text style={styles.cardBlurb}>{g.blurb}</Text>
-                  </Pressable>
-                );
-              })}
+            <Text style={styles.sub}>
+              We&apos;ll balance the week for you — full body, upper and lower — for whatever you pick.
+            </Text>
+            <View style={{ marginTop: 24 }}>
+              <DaysPicker value={pickDays} onChange={setPickDays} />
             </View>
           </>
         )}

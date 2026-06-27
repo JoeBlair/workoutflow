@@ -4,13 +4,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
 import { useApp } from '../context/AppContext';
-import { weekSessions, weekIndexFor, weekPhase, BLOCK_WEEKS, GOALS } from '../utils/schedule';
+import { weekSessions, weekIndexFor, weekPhase, BLOCK_WEEKS, daysLabel } from '../utils/schedule';
 import { Masthead, Eyebrow, Card, Button } from '../components/ui';
 import { colors, fonts, sessionColor } from '../theme/colors';
 
 export default function PlanScreen() {
   const navigation = useNavigation();
-  const { goal, startDate, fitnessLevel, recentSessions } = useApp();
+  const { days, startDate, fitnessLevel, recentSessions } = useApp();
   const currentWeek = useMemo(
     () => (startDate ? weekIndexFor(startDate, new Date()) : 0),
     [startDate]
@@ -26,14 +26,14 @@ export default function PlanScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scroll}>
-        <Eyebrow color={colors.accent}>{GOALS[goal]?.label || 'Your plan'} · 8-week block</Eyebrow>
+        <Eyebrow color={colors.accent}>{days ? daysLabel(days) : 'Your plan'} · 8-week block</Eyebrow>
         <Masthead size={36} style={{ marginTop: 4 }}>
           The plan
         </Masthead>
 
         <View style={styles.list}>
           {Array.from({ length: BLOCK_WEEKS }, (_, i) => {
-            const sessions = weekSessions(goal, i, fitnessLevel);
+            const sessions = weekSessions(days, i, fitnessLevel);
             const done = sessions.filter((s) => doneSlots.has(s.id)).length;
             const isCurrent = i === currentWeek;
             const isOpen = open === i;

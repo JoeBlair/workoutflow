@@ -6,23 +6,33 @@
 
 const FORMATS = ['amrap', 'emom', 'tabata'];
 
-// Per-goal weekly composition: one workout per focus.
-const GOALS = {
-  sc: {
-    key: 'sc',
-    label: 'Strength & conditioning',
-    blurb: '3 workouts a week.',
-    workoutFocuses: ['Full body', 'Lower body', 'Upper body'],
-  },
-  strength: {
-    key: 'strength',
-    label: 'Strength',
-    blurb: '5 workouts a week.',
-    workoutFocuses: ['Lower body', 'Upper body', 'Full body', 'Lower body', 'Upper body'],
-  },
+const DAY_OPTIONS = [1, 2, 3, 4, 5, 6];
+const DAYS_MIN = 1;
+const DAYS_MAX = 6;
+const clampDays = (d) => {
+  const n = parseInt(d, 10);
+  return Math.min(DAYS_MAX, Math.max(DAYS_MIN, Number.isNaN(n) ? 3 : n));
+};
+const daysLabel = (d) => `${d} ${d === 1 ? 'day' : 'days'} a week`;
+
+// Smart split: full body on low day-counts, shifting to Lower/Upper as days rise.
+// One workout per entry; balanced muscle frequency + recovery for each count.
+const SPLITS = {
+  1: ['Full body'],
+  2: ['Full body', 'Full body'],
+  3: ['Full body', 'Lower body', 'Upper body'],
+  4: ['Lower body', 'Upper body', 'Lower body', 'Upper body'],
+  5: ['Lower body', 'Upper body', 'Full body', 'Lower body', 'Upper body'],
+  6: ['Lower body', 'Upper body', 'Full body', 'Lower body', 'Upper body', 'Full body'],
 };
 
-const GOAL_LIST = [GOALS.sc, GOALS.strength];
+// Which muscle groups a focus draws from (null = all). Core sits in both halves.
+const FOCUS_GROUPS = {
+  'Full body': null,
+  'Upper body': ['chest', 'back', 'shoulders', 'grip', 'core'],
+  'Lower body': ['quads', 'hamstrings', 'glutes', 'calves', 'core'],
+};
+
 const BLOCK_WEEKS = 8;
 
 // Fitness level (from onboarding) sets a baseline rep-target scalar layered on top
@@ -65,30 +75,36 @@ function weekIndexFor(startISO, today = new Date()) {
   return Math.max(0, Math.floor(diff / 7));
 }
 
-// The labelled sessions for a given plan week. Deterministic for goal+weekIndex.
-// `level` (onboarding fitness level) scales workout rep targets to the person.
-function weekSessions(goal, weekIndex, level = 'returning') {
-  const g = GOALS[goal] || GOALS.sc;
+// The week's workouts for a given days-per-week count. Deterministic for
+// days+weekIndex. `level` (onboarding fitness level) scales rep targets; each
+// session carries the muscle region its focus draws from (for the suggester).
+function weekSessions(days, weekIndex, level = 'returning') {
+  const n = clampDays(days);
+  const focuses = SPLITS[n] || SPLITS[3];
   const ph = weekPhase(weekIndex);
   const scalar = levelScalar(level);
-  const sessions = [];
-  g.workoutFocuses.forEach((focus, k) => {
+  return focuses.map((focus, k) => {
     const format = FORMATS[(k + weekIndex) % FORMATS.length]; // rotates week to week
-    sessions.push({
+    return {
       id: `w${weekIndex}-wo${k}`,
       kind: 'workout',
       format,
       focus,
+      focusGroups: FOCUS_GROUPS[focus] || null,
       intensity: Math.round(ph.intensity * scalar * 100) / 100, // periodisation × level
       label: `${format.toUpperCase()} · ${focus}`,
-    });
+    };
   });
-  return sessions;
 }
 
 module.exports = {
-  GOALS,
-  GOAL_LIST,
+  DAY_OPTIONS,
+  DAYS_MIN,
+  DAYS_MAX,
+  clampDays,
+  daysLabel,
+  SPLITS,
+  FOCUS_GROUPS,
   LEVELS,
   LEVEL_SCALAR,
   levelScalar,
