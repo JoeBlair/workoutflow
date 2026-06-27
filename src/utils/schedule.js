@@ -1,44 +1,28 @@
-// Pure weekly scheduler. A week is a LIST of focus-labelled sessions you do in any
-// order (no calendar dates) — workouts (AMRAP/EMOM/TABATA × a focus) and runs
-// (easy/long/speed/tempo). Formats rotate week to week for light variety; real
-// periodisation (volume/intensity ramp + deload) is the next pass.
-// No imports; CommonJS for `node --test`.
+// Pure weekly scheduler. A week is a LIST of focus-labelled workouts you do in any
+// order (no calendar dates) — AMRAP/EMOM/TABATA × a focus. Formats rotate week to
+// week for light variety; periodisation (volume/intensity ramp + deload) scales
+// targets across the 8-week block. No running/cardio — the formats ARE the
+// conditioning. No imports; CommonJS for `node --test`.
 
 const FORMATS = ['amrap', 'emom', 'tabata'];
 
-const RUN_LABEL = {
-  easy: 'Easy run',
-  long: 'Long run',
-  speed: 'Speed session',
-  tempo: 'Tempo run',
-};
-
-// Per-goal weekly composition: workout focuses (one session each) + run types.
+// Per-goal weekly composition: one workout per focus.
 const GOALS = {
-  running: {
-    key: 'running',
-    label: 'Improve running',
-    blurb: '4 runs + 2 workouts a week.',
-    workoutFocuses: ['Full body', 'Core'],
-    runs: ['long', 'speed', 'tempo', 'easy'],
-  },
   sc: {
     key: 'sc',
     label: 'Strength & conditioning',
-    blurb: '3 workouts + 3 runs a week.',
+    blurb: '3 workouts a week.',
     workoutFocuses: ['Full body', 'Lower body', 'Upper body'],
-    runs: ['long', 'speed', 'easy'],
   },
   strength: {
     key: 'strength',
     label: 'Strength',
-    blurb: '5 workouts + 1 run a week.',
+    blurb: '5 workouts a week.',
     workoutFocuses: ['Lower body', 'Upper body', 'Full body', 'Lower body', 'Upper body'],
-    runs: ['easy'],
   },
 };
 
-const GOAL_LIST = [GOALS.running, GOALS.sc, GOALS.strength];
+const GOAL_LIST = [GOALS.sc, GOALS.strength];
 const BLOCK_WEEKS = 8;
 
 // Fitness level (from onboarding) sets a baseline rep-target scalar layered on top
@@ -99,15 +83,6 @@ function weekSessions(goal, weekIndex, level = 'returning') {
       label: `${format.toUpperCase()} · ${focus}`,
     });
   });
-  g.runs.forEach((rt, k) => {
-    // No prescribed time/distance — runs are person-dependent; just the type.
-    sessions.push({
-      id: `w${weekIndex}-run${k}`,
-      kind: 'run',
-      runType: rt,
-      label: RUN_LABEL[rt] || 'Run',
-    });
-  });
   return sessions;
 }
 
@@ -118,7 +93,6 @@ module.exports = {
   LEVEL_SCALAR,
   levelScalar,
   BLOCK_WEEKS,
-  RUN_LABEL,
   addDays,
   mondayOf,
   weekIndexFor,

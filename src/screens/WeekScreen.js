@@ -1,18 +1,16 @@
-import React, { useMemo, useState } from 'react';
-import { View, Text, ScrollView, Pressable, StyleSheet, Alert, Modal } from 'react-native';
+import React, { useMemo } from 'react';
+import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
 import { useApp } from '../context/AppContext';
 import { weekSessions, weekIndexFor, weekPhase, GOALS } from '../utils/schedule';
 import { Masthead, Eyebrow, Card } from '../components/ui';
-import Celebration from '../components/Celebration';
 import { colors, fonts, sessionColor } from '../theme/colors';
 
 export default function WeekScreen() {
   const navigation = useNavigation();
-  const { goal, startDate, fitnessLevel, recentSessions, streak, completeRun } = useApp();
-  const [celebrate, setCelebrate] = useState(false);
+  const { goal, startDate, fitnessLevel, recentSessions, streak } = useApp();
 
   const weekIndex = useMemo(
     () => (startDate ? weekIndexFor(startDate, new Date()) : 0),
@@ -31,20 +29,7 @@ export default function WeekScreen() {
 
   const act = (session) => {
     if (doneSlots.has(session.id)) return;
-    if (session.kind === 'workout') {
-      navigation.navigate('Equipment', { session });
-    } else {
-      Alert.alert(session.label, 'Mark this run as done?', [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Done',
-          onPress: async () => {
-            const ok = await completeRun(session.id, null);
-            if (ok) setCelebrate(true);
-          },
-        },
-      ]);
-    }
+    navigation.navigate('Equipment', { session });
   };
 
   return (
@@ -73,8 +58,7 @@ export default function WeekScreen() {
         <View style={styles.list}>
           {sessions.map((s) => {
             const done = doneSlots.has(s.id);
-            const isRun = s.kind === 'run';
-            const tone = sessionColor(isRun ? 'run' : s.format);
+            const tone = sessionColor(s.format);
             return (
               <Pressable
                 key={s.id}
@@ -84,13 +68,10 @@ export default function WeekScreen() {
               >
                 <View style={[styles.accentBar, { backgroundColor: tone.main }]} />
                 <View style={[styles.kind, { backgroundColor: tone.soft }]}>
-                  <Text style={[styles.kindText, { color: tone.main }]}>
-                    {isRun ? 'RUN' : s.format.toUpperCase()}
-                  </Text>
+                  <Text style={[styles.kindText, { color: tone.main }]}>{s.format.toUpperCase()}</Text>
                 </View>
                 <View style={styles.labelCol}>
                   <Text style={[styles.label, done && styles.labelDone]}>{s.label}</Text>
-                  {s.detail ? <Text style={styles.detail}>{s.detail}</Text> : null}
                 </View>
                 <View style={[styles.status, done && { backgroundColor: colors.success, borderColor: colors.success }]}>
                   {done ? <Text style={styles.tick}>✓</Text> : null}
@@ -100,10 +81,6 @@ export default function WeekScreen() {
           })}
         </View>
       </ScrollView>
-
-      <Modal visible={celebrate} animationType="fade" onRequestClose={() => setCelebrate(false)}>
-        <Celebration character="run" onDone={() => setCelebrate(false)} />
-      </Modal>
     </SafeAreaView>
   );
 }

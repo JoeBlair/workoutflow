@@ -3,15 +3,11 @@ import { View, Text, Image, Pressable, Animated, StyleSheet } from 'react-native
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fonts } from '../theme/colors';
 
-const CHARS = {
-  strong: require('../../assets/char-strong.png'),
-  run: require('../../assets/char-run.png'),
-};
+const STRONG = require('../../assets/char-strong.png');
 
-// Headline + line. Runs are just "done" (no effort scale); workouts key the line
-// to RPE — tying the moment to the progression engine (easy day → targets rise).
-function message(rpe, character) {
-  if (character === 'run') return ['RUN DONE', 'Logged. Out and back — nice one.'];
+// Headline + line keyed to how hard it felt — ties the moment to the RPE that
+// drives progression (an easy day tells you targets will rise).
+function message(rpe) {
   if (rpe == null) return ['DONE', 'Another one banked.'];
   if (rpe >= 9) return ['BRUTAL', 'You emptied the tank. Respect.'];
   if (rpe >= 7) return ['STRONG WORK', "That's another one in the bank."];
@@ -22,8 +18,8 @@ function message(rpe, character) {
 const DOTS = 16;
 const AUTO_MS = 2200;
 
-export default function Celebration({ rpe, character = 'strong', onDone }) {
-  const [title, line] = message(rpe, character);
+export default function Celebration({ rpe, onDone }) {
+  const [title, line] = message(rpe);
 
   const enter = useRef(new Animated.Value(0)).current; // character/text
   const burst = useRef(new Animated.Value(0)).current; // confetti
@@ -86,7 +82,7 @@ export default function Celebration({ rpe, character = 'strong', onDone }) {
           </View>
 
           <Animated.View style={[styles.charWrap, charStyle]}>
-            <Image source={CHARS[character] || CHARS.strong} style={styles.char} resizeMode="contain" />
+            <Image source={STRONG} style={styles.char} resizeMode="contain" />
           </Animated.View>
 
           <Animated.View style={{ opacity: enter, alignItems: 'center' }}>

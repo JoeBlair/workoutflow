@@ -111,20 +111,6 @@ export function AppProvider({ children }) {
     }
   }, []);
 
-  const completeRun = useCallback(
-    async (minutes) => {
-      try {
-        await api.completeRun(minutes);
-        await refreshDynamic();
-        return true;
-      } catch (e) {
-        reportError("Couldn't log your run", e);
-        return false;
-      }
-    },
-    [refreshDynamic]
-  );
-
   const value = useMemo(
     () => ({
       booting,
@@ -141,11 +127,10 @@ export function AppProvider({ children }) {
       fitnessLevel: profile?.fitnessLevel ?? null,
       ownedEquipment: profile?.ownedEquipment ?? [],
       completeWorkout,
-      completeRun,
       setGoal,
       saveProfile,
     }),
-    [booting, equipment, phase, gap, movements, complexes, recentSessions, progress, streak, profile, completeWorkout, completeRun, setGoal, saveProfile]
+    [booting, equipment, phase, gap, movements, complexes, recentSessions, progress, streak, profile, completeWorkout, setGoal, saveProfile]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

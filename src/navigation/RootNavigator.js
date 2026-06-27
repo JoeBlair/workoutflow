@@ -5,6 +5,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { useApp } from '../context/AppContext';
+import { GOALS } from '../utils/schedule';
 import GoalScreen from '../screens/GoalScreen';
 import OnboardingScreen from '../screens/OnboardingScreen';
 import WeekScreen from '../screens/WeekScreen';
@@ -64,9 +65,13 @@ export default function RootNavigator() {
 
   if (booting) return <Splash />;
 
+  // Treat a missing OR no-longer-existing goal (e.g. a saved 'running' after the
+  // running plan was removed) as needing onboarding, so it prompts a clean re-pick.
+  const needsOnboarding = !goal || !GOALS[goal];
+
   return (
     <NavigationContainer>
-      {!goal ? (
+      {needsOnboarding ? (
         <OnboardingScreen />
       ) : (
         <Stack.Navigator>

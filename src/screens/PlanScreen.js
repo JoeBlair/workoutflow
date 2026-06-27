@@ -51,16 +51,12 @@ export default function PlanScreen() {
                 {isOpen && (
                   <View style={styles.detail}>
                     {sessions.map((s) => {
-                      const isRun = s.kind === 'run';
                       const sdone = doneSlots.has(s.id);
-                      const tone = sessionColor(isRun ? 'run' : s.format);
+                      const tone = sessionColor(s.format);
                       return (
                         <View key={s.id} style={styles.detailRow}>
                           <View style={[styles.dot, { backgroundColor: tone.main }]} />
-                          <Text style={[styles.detailLabel, sdone && styles.detailDone]}>
-                            {s.label}
-                            {s.detail ? `  ·  ${s.detail}` : ''}
-                          </Text>
+                          <Text style={[styles.detailLabel, sdone && styles.detailDone]}>{s.label}</Text>
                           {sdone && <Text style={[styles.detailTick, { color: colors.success }]}>✓</Text>}
                         </View>
                       );

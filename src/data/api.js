@@ -74,19 +74,6 @@ export async function saveProfile({ goal, fitnessLevel, ownedEquipment }) {
   );
 }
 
-// Log a completed run (keeps the streak, ticks a plan run session).
-export async function completeRun(planSlot = null, durationMinutes = null) {
-  const db = await getDb();
-  await db.runAsync(
-    'INSERT INTO workout_sessions (date, session_type, duration_minutes, plan_slot, completed_at) VALUES (?, ?, ?, ?, ?)',
-    dayKey(new Date()),
-    'run',
-    durationMinutes,
-    planSlot,
-    new Date().toISOString()
-  );
-}
-
 export async function ensureBootstrap() {
   const db = await getDb();
   const eq = await db.getFirstAsync('SELECT id FROM equipment LIMIT 1');
