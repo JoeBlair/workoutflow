@@ -25,6 +25,10 @@ export default function AboutScreen() {
           what to do each session. It adapts to how hard things feel, so it stays the
           right amount of challenging.
         </Text>
+        <Text style={styles.body}>
+          It builds muscle, conditioning and everyday strength through reps and effort —
+          there&apos;s no weight to log and no numbers to chase.
+        </Text>
 
         <Rule style={{ marginVertical: 24 }} />
 
