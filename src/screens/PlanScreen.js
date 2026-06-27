@@ -61,7 +61,7 @@ export default function PlanScreen() {
                             {s.label}
                             {s.detail ? `  ·  ${s.detail}` : ''}
                           </Text>
-                          {sdone && <Text style={[styles.detailTick, { color: tone.main }]}>✓</Text>}
+                          {sdone && <Text style={[styles.detailTick, { color: colors.success }]}>✓</Text>}
                         </View>
                       );
                     })}

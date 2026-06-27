@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   btn: { paddingVertical: 17, borderRadius: 16, alignItems: 'center' },
-  btnPrimary: { backgroundColor: colors.ink },
+  btnPrimary: { backgroundColor: colors.sage },
   btnGhost: { backgroundColor: 'transparent', borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
   btnText: { fontSize: 14, fontWeight: fonts.weightBold, letterSpacing: 0.4 },
   btnTextPrimary: { color: colors.white },

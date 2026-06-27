@@ -97,18 +97,18 @@ export default function DialLogger({
           <Circle cx={CX} cy={CY} r={R} stroke={colors.line} strokeWidth={STROKE} fill="none" />
           {/* Progress */}
           {full ? (
-            <Circle cx={CX} cy={CY} r={R} stroke={colors.accent} strokeWidth={STROKE} fill="none" />
+            <Circle cx={CX} cy={CY} r={R} stroke={colors.sage} strokeWidth={STROKE} fill="none" />
           ) : value > min ? (
             <Path
               d={describeArc(R, 0, curDeg)}
-              stroke={colors.accent}
+              stroke={colors.sage}
               strokeWidth={STROKE}
               strokeLinecap="round"
               fill="none"
             />
           ) : null}
           {!readOnly && (
-            <Circle cx={knob.x} cy={knob.y} r={13} fill={colors.accent} stroke={colors.bg} strokeWidth={4} />
+            <Circle cx={knob.x} cy={knob.y} r={13} fill={colors.sage} stroke={colors.bg} strokeWidth={4} />
           )}
         </Svg>
 

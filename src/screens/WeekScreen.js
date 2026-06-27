@@ -84,7 +84,7 @@ export default function WeekScreen() {
                   <Text style={[styles.label, done && styles.labelDone]}>{s.label}</Text>
                   {s.detail ? <Text style={styles.detail}>{s.detail}</Text> : null}
                 </View>
-                <View style={[styles.status, done && { backgroundColor: tone.main, borderColor: tone.main }]}>
+                <View style={[styles.status, done && { backgroundColor: colors.success, borderColor: colors.success }]}>
                   {done ? <Text style={styles.tick}>✓</Text> : null}
                 </View>
               </Pressable>

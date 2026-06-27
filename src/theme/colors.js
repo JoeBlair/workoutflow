@@ -11,13 +11,16 @@ export const colors = {
   muted: '#9C988E', // secondary / placeholder
   line: '#E4E2DB', // hairlines
 
-  accent: '#1A1916', // monochrome: the accent IS ink
-  accentSoft: '#ECEAE3', // quiet fill for selected/active surfaces
+  // Monochrome base. The single accent (sage) is applied ONLY to action /
+  // progress / completed elements — never to list/info screens.
+  accent: '#1A1916', // ink — used for monochrome fills, borders, selected states
+  accentSoft: '#ECEAE3', // quiet fill for selected/active surfaces (stays neutral)
   stone: '#857F73', // restrained tonal grey-taupe — runs
   stoneSoft: '#ECEAE3',
-  sage: '#857F73', // legacy alias → stone (kept so older refs don't break)
-  success: '#1A1916', // "done" reads as confident ink, not a colour
-  successSoft: '#ECEAE3',
+  sage: '#5F9468', // the one accent — dial arc, primary CTAs, progress
+  sageSoft: '#E6F0E6',
+  success: '#5F9468', // "done" / completed = sage
+  successSoft: '#E6F0E6',
   white: '#FFFFFF',
 };
 

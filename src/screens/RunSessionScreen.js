@@ -9,7 +9,7 @@ import DialLogger from '../components/DialLogger';
 import { buildTimeline } from '../utils/formats';
 import { initBeeper, disposeBeeper, beepTick, beepEnd } from '../utils/beeper';
 import { Eyebrow } from '../components/ui';
-import { colors, fonts, sessionColor } from '../theme/colors';
+import { colors, fonts } from '../theme/colors';
 
 function mmss(sec) {
   const m = Math.floor(sec / 60);
@@ -63,7 +63,7 @@ export default function RunSessionScreen() {
 
 // ───────────────────── Ready: play button + preview ─────────────────────
 function ReadyView({ timeline, onPlay, onClose }) {
-  const tone = sessionColor(timeline.format);
+  const tone = { main: colors.sage, soft: colors.sageSoft };
   const blurb = {
     amrap: 'As many rounds as possible in 20 min.',
     emom: 'Every minute, on the minute · 20 min.',
@@ -205,7 +205,7 @@ function AmrapRun({ timeline, onFinish, onClose }) {
     setRounds(roundsRef.current);
   };
   const total = timeline.totalSeconds;
-  const tone = sessionColor(timeline.format);
+  const tone = { main: colors.sage, soft: colors.sageSoft };
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -323,7 +323,7 @@ function WalkRun({ timeline, onFinish, onClose }) {
   const exName = move?.name;
   const eyebrow = paused ? 'PAUSED' : isWork ? 'WORK' : isBlockRest ? 'BLOCK REST' : 'REST';
   const blocks = timeline.blocks || 1;
-  const tone = sessionColor(timeline.format);
+  const tone = { main: colors.sage, soft: colors.sageSoft };
 
   return (
     <SafeAreaView style={[styles.safe, !isWork && { backgroundColor: tone.soft }]}>

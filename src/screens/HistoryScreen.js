@@ -53,6 +53,9 @@ export default function HistoryScreen() {
   const done = useMemo(() => completedDayKeys(recentSessions), [recentSessions]);
   const weeks = useMemo(() => weeklyVolume(history, 8), [history]);
   const maxReps = Math.max(1, ...weeks.map((w) => w.reps));
+  // A trend needs ≥2 weeks with data — otherwise a lone bar reads as broken.
+  const weeksWithData = weeks.filter((w) => w.sessions > 0).length;
+  const hasTrend = weeksWithData >= 2;
 
   const now = new Date();
   const cells = useMemo(() => monthMatrix(now.getFullYear(), now.getMonth()), [now]);
@@ -78,23 +81,31 @@ export default function HistoryScreen() {
           </Card>
         </View>
 
-        {/* Weekly volume */}
+        {/* Weekly volume — only once there's enough to be a trend */}
         <Text style={styles.section}>WEEKLY VOLUME</Text>
         <Card>
-          <View style={styles.chart}>
-            {weeks.map((w, i) => {
-              const h = Math.round((w.reps / maxReps) * 92);
-              const isNow = i === weeks.length - 1;
-              return (
-                <View key={w.key} style={styles.barCol}>
-                  <View style={styles.barTrack}>
-                    <View style={[styles.bar, { height: Math.max(w.reps ? 4 : 0, h) }, isNow && styles.barNow]} />
-                  </View>
-                </View>
-              );
-            })}
-          </View>
-          <Text style={styles.chartCaption}>Reps logged per week · last 8 weeks</Text>
+          {hasTrend ? (
+            <>
+              <View style={styles.chart}>
+                {weeks.map((w, i) => {
+                  const h = Math.round((w.reps / maxReps) * 92);
+                  const isNow = i === weeks.length - 1;
+                  return (
+                    <View key={w.key} style={styles.barCol}>
+                      <View style={styles.barTrack}>
+                        <View style={[styles.bar, { height: Math.max(w.reps ? 4 : 0, h) }, isNow && styles.barNow]} />
+                      </View>
+                    </View>
+                  );
+                })}
+              </View>
+              <Text style={styles.chartCaption}>Reps logged per week · last 8 weeks</Text>
+            </>
+          ) : (
+            <Text style={styles.empty}>
+              Log a few more sessions and your weekly volume trend will appear here.
+            </Text>
+          )}
         </Card>
 
         {/* Getting stronger */}
@@ -205,7 +216,7 @@ const styles = StyleSheet.create({
   barCol: { flex: 1, alignItems: 'center', justifyContent: 'flex-end' },
   barTrack: { width: '100%', height: 96, justifyContent: 'flex-end' },
   bar: { width: '100%', borderRadius: 5, backgroundColor: colors.line },
-  barNow: { backgroundColor: colors.ink },
+  barNow: { backgroundColor: colors.sage },
   chartCaption: { fontSize: 12, color: colors.muted, marginTop: 12 },
 
   hiRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12 },
@@ -213,7 +224,7 @@ const styles = StyleSheet.create({
   hiName: { fontSize: 15, color: colors.ink, fontWeight: fonts.weightMed, flexShrink: 1, paddingRight: 10 },
   hiDelta: { fontSize: 15, color: colors.charcoal, fontWeight: fonts.weightBold },
   hiArrow: { color: colors.muted, fontWeight: fonts.weightMed },
-  hiUp: { color: colors.ink, fontWeight: fonts.weightBlack },
+  hiUp: { color: colors.success, fontWeight: fonts.weightBlack },
   hiDown: { color: colors.muted, fontWeight: fonts.weightBlack },
 
   list: { gap: 10 },
@@ -240,8 +251,8 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   cell: { width: `${100 / 7}%`, aspectRatio: 1, alignItems: 'center', justifyContent: 'center' },
   dot: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
-  dotDone: { backgroundColor: colors.ink },
-  dotToday: { borderWidth: 2, borderColor: colors.ink },
+  dotDone: { backgroundColor: colors.success },
+  dotToday: { borderWidth: 2, borderColor: colors.sage },
   dayNum: { fontSize: 13, color: colors.charcoal },
   dayNumDone: { color: colors.white, fontWeight: fonts.weightBold },
 });
