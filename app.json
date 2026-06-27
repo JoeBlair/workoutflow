@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "WorkoutFlow",
+    "slug": "workoutflow",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1A1916"
+    },
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "com.joeblair.workoutflow",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "UISupportedInterfaceOrientations": [
+          "UIInterfaceOrientationPortrait"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.joeblair.workoutflow",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1A1916"
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-audio",
+      "expo-web-browser",
+      "expo-notifications"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "041aefe8-dd15-4b2c-a794-bddf3f037bf1"
+      }
+    },
+    "owner": "jbl90"
+  }
+}

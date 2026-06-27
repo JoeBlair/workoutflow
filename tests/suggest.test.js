@@ -1,0 +1,109 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const { buildWorkout, pickExercises, matchesEquipment } = require('../src/utils/suggest');
+const { computeStreak, dayKey } = require('../src/utils/streak');
+
+const gap = [
+  { name: 'quads', deficitToFloor: 10 },
+  { name: 'shoulders', deficitToFloor: 9 },
+  { name: 'back', deficitToFloor: 8 },
+  { name: 'core', deficitToFloor: 7 },
+  { name: 'chest', deficitToFloor: 6 },
+  { name: 'grip', deficitToFloor: -2 }, // met → ignored
+];
+
+function mv(id, pattern, category, complexity, muscle, extra = {}) {
+  return {
+    id,
+    name: id,
+    pattern,
+    category,
+    measure: 'reps',
+    target: 12,
+    complexity,
+    complexOnly: false,
+    muscles: [{ name: muscle, emphasis: 'primary' }],
+    ...extra,
+  };
+}
+
+const movements = [
+  mv('squat_bw', 'squat', 'bodyweight', 'low', 'quads'),
+  mv('squat_kb', 'squat', 'kettlebell', 'high', 'quads'),
+  mv('squat_db', 'squat', 'dumbbell', 'medium', 'quads'),
+  mv('press_kb', 'press', 'kettlebell', 'medium', 'shoulders'),
+  mv('row_db', 'pull', 'dumbbell', 'low', 'back'),
+  mv('plank', 'core', 'bodyweight', 'low', 'core', { measure: 'time', target: 40 }),
+  mv('pushup', 'press', 'bodyweight', 'low', 'chest'),
+];
+
+test('matchesEquipment: bodyweight always; category-specific otherwise', () => {
+  assert.equal(matchesEquipment('bodyweight', new Set()), true);
+  assert.equal(matchesEquipment('kettlebell', new Set()), false);
+  assert.equal(matchesEquipment('kettlebell', new Set(['dumbbell'])), false);
+  assert.equal(matchesEquipment('kettlebell', new Set(['kettlebell'])), true);
+});
+
+test('buildWorkout: AMRAP wants 4 exercises, EMOM 3', () => {
+  const a = buildWorkout({ format: 'amrap', gap, movements, selectedEquip: new Set(['kettlebell', 'dumbbell']) });
+  assert.equal(a.exercises.length, 4);
+  const e = buildWorkout({ format: 'emom', gap, movements, selectedEquip: new Set(['kettlebell', 'dumbbell']) });
+  assert.equal(e.exercises.length, 3);
+});
+
+test('REGRESSION: dumbbell-only never picks kettlebell moves', () => {
+  const w = buildWorkout({ format: 'amrap', gap, movements, selectedEquip: new Set(['dumbbell']) });
+  for (const x of w.exercises) {
+    assert.notEqual(x.movement.category, 'kettlebell');
+    assert.ok(['dumbbell', 'bodyweight'].includes(x.movement.category));
+  }
+});
+
+test('variety: no repeated pattern when alternatives exist', () => {
+  const w = buildWorkout({ format: 'amrap', gap, movements, selectedEquip: new Set(['kettlebell', 'dumbbell']) });
+  const patterns = w.exercises.map((x) => x.movement.pattern);
+  assert.equal(new Set(patterns).size, patterns.length, `dup: ${patterns}`);
+});
+
+test('targets + units come from the movement (time vs reps)', () => {
+  const w = buildWorkout({ format: 'amrap', gap, movements, selectedEquip: new Set(['kettlebell', 'dumbbell']) });
+  const core = w.exercises.find((x) => x.targetGroup === 'core');
+  assert.equal(core.unit, 'sec');
+  assert.equal(core.target, 40);
+  const quad = w.exercises.find((x) => x.targetGroup === 'quads');
+  assert.equal(quad.unit, 'reps');
+  assert.equal(quad.target, 12);
+});
+
+test('no equipment → bodyweight only', () => {
+  const w = buildWorkout({ format: 'amrap', gap, movements, selectedEquip: new Set() });
+  for (const x of w.exercises) assert.equal(x.movement.category, 'bodyweight');
+});
+
+test('shuffle: a different roll can change the assembly', () => {
+  const eq = new Set(['kettlebell', 'dumbbell']);
+  const a = pickExercises({ gap, movements, selectedEquip: eq, count: 4, roll: 0 });
+  const b = pickExercises({ gap, movements, selectedEquip: eq, count: 4, roll: 1 });
+  const aQ = a.find((x) => x.targetGroup === 'quads').movement.id;
+  const bQ = b.find((x) => x.targetGroup === 'quads').movement.id;
+  assert.notEqual(aQ, bQ);
+});
+
+// ---- streak ----
+function sess(daysAgo) {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  return { date: dayKey(d), completedAt: new Date().toISOString() };
+}
+test('streak: counts consecutive days incl. today', () => {
+  assert.equal(computeStreak([sess(0), sess(1), sess(2)]), 3);
+});
+test('streak: today not done yet still counts up to yesterday', () => {
+  assert.equal(computeStreak([sess(1), sess(2)]), 2);
+});
+test('streak: breaks on a gap', () => {
+  assert.equal(computeStreak([sess(0), sess(1), sess(3)]), 2);
+});
+test('streak: zero when nothing completed', () => {
+  assert.equal(computeStreak([]), 0);
+});

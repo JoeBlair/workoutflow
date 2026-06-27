@@ -1,0 +1,79 @@
+// Pure exercise picker — chooses the ≤5 simple exercises for today's workout.
+// The format engine (formats.js) turns these into a timeline; this module only
+// decides WHAT you do. No React/Supabase imports; CommonJS for `node --test`.
+
+const { exerciseCount } = require('./formats');
+
+const COMPLEXITY_ORDER = { low: 0, medium: 1, high: 2 };
+
+// Bodyweight is always available; otherwise the movement's equipment category must
+// be among what you selected today. Category-specific (macebell≠kettlebell).
+function matchesEquipment(category, selectedEquip) {
+  return category === 'bodyweight' || selectedEquip.has(category);
+}
+
+// Target + unit from the curated movement. The base comes from the progression
+// engine if it has learned one for this movement (movement_progress), else the
+// curated default; it's then scaled by the week's periodisation intensity.
+function stationTarget(movement, intensity = 1, progress = null) {
+  const learned = progress && progress[movement.id] != null ? progress[movement.id] : null;
+  const base = learned ?? movement.target ?? (movement.measure === 'time' ? 30 : 10);
+  return {
+    unit: movement.measure === 'time' ? 'sec' : 'reps',
+    target: Math.max(1, Math.round(base * intensity)),
+  };
+}
+
+function pickCandidate(cands, roll) {
+  if (cands.length === 0) return null;
+  const limit = Math.min(cands.length, 3); // bias toward simpler moves
+  return cands[roll % limit];
+}
+
+// Pick up to `count` exercises: one per top muscle-deficit group, simplest-first,
+// preferring pattern variety (no three squats), matching today's equipment.
+function pickExercises({ gap, movements, selectedEquip, count, roll = 0, intensity = 1, progress = null }) {
+  const used = new Set();
+  const usedPatterns = new Set();
+  const chosen = [];
+
+  const targets = gap
+    .filter((g) => g.deficitToFloor > 0)
+    .sort((a, b) => b.deficitToFloor - a.deficitToFloor);
+
+  for (const g of targets) {
+    if (chosen.length >= count) break;
+    const cands = movements
+      .filter(
+        (mv) =>
+          !used.has(mv.id) &&
+          !mv.complexOnly &&
+          matchesEquipment(mv.category, selectedEquip) &&
+          mv.muscles.some((mm) => mm.name === g.name && mm.emphasis === 'primary')
+      )
+      .sort((a, b) => COMPLEXITY_ORDER[a.complexity] - COMPLEXITY_ORDER[b.complexity]);
+
+    const fresh = cands.filter((mv) => !usedPatterns.has(mv.pattern));
+    const pick = pickCandidate(fresh.length ? fresh : cands, roll);
+    if (!pick) continue;
+    const { unit, target } = stationTarget(pick, intensity, progress);
+    chosen.push({ movement: pick, unit, target, targetGroup: g.name });
+    used.add(pick.id);
+    usedPatterns.add(pick.pattern);
+  }
+  return chosen;
+}
+
+// Build today's workout for an app-chosen format. Returns { format, exercises }.
+function buildWorkout({ format, gap, movements, selectedEquip, roll = 0, intensity = 1, progress = null }) {
+  const count = exerciseCount(format);
+  const exercises = pickExercises({ gap, movements, selectedEquip, count, roll, intensity, progress });
+  return { format, exercises };
+}
+
+module.exports = {
+  matchesEquipment,
+  stationTarget,
+  pickExercises,
+  buildWorkout,
+};

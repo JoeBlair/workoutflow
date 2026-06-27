@@ -1,0 +1,132 @@
+// Pure format engine — builds the work/rest timeline for the three session
+// formats. No React imports; CommonJS so `node --test` runs it directly.
+// See planning/SPEC + the v2 plan. 20 minutes is the fixed working budget.
+
+const TOTAL = 20 * 60; // 1200s working budget
+
+// EMOM: every-minute-on-the-minute. interval length defaults to 60s; 20 intervals.
+const EMOM_INTERVAL = 60;
+const EMOM_INTERVALS = 20;
+
+// TABATA: 8 × (20s work / 10s rest) per 4-min block, 60s between blocks.
+const TAB_WORK = 20;
+const TAB_REST = 10;
+const TAB_ROUNDS = 8;
+const TAB_BLOCK_REST = 60;
+
+// A segment the execution screen walks: { phase, seconds, exercise?, targetReps?, label, ... }
+// phase ∈ 'work' | 'rest' | 'block-rest'.
+
+function buildAmrap(exercises) {
+  // AMRAP is round-counted, not segment-walked: one 20-min work block, the whole
+  // exercise list is a round. The screen shows the list + a round counter.
+  return {
+    format: 'amrap',
+    roundCounted: true,
+    totalSeconds: TOTAL,
+    exercises,
+    segments: [{ phase: 'work', seconds: TOTAL, label: 'AMRAP', exercises }],
+  };
+}
+
+function buildEmom(exercises) {
+  const segments = [];
+  for (let i = 0; i < EMOM_INTERVALS; i++) {
+    const ex = exercises[i % exercises.length];
+    segments.push({
+      phase: 'work',
+      seconds: EMOM_INTERVAL,
+      exercise: ex,
+      targetReps: ex?.unit === 'sec' ? null : ex?.target ?? null,
+      label: `Min ${i + 1}`,
+      intervalIndex: i,
+    });
+  }
+  return {
+    format: 'emom',
+    roundCounted: false,
+    totalSeconds: EMOM_INTERVAL * EMOM_INTERVALS,
+    exercises,
+    segments,
+  };
+}
+
+function buildTabata(exercises) {
+  const blocks = Math.min(4, Math.max(1, exercises.length));
+  const segments = [];
+  for (let b = 0; b < blocks; b++) {
+    const ex = exercises[b % exercises.length];
+    const reps = ex?.unit === 'sec' ? null : ex?.target ?? null;
+    for (let r = 0; r < TAB_ROUNDS; r++) {
+      // work: just move + watch the clock (no dial)
+      segments.push({
+        phase: 'work',
+        seconds: TAB_WORK,
+        exercise: ex,
+        label: `Block ${b + 1} · ${r + 1}/${TAB_ROUNDS}`,
+        blockIndex: b,
+        round: r + 1,
+        rounds: TAB_ROUNDS,
+      });
+      // the 10s rest is where you log the round you just did (carries reps target)
+      segments.push({
+        phase: 'rest',
+        seconds: TAB_REST,
+        exercise: ex,
+        targetReps: reps,
+        label: 'Rest',
+        blockIndex: b,
+        round: r + 1,
+        rounds: TAB_ROUNDS,
+      });
+    }
+    // 60s break between blocks (not after the last) — pure rest, previews next block
+    if (b < blocks - 1) {
+      segments.push({
+        phase: 'block-rest',
+        seconds: TAB_BLOCK_REST,
+        exercise: exercises[(b + 1) % exercises.length],
+        label: 'Block rest',
+        blockIndex: b,
+        round: TAB_ROUNDS,
+        rounds: TAB_ROUNDS,
+      });
+    }
+  }
+  const totalSeconds = segments.reduce((s, seg) => s + seg.seconds, 0);
+  return { format: 'tabata', roundCounted: false, totalSeconds, exercises, segments, blocks };
+}
+
+function buildTimeline(format, exercises) {
+  if (format === 'amrap') return buildAmrap(exercises);
+  if (format === 'emom') return buildEmom(exercises);
+  if (format === 'tabata') return buildTabata(exercises);
+  throw new Error(`unknown format: ${format}`);
+}
+
+// Format rotation: app-chosen, varied day to day, not yesterday's. `seed` is a day
+// index (or any integer); `last` is yesterday's format (optional) to avoid repeats.
+const FORMATS = ['amrap', 'emom', 'tabata'];
+function pickFormat(seed, last = null) {
+  let f = FORMATS[((seed % FORMATS.length) + FORMATS.length) % FORMATS.length];
+  if (f === last) f = FORMATS[(FORMATS.indexOf(f) + 1) % FORMATS.length];
+  return f;
+}
+
+// How many exercises a format wants (≤5, simple).
+function exerciseCount(format) {
+  if (format === 'amrap') return 4; // a round of 4
+  if (format === 'emom') return 3; // rotated across the minutes
+  return 4; // tabata: one per 4-min block
+}
+
+module.exports = {
+  TOTAL,
+  buildTimeline,
+  buildAmrap,
+  buildEmom,
+  buildTabata,
+  pickFormat,
+  exerciseCount,
+  FORMATS,
+};

@@ -1,0 +1,62 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const { buildTimeline, pickFormat, exerciseCount } = require('../src/utils/formats');
+
+// Station shape — matches what suggest.buildWorkout produces (movement + unit + target).
+function st(id, name, target, unit = 'reps') {
+  return { movement: { id, name, cue: 'do it' }, unit, target };
+}
+const ex = [st(1, 'Squat', 12), st(2, 'Push-Up', 12), st(3, 'Swing', 20), st(4, 'Plank', 30, 'sec')];
+
+test('AMRAP: single 20-min work block, round-counted, holds the station list', () => {
+  const t = buildTimeline('amrap', ex);
+  assert.equal(t.totalSeconds, 1200);
+  assert.equal(t.roundCounted, true);
+  assert.equal(t.segments.length, 1);
+  assert.equal(t.exercises.length, 4);
+});
+
+test('EMOM: 20 one-minute work intervals = 1200s, each with a station + target', () => {
+  const t = buildTimeline('emom', ex);
+  assert.equal(t.segments.length, 20);
+  assert.ok(t.segments.every((s) => s.phase === 'work' && s.seconds === 60));
+  assert.equal(t.totalSeconds, 1200);
+  assert.equal(t.segments[0].exercise.movement.name, 'Squat');
+  assert.equal(t.segments[0].targetReps, 12);
+  assert.equal(t.segments[4].exercise.movement.name, 'Squat'); // wraps every 4
+});
+
+test('TABATA: 4 blocks of 8×(20/10) + 60s between blocks; rests carry reps for logging', () => {
+  const t = buildTimeline('tabata', ex);
+  assert.equal(t.blocks, 4);
+  // 4 blocks × 16 (8 work + 8 rest) + 3 block-rests = 67
+  assert.equal(t.segments.length, 4 * 16 + 3);
+  assert.equal(t.totalSeconds, 4 * 240 + 3 * 60); // 960 + 180 = 1140
+  const work = t.segments.filter((s) => s.phase === 'work');
+  assert.equal(work.length, 32);
+  assert.ok(work.every((s) => s.seconds === 20 && !s.targetReps)); // no dial during work
+  const rests = t.segments.filter((s) => s.phase === 'rest');
+  assert.equal(rests.length, 32);
+  assert.ok(rests.every((s) => s.exercise)); // exercise always shown in rest
+  // rep-based blocks (Squat/Push-Up/Swing) log reps; the time-based block (Plank) doesn't
+  assert.equal(rests.filter((s) => typeof s.targetReps === 'number').length, 24);
+});
+
+test('TABATA single exercise = one block, no block-rest', () => {
+  const t = buildTimeline('tabata', [ex[0]]);
+  assert.equal(t.blocks, 1);
+  assert.equal(t.totalSeconds, 240);
+});
+
+test('pickFormat rotates and never repeats yesterday', () => {
+  assert.equal(pickFormat(0), 'amrap');
+  assert.equal(pickFormat(1), 'emom');
+  assert.equal(pickFormat(2), 'tabata');
+  assert.notEqual(pickFormat(0, 'amrap'), 'amrap');
+});
+
+test('exerciseCount stays ≤5 for every format', () => {
+  for (const f of ['amrap', 'emom', 'tabata']) {
+    assert.ok(exerciseCount(f) >= 1 && exerciseCount(f) <= 5);
+  }
+});

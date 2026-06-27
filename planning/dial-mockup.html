@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Set Logger Dial</title>
+<style>
+  :root {
+    --bg: #14161a;
+    --surface: #1d2026;
+    --ring-track: #2a2e36;
+    --accent: #6fe3c4;
+    --accent-dim: #3a5048;
+    --text-hi: #f4f5f3;
+    --text-lo: #8b909c;
+    --danger: #e3756f;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+    color: var(--text-hi);
+    overflow: hidden;
+    touch-action: none;
+  }
+  .screen {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 24px 20px 32px;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .exercise-name {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .exercise-sub {
+    font-size: 14px;
+    color: var(--text-lo);
+    margin-top: 4px;
+  }
+  .mode-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 18px 0 0;
+  }
+  .mode-btn {
+    background: var(--surface);
+    border: 1px solid #2a2e36;
+    color: var(--text-lo);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+  .mode-btn.active {
+    background: var(--accent);
+    color: #0c1410;
+    border-color: var(--accent);
+  }
+  .dial-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  svg { touch-action: none; }
+  .tick {
+    stroke: var(--ring-track);
+    stroke-width: 2;
+  }
+  .tick.major {
+    stroke: #3a3f48;
+    stroke-width: 3;
+  }
+  .tick.active {
+    stroke: var(--accent);
+  }
+  .progress-arc {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 10;
+    stroke-linecap: round;
+  }
+  .track-arc {
+    fill: none;
+    stroke: var(--ring-track);
+    stroke-width: 10;
+  }
+  .knob {
+    fill: var(--accent);
+    stroke: var(--bg);
+    stroke-width: 3;
+    cursor: grab;
+  }
+  .center-btn {
+    position: absolute;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid #2a2e36;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.15s ease;
+  }
+  .center-btn:active {
+    transform: scale(0.94);
+    background: #232730;
+  }
+  .center-btn.confirm {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .center-value {
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text-hi);
+  }
+  .center-btn.confirm .center-value,
+  .center-btn.confirm .center-label {
+    color: #0c1410;
+  }
+  .center-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-lo);
+    margin-top: 2px;
+  }
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+  }
+  .set-pills {
+    display: flex;
+    gap: 8px;
+  }
+  .pill {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ring-track);
+  }
+  .pill.done {
+    background: var(--accent);
+  }
+  .timer-readout {
+    font-size: 15px;
+    color: var(--text-lo);
+    font-weight: 600;
+  }
+  .hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-lo);
+    margin-top: 14px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--accent);
+    color: #0c1410;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 22px;
+    border-radius: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="header">
+    <p class="exercise-name" id="exerciseName">KB Goblet Squat</p>
+    <p class="exercise-sub" id="exerciseSub">Set 1 of 4 &middot; 16kg</p>
+  </div>
+
+  <div class="mode-toggle">
+    <button class="mode-btn active" id="repsMode">Reps</button>
+    <button class="mode-btn" id="weightMode">Weight</button>
+  </div>
+
+  <div class="dial-wrap">
+    <svg id="dial" width="300" height="300" viewBox="0 0 300 300"></svg>
+    <div class="center-btn" id="centerBtn">
+      <div class="center-value" id="centerValue">10</div>
+      <div class="center-label" id="centerLabel">reps</div>
+    </div>
+  </div>
+
+  <p class="hint">Drag around the ring to adjust &middot; tap center to log set</p>
+
+  <div class="footer">
+    <div class="set-pills" id="setPills"></div>
+    <div class="timer-readout" id="timerReadout">22:14 elapsed</div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Set logged</div>
+
+<script>
+(function() {
+  const svg = document.getElementById('dial');
+  const NS = 'http://www.w3.org/2000/svg';
+  const cx = 150, cy = 150, r = 120;
+  const minVal = { reps: 0, weight: 0 };
+  const maxVal = { reps: 30, weight: 32 };
+  const stepVal = { reps: 1, weight: 4 };
+  const defaultVal = { reps: 10, weight: 16 };
+
+  let mode = 'reps';
+  let value = defaultVal.reps;
+  let dragging = false;
+  let setsCompleted = 0;
+  const totalSets = 4;
+
+  function valToAngle(v, m) {
+    const frac = (v - minVal[m]) / (maxVal[m] - minVal[m]);
+    // 270 degree sweep, starting at -225deg (bottom-left gap) going clockwise
+    return -225 + frac * 270;
+  }
+
+  function polar(cx, cy, r, angleDeg) {
+    const a = (angleDeg - 90) * Math.PI / 180;
+    return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+  }
+
+  function describeArc(cx, cy, r, startAngle, endAngle) {
+    const start = polar(cx, cy, r, startAngle);
+    const end = polar(cx, cy, r, endAngle);
+    const largeArc = (endAngle - startAngle) <= 180 ? 0 : 1;
+    return `M ${start.x} ${start.y} A ${r} ${r} 0 ${largeArc} 1 ${end.x} ${end.y}`;
+  }
+
+  function render() {
+    svg.innerHTML = '';
+    const startAngle = -225;
+    const endAngle = 45;
+    const currentAngle = valToAngle(value, mode);
+
+    // track arc
+    const track = document.createElementNS(NS, 'path');
+    track.setAttribute('d', describeArc(cx, cy, r, startAngle, endAngle));
+    track.setAttribute('class', 'track-arc');
+    svg.appendChild(track);
+
+    // progress arc
+    if (currentAngle > startAngle) {
+      const prog = document.createElementNS(NS, 'path');
+      prog.setAttribute('d', describeArc(cx, cy, r, startAngle, currentAngle));
+      prog.setAttribute('class', 'progress-arc');
+      svg.appendChild(prog);
+    }
+
+    // ticks
+    const range = maxVal[mode] - minVal[mode];
+    const numTicks = range / stepVal[mode];
+    for (let i = 0; i <= numTicks; i++) {
+      const tickVal = minVal[mode] + i * stepVal[mode];
+      const angle = valToAngle(tickVal, mode);
+      const isMajor = (i % 5 === 0);
+      const r1 = isMajor ? r - 16 : r - 10;
+      const r2 = r + 2;
+      const p1 = polar(cx, cy, r1, angle);
+      const p2 = polar(cx, cy, r2, angle);
+      const line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', p1.x); line.setAttribute('y1', p1.y);
+      line.setAttribute('x2', p2.x); line.setAttribute('y2', p2.y);
+      let cls = 'tick' + (isMajor ? ' major' : '');
+      if (tickVal <= value) cls += ' active';
+      line.setAttribute('class', cls);
+      svg.appendChild(line);
+    }
+
+    // knob
+    const knobPos = polar(cx, cy, r, currentAngle);
+    const knob = document.createElementNS(NS, 'circle');
+    knob.setAttribute('cx', knobPos.x);
+    knob.setAttribute('cy', knobPos.y);
+    knob.setAttribute('r', 14);
+    knob.setAttribute('class', 'knob');
+    svg.appendChild(knob);
+
+    document.getElementById('centerValue').textContent = mode === 'weight' ? value + 'kg' : value;
+    document.getElementById('centerLabel').textContent = mode === 'weight' ? 'weight' : 'reps';
+  }
+
+  function angleFromPoint(clientX, clientY) {
+    const rect = svg.getBoundingClientRect();
+    const x = clientX - rect.left - cx;
+    const y = clientY - rect.top - cy;
+    let deg = Math.atan2(y, x) * 180 / Math.PI + 90;
+    if (deg < -225) deg += 360;
+    if (deg > 135) deg -= 360;
+    return deg;
+  }
+
+  function angleToVal(angle, m) {
+    let a = Math.max(-225, Math.min(45, angle));
+    const frac = (a + 225) / 270;
+    const raw = minVal[m] + frac * (maxVal[m] - minVal[m]);
+    return Math.round(raw / stepVal[m]) * stepVal[m];
+  }
+
+  function handlePointer(e) {
+    const point = e.touches ? e.touches[0] : e;
+    const angle = angleFromPoint(point.clientX, point.clientY);
+    const newVal = Math.max(minVal[mode], Math.min(maxVal[mode], angleToVal(angle, mode)));
+    if (newVal !== value) {
+      value = newVal;
+      if (navigator.vibrate) navigator.vibrate(2);
+      render();
+    }
+  }
+
+  svg.addEventListener('pointerdown', (e) => { dragging = true; handlePointer(e); });
+  window.addEventListener('pointermove', (e) => { if (dragging) handlePointer(e); });
+  window.addEventListener('pointerup', () => { dragging = false; });
+
+  document.getElementById('repsMode').addEventListener('click', () => {
+    mode = 'reps';
+    value = defaultVal.reps;
+    document.getElementById('repsMode').classList.add('active');
+    document.getElementById('weightMode').classList.remove('active');
+    render();
+  });
+  document.getElementById('weightMode').addEventListener('click', () => {
+    mode = 'weight';
+    value = defaultVal.weight;
+    document.getElementById('weightMode').classList.add('active');
+    document.getElementById('repsMode').classList.remove('active');
+    render();
+  });
+
+  function renderPills() {
+    const wrap = document.getElementById('setPills');
+    wrap.innerHTML = '';
+    for (let i = 0; i < totalSets; i++) {
+      const p = document.createElement('div');
+      p.className = 'pill' + (i < setsCompleted ? ' done' : '');
+      wrap.appendChild(p);
+    }
+  }
+
+  const centerBtn = document.getElementById('centerBtn');
+  centerBtn.addEventListener('click', () => {
+    if (dragging) return;
+    setsCompleted = Math.min(totalSets, setsCompleted + 1);
+    renderPills();
+    const toast = document.getElementById('toast');
+    toast.textContent = `Set logged: ${value}${mode === 'weight' ? 'kg' : ' reps'}`;
+    toast.classList.add('show');
+    centerBtn.classList.add('confirm');
+    setTimeout(() => { toast.classList.remove('show'); centerBtn.classList.remove('confirm'); }, 700);
+    document.getElementById('exerciseSub').textContent =
+      `Set ${Math.min(setsCompleted + 1, totalSets)} of ${totalSets} · 16kg`;
+  });
+
+  renderPills();
+  render();
+})();
+</script>
+</body>
+</html>
