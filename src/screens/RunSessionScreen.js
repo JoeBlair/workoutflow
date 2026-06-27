@@ -6,6 +6,7 @@ import * as Haptics from 'expo-haptics';
 
 import { useApp } from '../context/AppContext';
 import DialLogger from '../components/DialLogger';
+import Celebration from '../components/Celebration';
 import { buildTimeline } from '../utils/formats';
 import { initBeeper, disposeBeeper, beepTick, beepEnd } from '../utils/beeper';
 import { Eyebrow } from '../components/ui';
@@ -24,7 +25,8 @@ export default function RunSessionScreen() {
   const { format, exercises, equipmentIds, planSlot } = route.params || {};
 
   const timeline = useMemo(() => buildTimeline(format, exercises || []), [format, exercises]);
-  const [phase, setPhase] = useState('ready'); // 'ready' | 'countdown' | 'run' | 'rpe'
+  const [phase, setPhase] = useState('ready'); // 'ready' | 'countdown' | 'run' | 'rpe' | 'done'
+  const [doneRpe, setDoneRpe] = useState(null);
   const rowsRef = useRef([]);
   const close = () => navigation.popToTop();
 
@@ -49,11 +51,17 @@ export default function RunSessionScreen() {
       <RpeView
         onSave={async (rpe) => {
           const ok = await completeWorkout({ format, rpe, equipmentIds, planSlot, exercises, setRows: rowsRef.current });
-          if (ok) close();
+          if (ok) {
+            setDoneRpe(rpe);
+            setPhase('done');
+          }
         }}
         onClose={close}
       />
     );
+  }
+  if (phase === 'done') {
+    return <Celebration rpe={doneRpe} onDone={close} />;
   }
   if (timeline.roundCounted) {
     return <AmrapRun timeline={timeline} onFinish={onFinish} onClose={close} />;
