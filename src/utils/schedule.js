@@ -65,27 +65,6 @@ function weekPhase(weekIndex) {
   return { wim, meso, type, intensity, label };
 }
 
-// Run prescription that ramps with the block (deload weeks pull it back).
-function runDetail(runType, weekIndex) {
-  const ph = weekPhase(weekIndex);
-  const dl = ph.type === 'deload';
-  if (runType === 'long') {
-    let m = 35 + weekIndex * 3;
-    if (dl) m = Math.round(m * 0.6);
-    return `${m} min`;
-  }
-  if (runType === 'tempo') {
-    let m = 12 + weekIndex;
-    if (dl) m = Math.max(8, Math.round(m * 0.6));
-    return `${m} min`;
-  }
-  if (runType === 'speed') {
-    const reps = Math.max(4, Math.round(6 * ph.intensity));
-    return `${reps}×400m`;
-  }
-  return '25 min'; // easy stays easy
-}
-
 function addDays(date, n) {
   const d = new Date(date);
   d.setDate(d.getDate() + n);
@@ -121,11 +100,11 @@ function weekSessions(goal, weekIndex, level = 'returning') {
     });
   });
   g.runs.forEach((rt, k) => {
+    // No prescribed time/distance — runs are person-dependent; just the type.
     sessions.push({
       id: `w${weekIndex}-run${k}`,
       kind: 'run',
       runType: rt,
-      detail: runDetail(rt, weekIndex),
       label: RUN_LABEL[rt] || 'Run',
     });
   });
@@ -144,6 +123,5 @@ module.exports = {
   mondayOf,
   weekIndexFor,
   weekPhase,
-  runDetail,
   weekSessions,
 };

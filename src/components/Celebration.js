@@ -3,11 +3,15 @@ import { View, Text, Image, Pressable, Animated, StyleSheet } from 'react-native
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fonts } from '../theme/colors';
 
-const STRONG = require('../../assets/char-strong.png');
+const CHARS = {
+  strong: require('../../assets/char-strong.png'),
+  run: require('../../assets/char-run.png'),
+};
 
-// Headline + line keyed to how hard it felt — ties the moment to the RPE that
-// drives progression (an easy day tells you targets will rise).
-function message(rpe) {
+// Headline + line. Runs are just "done" (no effort scale); workouts key the line
+// to RPE — tying the moment to the progression engine (easy day → targets rise).
+function message(rpe, character) {
+  if (character === 'run') return ['RUN DONE', 'Logged. Out and back — nice one.'];
   if (rpe == null) return ['DONE', 'Another one banked.'];
   if (rpe >= 9) return ['BRUTAL', 'You emptied the tank. Respect.'];
   if (rpe >= 7) return ['STRONG WORK', "That's another one in the bank."];
@@ -18,8 +22,8 @@ function message(rpe) {
 const DOTS = 16;
 const AUTO_MS = 2200;
 
-export default function Celebration({ rpe, onDone }) {
-  const [title, line] = message(rpe);
+export default function Celebration({ rpe, character = 'strong', onDone }) {
+  const [title, line] = message(rpe, character);
 
   const enter = useRef(new Animated.Value(0)).current; // character/text
   const burst = useRef(new Animated.Value(0)).current; // confetti
@@ -82,7 +86,7 @@ export default function Celebration({ rpe, onDone }) {
           </View>
 
           <Animated.View style={[styles.charWrap, charStyle]}>
-            <Image source={STRONG} style={styles.char} resizeMode="contain" />
+            <Image source={CHARS[character] || CHARS.strong} style={styles.char} resizeMode="contain" />
           </Animated.View>
 
           <Animated.View style={{ opacity: enter, alignItems: 'center' }}>
@@ -101,7 +105,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
   burstLayer: { position: 'absolute', top: '34%', alignItems: 'center', justifyContent: 'center' },
   charWrap: { height: 240, marginBottom: 18 },
-  char: { height: 240, width: 200 },
+  char: { height: 240, width: 260 },
   title: { fontSize: 40, fontWeight: fonts.weightBlack, color: colors.ink, letterSpacing: -1 },
   line: { fontSize: 16, color: colors.charcoal, marginTop: 8, textAlign: 'center' },
   hint: { textAlign: 'center', fontSize: 13, color: colors.muted, paddingBottom: 18 },

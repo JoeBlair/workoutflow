@@ -1,16 +1,18 @@
-import React, { useMemo } from 'react';
-import { View, Text, ScrollView, Pressable, StyleSheet, Alert } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { View, Text, ScrollView, Pressable, StyleSheet, Alert, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
 import { useApp } from '../context/AppContext';
 import { weekSessions, weekIndexFor, weekPhase, GOALS } from '../utils/schedule';
 import { Masthead, Eyebrow, Card } from '../components/ui';
+import Celebration from '../components/Celebration';
 import { colors, fonts, sessionColor } from '../theme/colors';
 
 export default function WeekScreen() {
   const navigation = useNavigation();
   const { goal, startDate, fitnessLevel, recentSessions, streak, completeRun } = useApp();
+  const [celebrate, setCelebrate] = useState(false);
 
   const weekIndex = useMemo(
     () => (startDate ? weekIndexFor(startDate, new Date()) : 0),
@@ -34,7 +36,13 @@ export default function WeekScreen() {
     } else {
       Alert.alert(session.label, 'Mark this run as done?', [
         { text: 'Cancel', style: 'cancel' },
-        { text: 'Done', onPress: () => completeRun(session.id, null) },
+        {
+          text: 'Done',
+          onPress: async () => {
+            const ok = await completeRun(session.id, null);
+            if (ok) setCelebrate(true);
+          },
+        },
       ]);
     }
   };
@@ -92,6 +100,10 @@ export default function WeekScreen() {
           })}
         </View>
       </ScrollView>
+
+      <Modal visible={celebrate} animationType="fade" onRequestClose={() => setCelebrate(false)}>
+        <Celebration character="run" onDone={() => setCelebrate(false)} />
+      </Modal>
     </SafeAreaView>
   );
 }

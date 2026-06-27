@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { GOALS, LEVELS, weekSessions, weekIndexFor, mondayOf, weekPhase, runDetail } = require('../src/utils/schedule');
+const { GOALS, LEVELS, weekSessions, weekIndexFor, mondayOf, weekPhase } = require('../src/utils/schedule');
 
 function ymd(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -66,10 +66,10 @@ test('workout rep targets scale with the week intensity', () => {
   assert.ok(w2.intensity > w0.intensity);
 });
 
-test('long run gets longer across build, shorter on deload', () => {
-  const min = (i) => parseInt(runDetail('long', i), 10);
-  assert.ok(min(2) > min(0)); // ramps
-  assert.ok(min(3) < min(2)); // deload pulls back
+test('runs carry no prescribed time/distance (person-dependent)', () => {
+  const run = weekSessions('running', 0).find((s) => s.kind === 'run');
+  assert.equal(run.detail, undefined);
+  assert.ok(run.label.length > 0);
 });
 
 // ── fitness level (onboarding personalisation) ──
