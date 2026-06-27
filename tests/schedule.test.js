@@ -83,6 +83,14 @@ test('workout rep targets scale with the week intensity', () => {
   assert.ok(weekSessions(3, 2)[0].intensity > weekSessions(3, 0)[0].intensity);
 });
 
+test('deload depth scales by level: advanced deeper, beginner gentler', () => {
+  const deload = (level) => weekPhase(3, level).intensity; // week 4 = deload
+  assert.ok(deload('strong') < deload('returning'));
+  assert.ok(deload('returning') < deload('new'));
+  // build weeks are NOT changed by level (only the deload week is)
+  assert.equal(weekPhase(0, 'strong').intensity, weekPhase(0, 'new').intensity);
+});
+
 // ── fitness level (onboarding personalisation) ──
 test('fitness level scales workout targets: new < returning < strong', () => {
   const at = (level) => weekSessions(3, 0, level)[0].intensity;

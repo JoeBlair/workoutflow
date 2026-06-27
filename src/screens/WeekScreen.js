@@ -36,7 +36,7 @@ export default function WeekScreen() {
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <Eyebrow color={colors.accent}>
-          {days ? daysLabel(days) : 'Your plan'} · Week {weekIndex + 1} · {weekPhase(weekIndex).label}
+          {days ? daysLabel(days) : 'Your plan'} · Week {weekIndex + 1} · {weekPhase(weekIndex, fitnessLevel).label}
         </Eyebrow>
         <Masthead size={36} style={{ marginTop: 4 }}>
           This week

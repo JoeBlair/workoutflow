@@ -41,7 +41,7 @@ export default function PlanScreen() {
               <Card key={i} style={[styles.weekCard, isCurrent && styles.weekCardCurrent]}>
                 <Pressable onPress={() => setOpen(isOpen ? -1 : i)} style={styles.weekTop}>
                   <Text style={[styles.weekTitle, isCurrent && { color: colors.accent }]}>
-                    Week {i + 1} · {weekPhase(i).label}
+                    Week {i + 1} · {weekPhase(i, fitnessLevel).label}
                     {isCurrent ? '  · now' : ''}
                   </Text>
                   <Text style={styles.weekCount}>

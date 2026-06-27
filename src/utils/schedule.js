@@ -46,14 +46,20 @@ const LEVELS = [
 const LEVEL_SCALAR = { new: 0.85, returning: 1.0, strong: 1.15 };
 const levelScalar = (level) => LEVEL_SCALAR[level] ?? 1.0;
 
+// Deload depth scales with training age (evidence: advanced lifters accumulate
+// more fatigue near caps → deeper cut; beginners accumulate little → gentler).
+// Returning = the validated −25% default.
+const DELOAD_BY_LEVEL = { new: 0.8, returning: 0.75, strong: 0.65 };
+
 // ── Periodisation: 4-week mesocycles. Weeks 1-3 build (ramping), week 4 deloads.
-// intensity scales workout targets + run volume; it rises across the block, with a
-// clear easy week every 4th week.
-function weekPhase(weekIndex) {
+// intensity scales workout rep targets; it rises across the block, with a clear
+// easy week every 4th week (depth set by the user's level).
+function weekPhase(weekIndex, level = 'returning') {
   const wim = weekIndex % 4; // 0,1,2 build; 3 deload
   const meso = Math.floor(weekIndex / 4);
   const type = wim === 3 ? 'deload' : wim === 2 ? 'peak' : 'build';
-  const base = wim === 3 ? 0.75 : [0.9, 1.0, 1.1][wim];
+  const deloadBase = DELOAD_BY_LEVEL[level] ?? 0.75;
+  const base = wim === 3 ? deloadBase : [0.9, 1.0, 1.1][wim];
   const intensity = Math.round((base + meso * 0.05) * 100) / 100;
   const label = type === 'deload' ? 'Deload' : type === 'peak' ? 'Peak' : 'Build';
   return { wim, meso, type, intensity, label };
@@ -81,7 +87,7 @@ function weekIndexFor(startISO, today = new Date()) {
 function weekSessions(days, weekIndex, level = 'returning') {
   const n = clampDays(days);
   const focuses = SPLITS[n] || SPLITS[3];
-  const ph = weekPhase(weekIndex);
+  const ph = weekPhase(weekIndex, level);
   const scalar = levelScalar(level);
   return focuses.map((focus, k) => {
     const format = FORMATS[(k + weekIndex) % FORMATS.length]; // rotates week to week
