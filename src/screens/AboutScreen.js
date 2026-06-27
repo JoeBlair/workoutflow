@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, ScrollView, Pressable, StyleSheet, Linking } from 'react-native';
+import { View, Text, ScrollView, Pressable, StyleSheet, Linking, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Constants from 'expo-constants';
 
@@ -13,6 +13,7 @@ export default function AboutScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scroll}>
+        <Image source={require('../../assets/logo.png')} style={styles.logo} resizeMode="contain" />
         <Eyebrow color={colors.muted}>About</Eyebrow>
         <Masthead size={38} style={{ marginTop: 4 }}>
           WorkoutFlow
@@ -54,6 +55,7 @@ export default function AboutScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   scroll: { padding: 22, paddingBottom: 40 },
+  logo: { width: 88, height: 88, marginBottom: 8, marginLeft: -6 },
   tag: { fontSize: 16, color: colors.charcoal, marginTop: 10, fontWeight: fonts.weightMed },
   body: { fontSize: 15, color: colors.charcoal, lineHeight: 22, marginTop: 12 },
   section: {

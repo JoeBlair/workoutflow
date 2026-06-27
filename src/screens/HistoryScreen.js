@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
   barCol: { flex: 1, alignItems: 'center', justifyContent: 'flex-end' },
   barTrack: { width: '100%', height: 96, justifyContent: 'flex-end' },
   bar: { width: '100%', borderRadius: 5, backgroundColor: colors.line },
-  barNow: { backgroundColor: colors.sage },
+  barNow: { backgroundColor: colors.gold },
   chartCaption: { fontSize: 12, color: colors.muted, marginTop: 12 },
 
   hiRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12 },
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   hiName: { fontSize: 15, color: colors.ink, fontWeight: fonts.weightMed, flexShrink: 1, paddingRight: 10 },
   hiDelta: { fontSize: 15, color: colors.charcoal, fontWeight: fonts.weightBold },
   hiArrow: { color: colors.muted, fontWeight: fonts.weightMed },
-  hiUp: { color: colors.success, fontWeight: fonts.weightBlack },
+  hiUp: { color: colors.gold, fontWeight: fonts.weightBlack },
   hiDown: { color: colors.muted, fontWeight: fonts.weightBlack },
 
   list: { gap: 10 },

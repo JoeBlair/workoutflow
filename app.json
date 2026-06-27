@@ -9,7 +9,7 @@
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#1A1916"
+      "backgroundColor": "#F4F0E6"
     },
     "newArchEnabled": true,
     "ios": {
@@ -26,7 +26,7 @@
       "package": "com.joeblair.workoutflow",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#1A1916"
+        "backgroundColor": "#F4F0E6"
       },
       "permissions": [
         "android.permission.RECORD_AUDIO",
