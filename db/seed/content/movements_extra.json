@@ -57,7 +57,7 @@
     "target": 10,
     "complexity": "high",
     "unilateral": false,
-    "cue": "Navy SEAL burpee: drop to plank, three knee-tucks, a push-up, then jump up."
+    "cue": "Two push-ups, then a burpee — all from straight arms."
   },
   {
     "name": "Atomic Sit-Up",
@@ -119,5 +119,20 @@
   { "name": "Thoracic Rotation", "equipment": "bodyweight", "pattern": "pull", "primary": "back", "secondary": "shoulders", "measure": "reps", "target": 10, "complexity": "low", "unilateral": true, "mobility": true, "cue": "On all fours, hand behind the head, rotate the elbow down and then open to the ceiling." },
   { "name": "Cat-Cow", "equipment": "bodyweight", "pattern": "core", "primary": "back", "secondary": "core", "measure": "reps", "target": 10, "complexity": "low", "unilateral": false, "mobility": true, "cue": "On all fours, alternate arching and rounding the spine, moving with the breath." },
   { "name": "Dead Bug", "equipment": "bodyweight", "pattern": "core", "primary": "core", "secondary": null, "measure": "reps", "target": 12, "complexity": "low", "unilateral": false, "mobility": true, "cue": "On your back, lower opposite arm and leg slowly, low back pinned to the floor." },
-  { "name": "Bird Dog", "equipment": "bodyweight", "pattern": "core", "primary": "core", "secondary": "glutes", "measure": "reps", "target": 10, "complexity": "low", "unilateral": true, "mobility": true, "cue": "All fours, extend opposite arm and leg, stay square, pause, return with control." }
+  { "name": "Bird Dog", "equipment": "bodyweight", "pattern": "core", "primary": "core", "secondary": "glutes", "measure": "reps", "target": 10, "complexity": "low", "unilateral": true, "mobility": true, "cue": "All fours, extend opposite arm and leg, stay square, pause, return with control." },
+
+  { "name": "Hollow Rock", "equipment": "bodyweight", "pattern": "core", "primary": "core", "secondary": null, "measure": "reps", "target": 15, "complexity": "medium", "unilateral": false, "cue": "Hold a tight hollow (low back pinned) and rock back and forth as one rigid unit." },
+  { "name": "Arch Rock", "equipment": "bodyweight", "pattern": "core", "primary": "back", "secondary": "glutes", "measure": "reps", "target": 15, "complexity": "low", "unilateral": false, "cue": "Face-down, lift chest and legs into an arch and rock gently front to back." },
+  { "name": "Sit-Up", "equipment": "bodyweight", "pattern": "core", "primary": "core", "secondary": null, "measure": "reps", "target": 20, "complexity": "low", "unilateral": false, "cue": "Lie back, sit all the way up and reach past the knees, lower with control." },
+  { "name": "Russian Twist", "equipment": "bodyweight", "pattern": "core", "primary": "core", "secondary": null, "measure": "reps", "target": 20, "complexity": "low", "unilateral": false, "cue": "Seated, lean back, rotate side to side touching the floor each side (count = total)." },
+  { "name": "Burpee Tuck Jump", "equipment": "bodyweight", "pattern": "full", "primary": "quads", "secondary": "chest", "measure": "reps", "target": 10, "complexity": "high", "unilateral": false, "cue": "A burpee, then finish with an explosive tuck jump, knees to chest." },
+  { "name": "Pistol Squat", "equipment": "bodyweight", "pattern": "squat", "primary": "quads", "secondary": "glutes", "measure": "reps", "target": 8, "complexity": "high", "unilateral": true, "cue": "Single-leg squat, other leg straight out front, sit all the way down and stand." },
+  { "name": "Handstand Push-Up", "equipment": "bodyweight", "pattern": "press", "primary": "shoulders", "secondary": "chest", "measure": "reps", "target": 8, "complexity": "high", "unilateral": false, "cue": "Kick up to a wall handstand, lower the head to the floor, press back up." },
+
+  { "name": "1.5 Squat", "equipment": "bodyweight", "pattern": "squat", "primary": "quads", "secondary": "glutes", "measure": "reps", "target": 12, "complexity": "medium", "unilateral": false, "cue": "Squat down, come up halfway, back down, then all the way up — that's one rep." },
+  { "name": "Jumping Jack", "equipment": "bodyweight", "pattern": "full", "primary": "calves", "secondary": "shoulders", "measure": "reps", "target": 30, "complexity": "low", "unilateral": false, "cue": "Jump feet out and arms overhead, then back in — light and rhythmic." },
+  { "name": "Bulgarian Split Squat", "equipment": "bodyweight", "pattern": "lunge", "primary": "quads", "secondary": "glutes", "measure": "reps", "target": 10, "complexity": "medium", "unilateral": true, "cue": "Rear foot elevated behind you, drop straight down on the front leg, drive up." },
+  { "name": "Pike Raise", "equipment": "bodyweight", "pattern": "core", "primary": "core", "secondary": "shoulders", "measure": "reps", "target": 10, "complexity": "medium", "unilateral": false, "cue": "From a pike/downward-dog, raise and lower with control through the shoulders and midline." },
+  { "name": "Skater Squat", "equipment": "bodyweight", "pattern": "squat", "primary": "quads", "secondary": "glutes", "measure": "reps", "target": 10, "complexity": "high", "unilateral": true, "cue": "Single-leg squat, rear leg bent behind, lower with control and stand tall." },
+  { "name": "Wall Climb", "equipment": "bodyweight", "pattern": "press", "primary": "shoulders", "secondary": "core", "measure": "reps", "target": 3, "complexity": "high", "unilateral": false, "cue": "Feet on a wall, walk the hands in toward it climbing to a handstand, then back out." }
 ]

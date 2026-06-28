@@ -50,5 +50,13 @@ Three files:
 - **Equipment variants:** if a workout swaps a movement when you have kit, add a
   `"substitutions"` array (e.g. Shuttle 5RFT swaps reverse lunges → goblet lunges with a
   KB/DB): `{ "when_equipment": ["kettlebell","dumbbell"], "replace": "<move>", "with": "<move>" }`.
+- **EMOM styles** (`format: "emom"`, `emom_minutes: N`): `rep_scheme: "emom_circuit"` =
+  do ALL listed movements every minute; `rep_scheme: "emom_rotating"` = one movement per
+  minute, cycling the list (a "rest" minute is implied if the cycle includes one).
+- **Buy-in each round** (`buy_in_each_round: { name, reps }`): a movement done before
+  every round/rung (e.g. Core Ladder = 20 mountain climbers before each ladder step).
+- **Death by** (`rep_scheme: "death_by"`): start at the listed `reps`, add
+  `"increment_per_min": N` each minute until you can't finish in the minute. Go as far as
+  possible (no cap on rounds, just the time cap).
 - Tip: match existing library names exactly (e.g. CrossFit "Air Squat" → use the library's
   "Bodyweight Squat"). Ask Claude for the current movement list if unsure.
