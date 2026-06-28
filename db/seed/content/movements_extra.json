@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Double Clean",
+    "equipment": "kettlebell",
+    "pattern": "hinge",
+    "primary": "glutes",
+    "secondary": "back",
+    "measure": "reps",
+    "target": 6,
+    "complexity": "medium",
+    "unilateral": false,
+    "cue": "Hike both bells back, snap the hips, rack them at the chest."
+  },
+  {
+    "name": "Double Press",
+    "equipment": "kettlebell",
+    "pattern": "press",
+    "primary": "shoulders",
+    "secondary": "core",
+    "measure": "reps",
+    "target": 5,
+    "complexity": "medium",
+    "unilateral": false,
+    "cue": "From the rack, press both bells overhead, ribs down."
+  },
+  {
+    "name": "Double Front Squat",
+    "equipment": "kettlebell",
+    "pattern": "squat",
+    "primary": "quads",
+    "secondary": "glutes",
+    "measure": "reps",
+    "target": 8,
+    "complexity": "medium",
+    "unilateral": false,
+    "cue": "Bells in the rack, sit between the knees, chest tall, drive up."
+  }
+]

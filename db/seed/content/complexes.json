@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Armor Building Complex",
+    "abbr": "ABC",
+    "equipment": "kettlebell",
+    "load": "double",
+    "scheme": "2 cleans + 1 press + 3 front squats = 1 round; EMOM or ladders",
+    "movements": [
+      { "name": "Double Clean", "reps": 2 },
+      { "name": "Double Press", "reps": 1 },
+      { "name": "Double Front Squat", "reps": 3 }
+    ]
+  }
+]

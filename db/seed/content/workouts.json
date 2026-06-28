@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Cindy",
+    "format": "amrap",
+    "cap_minutes": 20,
+    "equipment": ["bodyweight", "pullup_bar"],
+    "scheme": "AMRAP 20 min of the triplet",
+    "movements": [
+      { "name": "Pull-Up", "reps": 5 },
+      { "name": "Push-Up", "reps": 10 },
+      { "name": "Bodyweight Squat", "reps": 15 }
+    ]
+  }
+]
