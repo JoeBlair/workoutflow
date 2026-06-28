@@ -82,5 +82,17 @@
     "complexity": "medium",
     "unilateral": false,
     "cue": "Lie flat, lift legs and torso together into a V, reach for your toes, lower with control."
+  },
+  {
+    "name": "Hand-Release Push-Up",
+    "equipment": "bodyweight",
+    "pattern": "press",
+    "primary": "chest",
+    "secondary": "shoulders",
+    "measure": "reps",
+    "target": 12,
+    "complexity": "low",
+    "unilateral": false,
+    "cue": "Lower all the way to the floor, lift the hands off, then press back up."
   }
 ]

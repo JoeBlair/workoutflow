@@ -43,5 +43,17 @@
       { "name": "Atomic Sit-Up" },
       { "name": "V-Up" }
     ]
+  },
+  {
+    "name": "F#ck Corona (Not the Beer)",
+    "format": "for_time",
+    "rounds": 3,
+    "cap_minutes": 20,
+    "equipment": ["bodyweight"],
+    "scheme": "3 rounds for time: 25 burpees, 25 hand-release push-ups",
+    "movements": [
+      { "name": "Burpees", "reps": 25 },
+      { "name": "Hand-Release Push-Up", "reps": 25 }
+    ]
   }
 ]
