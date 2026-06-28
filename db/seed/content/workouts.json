@@ -55,5 +55,21 @@
       { "name": "Burpees", "reps": 25 },
       { "name": "Hand-Release Push-Up", "reps": 25 }
     ]
+  },
+  {
+    "name": "Shuttle 5RFT",
+    "format": "for_time",
+    "rounds": 5,
+    "cap_minutes": 25,
+    "equipment": ["bodyweight"],
+    "scheme": "5 rounds for time: 5 shuttle runs, 15 hand-release push-ups, 25 reverse lunges. (1 shuttle run = 2×10 m — set 2 markers 10 m apart. With a KB/DB, swap the reverse lunges for 25 goblet lunges.)",
+    "movements": [
+      { "name": "Shuttle Run", "reps": 5 },
+      { "name": "Hand-Release Push-Up", "reps": 15 },
+      { "name": "Reverse Lunge", "reps": 25 }
+    ],
+    "substitutions": [
+      { "when_equipment": ["kettlebell", "dumbbell"], "replace": "Reverse Lunge", "with": "KB Goblet Lunge" }
+    ]
   }
 ]

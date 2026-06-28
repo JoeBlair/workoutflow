@@ -94,5 +94,17 @@
     "complexity": "low",
     "unilateral": false,
     "cue": "Lower all the way to the floor, lift the hands off, then press back up."
+  },
+  {
+    "name": "Shuttle Run",
+    "equipment": "bodyweight",
+    "pattern": "full",
+    "primary": "quads",
+    "secondary": "glutes",
+    "measure": "reps",
+    "target": 5,
+    "complexity": "low",
+    "unilateral": false,
+    "cue": "Sprint 10 m, touch down, sprint back. 1 rep = out and back (2×10 m)."
   }
 ]
