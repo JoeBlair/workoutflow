@@ -106,5 +106,18 @@
     "complexity": "low",
     "unilateral": false,
     "cue": "Sprint 10 m, touch down, sprint back. 1 rep = out and back (2×10 m)."
-  }
+  },
+
+  { "name": "Deep Squat Hold", "equipment": "bodyweight", "pattern": "squat", "primary": "quads", "secondary": "glutes", "measure": "time", "target": 45, "complexity": "low", "unilateral": false, "mobility": true, "cue": "Sink into a deep squat, heels down, chest tall — relax and breathe into the hips." },
+  { "name": "Cossack Squat", "equipment": "bodyweight", "pattern": "lunge", "primary": "quads", "secondary": "glutes", "measure": "reps", "target": 8, "complexity": "medium", "unilateral": true, "mobility": true, "cue": "Shift side to side over one bent leg, other leg straight, stay low and controlled." },
+  { "name": "90/90 Hip Switch", "equipment": "bodyweight", "pattern": "hinge", "primary": "glutes", "secondary": "core", "measure": "reps", "target": 10, "complexity": "low", "unilateral": false, "mobility": true, "cue": "Seated, rotate both knees side to side between 90/90 positions, slow and controlled." },
+  { "name": "Couch Stretch", "equipment": "bodyweight", "pattern": "lunge", "primary": "quads", "secondary": "glutes", "measure": "time", "target": 30, "complexity": "low", "unilateral": true, "mobility": true, "cue": "Back shin up a wall, front foot forward, square the hips and breathe into the hip flexor." },
+  { "name": "World's Greatest Stretch", "equipment": "bodyweight", "pattern": "lunge", "primary": "glutes", "secondary": "back", "measure": "reps", "target": 6, "complexity": "medium", "unilateral": true, "mobility": true, "cue": "Deep lunge, drop the elbow inside the front foot, then rotate the top arm to the sky." },
+  { "name": "Ankle Rocks", "equipment": "bodyweight", "pattern": "calf", "primary": "calves", "secondary": null, "measure": "reps", "target": 12, "complexity": "low", "unilateral": true, "mobility": true, "cue": "Half-kneel, drive the front knee forward over the toes, heel glued down." },
+  { "name": "Scapular Push-Up", "equipment": "bodyweight", "pattern": "press", "primary": "shoulders", "secondary": "chest", "measure": "reps", "target": 12, "complexity": "low", "unilateral": false, "mobility": true, "cue": "In a plank with straight arms, pinch the shoulder blades together then push the floor away." },
+  { "name": "Wall Slides", "equipment": "bodyweight", "pattern": "press", "primary": "shoulders", "secondary": "back", "measure": "reps", "target": 12, "complexity": "low", "unilateral": false, "mobility": true, "cue": "Back to the wall, slide the arms up and down keeping wrists and elbows on the wall." },
+  { "name": "Thoracic Rotation", "equipment": "bodyweight", "pattern": "pull", "primary": "back", "secondary": "shoulders", "measure": "reps", "target": 10, "complexity": "low", "unilateral": true, "mobility": true, "cue": "On all fours, hand behind the head, rotate the elbow down and then open to the ceiling." },
+  { "name": "Cat-Cow", "equipment": "bodyweight", "pattern": "core", "primary": "back", "secondary": "core", "measure": "reps", "target": 10, "complexity": "low", "unilateral": false, "mobility": true, "cue": "On all fours, alternate arching and rounding the spine, moving with the breath." },
+  { "name": "Dead Bug", "equipment": "bodyweight", "pattern": "core", "primary": "core", "secondary": null, "measure": "reps", "target": 12, "complexity": "low", "unilateral": false, "mobility": true, "cue": "On your back, lower opposite arm and leg slowly, low back pinned to the floor." },
+  { "name": "Bird Dog", "equipment": "bodyweight", "pattern": "core", "primary": "core", "secondary": "glutes", "measure": "reps", "target": 10, "complexity": "low", "unilateral": true, "mobility": true, "cue": "All fours, extend opposite arm and leg, stay square, pause, return with control." }
 ]

@@ -32,6 +32,9 @@ Three files:
 - **pattern:** `squat, hinge, lunge, press, pull, core, calf, carry, full`
 - **measure:** `reps` (target = number of reps) or `time` (target = seconds)
 - **muscle (primary/secondary):** one of the 9 groups above
+- **mobility:** add `"mobility": true` to a movement that's a mobility / range-of-motion
+  drill (e.g. Deep Squat Hold, Cossack Squat). The "quality" workout format mixes in 1–2
+  of these (region-matched) alongside controlled strength, for a restorative session.
 - **format (workouts):** `amrap, emom, tabata, for_time`
 - Reps in a workout/complex are PER MOVEMENT and override the movement's default.
 - **Two rep styles for workouts:**
