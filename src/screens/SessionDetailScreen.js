@@ -61,7 +61,7 @@ export default function SessionDetailScreen() {
       <ScrollView contentContainerStyle={styles.scroll}>
         <Eyebrow color={colors.muted}>{longDate(detail.date)}</Eyebrow>
         <Masthead size={40} style={{ marginTop: 4 }}>
-          {FMT_LABEL[detail.format] || detail.format}
+          {detail.name || FMT_LABEL[detail.format] || detail.format}
         </Masthead>
 
         <View style={styles.metaRow}>

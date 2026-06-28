@@ -130,7 +130,7 @@ export async function fetchMovements() {
   const db = await getDb();
   const rows = await db.getAllAsync(`
     SELECT m.id, m.name, m.movement_pattern, m.required_load_type, m.required_equipment,
-           m.measure, m.target_default, m.cue, m.complexity, m.complex_only, m.est_seconds_per_set,
+           m.measure, m.target_default, m.cue, m.complexity, m.complex_only, m.mobility, m.est_seconds_per_set,
            mg.name AS muscle, mmg.emphasis
     FROM movements m
     LEFT JOIN movement_muscle_groups mmg ON mmg.movement_id = m.id
@@ -152,6 +152,7 @@ export async function fetchMovements() {
         cue: r.cue,
         complexity: r.complexity,
         complexOnly: !!r.complex_only,
+        mobility: !!r.mobility,
         seconds: r.est_seconds_per_set,
         muscles: [],
       };
@@ -160,6 +161,45 @@ export async function fetchMovements() {
     if (r.muscle) mv.muscles.push({ name: r.muscle, emphasis: r.emphasis });
   }
   return [...byId.values()];
+}
+
+// The named workout library (CrossFit-style WODs etc.), assembled with their moves.
+export async function fetchWorkouts() {
+  const db = await getDb();
+  const ws = await db.getAllAsync(
+    'SELECT id, name, format, scheme, cap_minutes, rounds, rep_scheme, ladder, emom_minutes, equipment, buy_in, substitutions FROM workouts ORDER BY id'
+  );
+  const moves = await db.getAllAsync(
+    'SELECT workout_id, seq, name, reps, increment_per_min FROM workout_movements ORDER BY workout_id, seq'
+  );
+  const byWorkout = new Map();
+  for (const mv of moves) {
+    if (!byWorkout.has(mv.workout_id)) byWorkout.set(mv.workout_id, []);
+    byWorkout.get(mv.workout_id).push({ name: mv.name, reps: mv.reps, incrementPerMin: mv.increment_per_min });
+  }
+  const parse = (s, fallback) => {
+    if (!s) return fallback;
+    try {
+      return JSON.parse(s);
+    } catch {
+      return fallback;
+    }
+  };
+  return ws.map((w) => ({
+    id: w.id,
+    name: w.name,
+    format: w.format,
+    scheme: w.scheme,
+    capMinutes: w.cap_minutes,
+    rounds: w.rounds,
+    repScheme: w.rep_scheme,
+    ladder: parse(w.ladder, null),
+    emomMinutes: w.emom_minutes,
+    equipment: parse(w.equipment, []),
+    buyIn: parse(w.buy_in, null),
+    substitutions: parse(w.substitutions, []),
+    movements: byWorkout.get(w.id) || [],
+  }));
 }
 
 // Progressed BASE targets (intensity-neutral) per movement, set by the engine
@@ -273,7 +313,7 @@ export async function fetchRecentSessions(limit = 90) {
 export async function fetchWorkoutHistory(limit = 60) {
   const db = await getDb();
   const rows = await db.getAllAsync(
-    `SELECT ws.id, ws.date, ws.format, ws.rpe,
+    `SELECT ws.id, ws.date, ws.format, ws.name, ws.rpe,
             COUNT(DISTINCT sm.movement_id) AS moves,
             COALESCE(SUM(sm.reps), 0) AS total_reps
      FROM workout_sessions ws
@@ -288,6 +328,7 @@ export async function fetchWorkoutHistory(limit = 60) {
     id: r.id,
     date: r.date,
     format: r.format,
+    name: r.name,
     rpe: r.rpe,
     moves: r.moves,
     totalReps: r.total_reps,
@@ -298,7 +339,7 @@ export async function fetchWorkoutHistory(limit = 60) {
 export async function fetchSessionDetail(sessionId) {
   const db = await getDb();
   const head = await db.getFirstAsync(
-    'SELECT id, date, format, rpe, duration_minutes FROM workout_sessions WHERE id = ?',
+    'SELECT id, date, format, name, rpe, duration_minutes FROM workout_sessions WHERE id = ?',
     sessionId
   );
   const rows = await db.getAllAsync(
@@ -390,7 +431,8 @@ export async function fetchWeights(limit = 60) {
 // Pool day logs explicit per-set rows from the dial: setRows = [{ movementId,
 // setNumber, reps, loadKg }]. Complex day logs no set rows (credited via complex).
 export async function completeWorkout({
-  format, // 'amrap' | 'emom' | 'tabata'
+  format, // 'amrap' | 'emom' | 'tabata' | 'quality' | 'for_time'
+  name = null, // named workout (e.g. "Prison Mike"); null for generated sessions
   rpe = null, // 1–10 effort
   phaseId = null,
   planSlot = null, // which weekly plan session this satisfies
@@ -403,10 +445,11 @@ export async function completeWorkout({
   let sessionId;
   await db.withTransactionAsync(async () => {
     const r = await db.runAsync(
-      'INSERT INTO workout_sessions (date, session_type, format, rpe, phase_id, plan_slot, duration_minutes, completed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO workout_sessions (date, session_type, format, name, rpe, phase_id, plan_slot, duration_minutes, completed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
       dayKey(new Date()),
       format, // session_type mirrors format (tally counts non-complex)
       format,
+      name,
       rpe,
       phaseId,
       planSlot,

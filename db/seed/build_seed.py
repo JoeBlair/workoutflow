@@ -182,10 +182,48 @@ LIBRARY = [
 # v2 has no "complex day" — the AMRAP/EMOM/TABATA formats replace it.
 COMPLEXES = []
 
+# User-editable content (transcribed workouts + extra movements), see db/seed/content/.
+CONTENT_DIR = os.path.join(HERE, "content")
+
+
+def load_content(name):
+    p = os.path.join(CONTENT_DIR, name)
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def extra_to_raw(e):
+    # movements_extra.json uses `equipment`; the library uses `category`.
+    return {
+        "name": e["name"],
+        "category": e.get("equipment", "bodyweight"),
+        "pattern": e.get("pattern", "full"),
+        "primary": e["primary"],
+        "secondary": e.get("secondary"),
+        "measure": e.get("measure", "reps"),
+        "target": e.get("target", 10),
+        "complexity": e.get("complexity", "medium"),
+        "unilateral": e.get("unilateral", False),
+        "cue": e.get("cue", ""),
+        "complex_only": False,
+        "mobility": e.get("mobility", False),
+    }
+
 
 def build():
+    # Library + user-added movements (deduped by name).
+    raw = list(LIBRARY)
+    seen = {mv["name"] for mv in raw}
+    for e in load_content("movements_extra.json"):
+        if e["name"] in seen:
+            continue
+        raw.append(extra_to_raw(e))
+        seen.add(e["name"])
+
     movements = []
-    for mv in LIBRARY:
+    for mv in raw:
         muscles = [{"name": mv["primary"], "emphasis": "primary"}]
         if mv["secondary"]:
             muscles.append({"name": mv["secondary"], "emphasis": "secondary"})
@@ -201,8 +239,50 @@ def build():
                 "complexity": mv["complexity"],
                 "unilateral": mv["unilateral"],
                 "complexOnly": mv["complex_only"],
+                "mobility": mv.get("mobility", False),
                 "seconds": mv["target"] if mv["measure"] == "time" else 40,
                 "muscles": muscles,
+            }
+        )
+
+    move_names = {mv["name"] for mv in movements}
+
+    # Named workouts (the curated library the user can browse + do).
+    workouts = []
+    missing = set()
+
+    def check(nm):
+        if nm and nm not in move_names:
+            missing.add(nm)
+
+    for w in load_content("workouts.json"):
+        wm = []
+        for mvt in w.get("movements", []):
+            check(mvt["name"])
+            wm.append({"name": mvt["name"], "reps": mvt.get("reps"), "incrementPerMin": mvt.get("increment_per_min")})
+        buy = w.get("buy_in_each_round")
+        if buy:
+            check(buy["name"])
+        for s in w.get("substitutions", []):
+            check(s.get("replace"))
+            check(s.get("with"))
+        workouts.append(
+            {
+                "name": w["name"],
+                "format": w["format"],
+                "scheme": w.get("scheme", ""),
+                "capMinutes": w.get("cap_minutes"),
+                "rounds": w.get("rounds"),
+                "repScheme": w.get("rep_scheme"),
+                "ladder": w.get("ladder"),
+                "emomMinutes": w.get("emom_minutes"),
+                "equipment": w.get("equipment", []),
+                "buyIn": ({"name": buy["name"], "reps": buy.get("reps")} if buy else None),
+                "substitutions": [
+                    {"whenEquipment": s.get("when_equipment", []), "replace": s.get("replace"), "with": s.get("with")}
+                    for s in w.get("substitutions", [])
+                ],
+                "movements": wm,
             }
         )
 
@@ -214,6 +294,7 @@ def build():
             {"name": n, "scoringType": st, "defaultDuration": d} for (n, st, d) in FORMATS
         ],
         "movements": movements,
+        "workouts": workouts,
         "complexes": [
             {
                 "name": n,
@@ -235,10 +316,14 @@ def build():
     with open(JS_OUT_PATH, "w", encoding="utf-8") as f:
         f.write(js)
 
-    circuit = [x for x in movements if not x["complexOnly"]]
+    mob = [x for x in movements if x["mobility"]]
     print(f"Wrote {JS_OUT_PATH}")
-    print(f"  movements: {len(movements)} ({len(circuit)} circuit + {len(movements) - len(circuit)} complex-only)")
-    print(f"  muscle_groups: {len(MUSCLE_GROUPS)}  formats: {len(FORMATS)}  complexes: {len(COMPLEXES)}")
+    print(f"  movements: {len(movements)} ({len(mob)} mobility)")
+    print(f"  workouts: {len(workouts)}  muscle_groups: {len(MUSCLE_GROUPS)}  complexes: {len(COMPLEXES)}")
+    if missing:
+        print(f"  ⚠ WORKOUT MOVEMENTS NOT IN LIBRARY ({len(missing)}): {sorted(missing)}")
+    else:
+        print("  ✓ all workout movements resolve to the library")
 
 
 if __name__ == "__main__":

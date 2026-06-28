@@ -13,13 +13,16 @@ const DB_NAME = 'workoutflow.db';
 // per-move target_default + cue; v5 = format engine (session.format + rpe,
 // movement_progress) + simplified equipment; v6 = plan_slot (which weekly plan
 // session a completion satisfies); v7 = profile personalisation (fitness_level +
-// owned_equipment) from onboarding.
-const SCHEMA_VERSION = 7;
+// owned_equipment) from onboarding; v8 = movement.mobility + named workout library
+// (workouts + workout_movements), seeded from db/seed/content.
+const SCHEMA_VERSION = 8;
 
-// Drop order: children before parents (FK-safe).
+// Drop order: children before parents (FK-safe). NOTE: progress_photos and weight_log
+// are USER DATA and are deliberately NOT dropped here — a library reseed must never
+// wipe the user's photos/weight (they're created additively by CREATE TABLE IF NOT EXISTS).
 const DROP_ALL = `
-DROP TABLE IF EXISTS progress_photos;
-DROP TABLE IF EXISTS weight_log;
+DROP TABLE IF EXISTS workout_movements;
+DROP TABLE IF EXISTS workouts;
 DROP TABLE IF EXISTS session_movements;
 DROP TABLE IF EXISTS session_equipment;
 DROP TABLE IF EXISTS movement_progress;
@@ -95,7 +98,31 @@ CREATE TABLE IF NOT EXISTS movements (
   unilateral INTEGER NOT NULL DEFAULT 0,
   complexity TEXT NOT NULL DEFAULT 'medium',
   complex_only INTEGER NOT NULL DEFAULT 0,
+  mobility INTEGER NOT NULL DEFAULT 0,
   est_seconds_per_set INTEGER NOT NULL DEFAULT 60
+);
+CREATE TABLE IF NOT EXISTS workouts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL UNIQUE,
+  format TEXT NOT NULL,
+  scheme TEXT,
+  cap_minutes INTEGER,
+  rounds INTEGER,
+  rep_scheme TEXT,
+  ladder TEXT,
+  emom_minutes INTEGER,
+  equipment TEXT,
+  buy_in TEXT,
+  substitutions TEXT
+);
+CREATE TABLE IF NOT EXISTS workout_movements (
+  workout_id INTEGER NOT NULL REFERENCES workouts(id) ON DELETE CASCADE,
+  seq INTEGER NOT NULL,
+  movement_id INTEGER,
+  name TEXT NOT NULL,
+  reps INTEGER,
+  increment_per_min INTEGER,
+  PRIMARY KEY (workout_id, seq)
 );
 CREATE TABLE IF NOT EXISTS movement_muscle_groups (
   movement_id INTEGER NOT NULL REFERENCES movements(id) ON DELETE CASCADE,
@@ -146,6 +173,7 @@ CREATE TABLE IF NOT EXISTS workout_sessions (
   complex_id INTEGER,
   duration_minutes INTEGER,
   format TEXT,
+  name TEXT,
   rpe INTEGER,
   plan_slot TEXT,
   completed_at TEXT
@@ -199,7 +227,7 @@ async function seedLibrary(db) {
   const mvId = {};
   for (const m of seedData.movements) {
     const r = await db.runAsync(
-      'INSERT INTO movements (name, movement_pattern, required_load_type, required_equipment, measure, target_default, cue, unilateral, complexity, complex_only, est_seconds_per_set) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO movements (name, movement_pattern, required_load_type, required_equipment, measure, target_default, cue, unilateral, complexity, complex_only, mobility, est_seconds_per_set) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       m.name,
       m.pattern,
       m.loadType,
@@ -210,6 +238,7 @@ async function seedLibrary(db) {
       m.unilateral ? 1 : 0,
       m.complexity,
       m.complexOnly ? 1 : 0,
+      m.mobility ? 1 : 0,
       m.seconds
     );
     mvId[m.name] = r.lastInsertRowId;
@@ -252,6 +281,37 @@ async function seedLibrary(db) {
       );
     }
   }
+
+  // Named workout library (the curated workouts the user browses + does).
+  for (const w of seedData.workouts || []) {
+    const r = await db.runAsync(
+      'INSERT INTO workouts (name, format, scheme, cap_minutes, rounds, rep_scheme, ladder, emom_minutes, equipment, buy_in, substitutions) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      w.name,
+      w.format,
+      w.scheme ?? null,
+      w.capMinutes ?? null,
+      w.rounds ?? null,
+      w.repScheme ?? null,
+      w.ladder ? JSON.stringify(w.ladder) : null,
+      w.emomMinutes ?? null,
+      w.equipment ? JSON.stringify(w.equipment) : null,
+      w.buyIn ? JSON.stringify(w.buyIn) : null,
+      w.substitutions && w.substitutions.length ? JSON.stringify(w.substitutions) : null
+    );
+    const wid = r.lastInsertRowId;
+    let seq = 0;
+    for (const mvt of w.movements || []) {
+      await db.runAsync(
+        'INSERT INTO workout_movements (workout_id, seq, movement_id, name, reps, increment_per_min) VALUES (?, ?, ?, ?, ?, ?)',
+        wid,
+        seq++,
+        mvId[mvt.name] ?? null,
+        mvt.name,
+        mvt.reps ?? null,
+        mvt.incrementPerMin ?? null
+      );
+    }
+  }
 }
 
 async function hasColumn(db, table, col) {
@@ -278,7 +338,8 @@ export async function initDb() {
     (await hasColumn(db, 'workout_sessions', 'format')) &&
     (await hasColumn(db, 'workout_sessions', 'plan_slot')) &&
     (await hasColumn(db, 'profile', 'fitness_level')) &&
-    (await hasColumn(db, 'profile', 'owned_equipment'));
+    (await hasColumn(db, 'profile', 'owned_equipment')) &&
+    (await hasColumn(db, 'movements', 'mobility'));
 
   if (version < SCHEMA_VERSION || !schemaCurrent) {
     await db.execAsync('PRAGMA foreign_keys = OFF;');

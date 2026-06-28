@@ -26,6 +26,7 @@ export function AppProvider({ children }) {
   const [gap, setGap] = useState([]);
   const [movements, setMovements] = useState([]);
   const [complexes, setComplexes] = useState([]);
+  const [workouts, setWorkouts] = useState([]); // named workout library (static seed)
   const [recentSessions, setRecentSessions] = useState([]);
   const [progress, setProgress] = useState({}); // movementId → learned base target
   const [profile, setProfile] = useState(null); // { goal, startDate } | null
@@ -48,11 +49,12 @@ export function AppProvider({ children }) {
       try {
         await api.initDb();
         await api.ensureBootstrap();
-        const [eq, ph, mv, cx, prof] = await Promise.all([
+        const [eq, ph, mv, cx, wk, prof] = await Promise.all([
           api.fetchEquipment(),
           api.fetchActivePhase(),
           api.fetchMovements(),
           api.fetchComplexes(),
+          api.fetchWorkouts(),
           api.getProfile(),
         ]);
         if (!mounted) return;
@@ -60,6 +62,7 @@ export function AppProvider({ children }) {
         setPhase(ph);
         setMovements(mv);
         setComplexes(cx);
+        setWorkouts(wk);
         setProfile(prof);
         await refreshDynamic();
         initReminders(); // re-arm a daily reminder if one is set (best-effort)
@@ -123,6 +126,7 @@ export function AppProvider({ children }) {
       gap,
       movements,
       complexes,
+      workouts,
       recentSessions,
       progress,
       streak,
@@ -136,7 +140,7 @@ export function AppProvider({ children }) {
       setDays,
       saveProfile,
     }),
-    [booting, equipment, phase, gap, movements, complexes, recentSessions, progress, streak, profile, completeWorkout, setDays, saveProfile]
+    [booting, equipment, phase, gap, movements, complexes, workouts, recentSessions, progress, streak, profile, completeWorkout, setDays, saveProfile]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

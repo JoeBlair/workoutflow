@@ -99,6 +99,14 @@ test('focusGroups restricts the session to that muscle region', () => {
   assert.ok(upper.exercises.some((x) => ['shoulders', 'back', 'chest', 'core'].includes(x.targetGroup)));
 });
 
+test('quality format mixes in mobility; other formats exclude it', () => {
+  const withMob = [...movements, mv('mob_core', 'core', 'bodyweight', 'low', 'core', { mobility: true })];
+  const q = buildWorkout({ format: 'quality', gap, movements: withMob, selectedEquip: new Set() });
+  assert.ok(q.exercises.some((x) => x.movement.mobility), 'quality should include a mobility move');
+  const a = buildWorkout({ format: 'amrap', gap, movements: withMob, selectedEquip: new Set() });
+  assert.ok(a.exercises.every((x) => !x.movement.mobility), 'amrap should have no mobility moves');
+});
+
 test('no equipment → bodyweight only', () => {
   const w = buildWorkout({ format: 'amrap', gap, movements, selectedEquip: new Set() });
   for (const x of w.exercises) assert.equal(x.movement.category, 'bodyweight');

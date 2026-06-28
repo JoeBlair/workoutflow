@@ -146,7 +146,7 @@ export default function HistoryScreen() {
                 onPress={() => navigation.navigate('SessionDetail', { id: s.id })}
               >
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.wFormat}>{FMT_LABEL[s.format] || s.format}</Text>
+                  <Text style={styles.wFormat}>{s.name || FMT_LABEL[s.format] || s.format}</Text>
                   <Text style={styles.wMeta}>
                     {shortDate(s.date)} · {s.moves} {s.moves === 1 ? 'move' : 'moves'}
                     {s.totalReps ? ` · ${s.totalReps} reps` : ''}

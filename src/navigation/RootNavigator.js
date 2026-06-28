@@ -14,6 +14,8 @@ import AboutScreen from '../screens/AboutScreen';
 import HistoryScreen from '../screens/HistoryScreen';
 import SessionDetailScreen from '../screens/SessionDetailScreen';
 import ProgressScreen from '../screens/ProgressScreen';
+import WorkoutsScreen from '../screens/WorkoutsScreen';
+import WorkoutRunScreen from '../screens/WorkoutRunScreen';
 import EquipmentScreen from '../screens/EquipmentScreen';
 import SuggestionScreen from '../screens/SuggestionScreen';
 import RunSessionScreen from '../screens/RunSessionScreen';
@@ -47,6 +49,7 @@ function Tabs() {
     >
       <Tab.Screen name="Week" component={WeekScreen} />
       <Tab.Screen name="Plan" component={PlanScreen} />
+      <Tab.Screen name="Workouts" component={WorkoutsScreen} />
       <Tab.Screen name="History" component={HistoryScreen} />
       <Tab.Screen name="You" component={ProfileScreen} />
     </Tab.Navigator>
@@ -81,6 +84,11 @@ export default function RootNavigator() {
           <Stack.Screen
             name="Run"
             component={RunSessionScreen}
+            options={{ presentation: 'fullScreenModal', headerShown: false }}
+          />
+          <Stack.Screen
+            name="WorkoutRun"
+            component={WorkoutRunScreen}
             options={{ presentation: 'fullScreenModal', headerShown: false }}
           />
           <Stack.Screen

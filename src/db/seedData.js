@@ -77,6 +77,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -100,6 +101,7 @@ module.exports = {
       "complexity": "medium",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -123,6 +125,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": true,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -146,6 +149,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -169,6 +173,7 @@ module.exports = {
       "complexity": "medium",
       "unilateral": true,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -192,6 +197,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -215,6 +221,7 @@ module.exports = {
       "complexity": "medium",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -238,6 +245,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 30,
       "muscles": [
         {
@@ -261,6 +269,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -280,6 +289,7 @@ module.exports = {
       "complexity": "medium",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 30,
       "muscles": [
         {
@@ -299,6 +309,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": true,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 30,
       "muscles": [
         {
@@ -318,6 +329,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 30,
       "muscles": [
         {
@@ -341,6 +353,7 @@ module.exports = {
       "complexity": "medium",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -364,6 +377,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -383,6 +397,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -406,6 +421,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -429,6 +445,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -452,6 +469,7 @@ module.exports = {
       "complexity": "medium",
       "unilateral": true,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -475,6 +493,7 @@ module.exports = {
       "complexity": "medium",
       "unilateral": true,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -498,6 +517,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": true,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -521,6 +541,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": true,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -544,6 +565,7 @@ module.exports = {
       "complexity": "medium",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -567,6 +589,7 @@ module.exports = {
       "complexity": "high",
       "unilateral": true,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -590,6 +613,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -613,6 +637,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -636,6 +661,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": true,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 30,
       "muscles": [
         {
@@ -659,6 +685,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -682,6 +709,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -705,6 +733,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -728,6 +757,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -751,6 +781,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -774,6 +805,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": true,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -797,6 +829,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -816,6 +849,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -839,6 +873,7 @@ module.exports = {
       "complexity": "medium",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -862,6 +897,7 @@ module.exports = {
       "complexity": "medium",
       "unilateral": true,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -885,6 +921,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -908,6 +945,7 @@ module.exports = {
       "complexity": "medium",
       "unilateral": true,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -931,6 +969,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -954,6 +993,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -977,6 +1017,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -1000,6 +1041,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -1019,6 +1061,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -1042,6 +1085,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -1061,6 +1105,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -1080,6 +1125,7 @@ module.exports = {
       "complexity": "high",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -1103,6 +1149,7 @@ module.exports = {
       "complexity": "medium",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -1126,6 +1173,7 @@ module.exports = {
       "complexity": "medium",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -1149,6 +1197,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 30,
       "muscles": [
         {
@@ -1172,6 +1221,7 @@ module.exports = {
       "complexity": "low",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 40,
       "muscles": [
         {
@@ -1195,6 +1245,7 @@ module.exports = {
       "complexity": "high",
       "unilateral": false,
       "complexOnly": false,
+      "mobility": false,
       "seconds": 30,
       "muscles": [
         {
@@ -1204,6 +1255,1699 @@ module.exports = {
         {
           "name": "core",
           "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Double Clean",
+      "pattern": "hinge",
+      "category": "kettlebell",
+      "loadType": "fixed",
+      "measure": "reps",
+      "target": 6,
+      "cue": "Hike both bells back, snap the hips, rack them at the chest.",
+      "complexity": "medium",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "glutes",
+          "emphasis": "primary"
+        },
+        {
+          "name": "back",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Double Press",
+      "pattern": "press",
+      "category": "kettlebell",
+      "loadType": "fixed",
+      "measure": "reps",
+      "target": 5,
+      "cue": "From the rack, press both bells overhead, ribs down.",
+      "complexity": "medium",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "shoulders",
+          "emphasis": "primary"
+        },
+        {
+          "name": "core",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Double Front Squat",
+      "pattern": "squat",
+      "category": "kettlebell",
+      "loadType": "fixed",
+      "measure": "reps",
+      "target": 8,
+      "cue": "Bells in the rack, sit between the knees, chest tall, drive up.",
+      "complexity": "medium",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "quads",
+          "emphasis": "primary"
+        },
+        {
+          "name": "glutes",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Jumping Lunge",
+      "pattern": "lunge",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 20,
+      "cue": "Drop into a lunge, jump and switch legs in the air, land soft. Count = total reps.",
+      "complexity": "medium",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "quads",
+          "emphasis": "primary"
+        },
+        {
+          "name": "glutes",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Prison Burpee",
+      "pattern": "full",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 10,
+      "cue": "Two push-ups, then a burpee \u2014 all from straight arms.",
+      "complexity": "high",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "chest",
+          "emphasis": "primary"
+        },
+        {
+          "name": "quads",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Atomic Sit-Up",
+      "pattern": "core",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 15,
+      "cue": "Sit up and draw both knees in together, reaching the hands past the knees, then extend back out.",
+      "complexity": "medium",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "core",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "name": "V-Up",
+      "pattern": "core",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 12,
+      "cue": "Lie flat, lift legs and torso together into a V, reach for your toes, lower with control.",
+      "complexity": "medium",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "core",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "name": "Hand-Release Push-Up",
+      "pattern": "press",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 12,
+      "cue": "Lower all the way to the floor, lift the hands off, then press back up.",
+      "complexity": "low",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "chest",
+          "emphasis": "primary"
+        },
+        {
+          "name": "shoulders",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Shuttle Run",
+      "pattern": "full",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 5,
+      "cue": "Sprint 10 m, touch down, sprint back. 1 rep = out and back (2\u00d710 m).",
+      "complexity": "low",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "quads",
+          "emphasis": "primary"
+        },
+        {
+          "name": "glutes",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Deep Squat Hold",
+      "pattern": "squat",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "time",
+      "target": 45,
+      "cue": "Sink into a deep squat, heels down, chest tall \u2014 relax and breathe into the hips.",
+      "complexity": "low",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": true,
+      "seconds": 45,
+      "muscles": [
+        {
+          "name": "quads",
+          "emphasis": "primary"
+        },
+        {
+          "name": "glutes",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Cossack Squat",
+      "pattern": "lunge",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 8,
+      "cue": "Shift side to side over one bent leg, other leg straight, stay low and controlled.",
+      "complexity": "medium",
+      "unilateral": true,
+      "complexOnly": false,
+      "mobility": true,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "quads",
+          "emphasis": "primary"
+        },
+        {
+          "name": "glutes",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "90/90 Hip Switch",
+      "pattern": "hinge",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 10,
+      "cue": "Seated, rotate both knees side to side between 90/90 positions, slow and controlled.",
+      "complexity": "low",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": true,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "glutes",
+          "emphasis": "primary"
+        },
+        {
+          "name": "core",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Couch Stretch",
+      "pattern": "lunge",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "time",
+      "target": 30,
+      "cue": "Back shin up a wall, front foot forward, square the hips and breathe into the hip flexor.",
+      "complexity": "low",
+      "unilateral": true,
+      "complexOnly": false,
+      "mobility": true,
+      "seconds": 30,
+      "muscles": [
+        {
+          "name": "quads",
+          "emphasis": "primary"
+        },
+        {
+          "name": "glutes",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "World's Greatest Stretch",
+      "pattern": "lunge",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 6,
+      "cue": "Deep lunge, drop the elbow inside the front foot, then rotate the top arm to the sky.",
+      "complexity": "medium",
+      "unilateral": true,
+      "complexOnly": false,
+      "mobility": true,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "glutes",
+          "emphasis": "primary"
+        },
+        {
+          "name": "back",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Ankle Rocks",
+      "pattern": "calf",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 12,
+      "cue": "Half-kneel, drive the front knee forward over the toes, heel glued down.",
+      "complexity": "low",
+      "unilateral": true,
+      "complexOnly": false,
+      "mobility": true,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "calves",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "name": "Scapular Push-Up",
+      "pattern": "press",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 12,
+      "cue": "In a plank with straight arms, pinch the shoulder blades together then push the floor away.",
+      "complexity": "low",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": true,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "shoulders",
+          "emphasis": "primary"
+        },
+        {
+          "name": "chest",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Wall Slides",
+      "pattern": "press",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 12,
+      "cue": "Back to the wall, slide the arms up and down keeping wrists and elbows on the wall.",
+      "complexity": "low",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": true,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "shoulders",
+          "emphasis": "primary"
+        },
+        {
+          "name": "back",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Thoracic Rotation",
+      "pattern": "pull",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 10,
+      "cue": "On all fours, hand behind the head, rotate the elbow down and then open to the ceiling.",
+      "complexity": "low",
+      "unilateral": true,
+      "complexOnly": false,
+      "mobility": true,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "back",
+          "emphasis": "primary"
+        },
+        {
+          "name": "shoulders",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Cat-Cow",
+      "pattern": "core",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 10,
+      "cue": "On all fours, alternate arching and rounding the spine, moving with the breath.",
+      "complexity": "low",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": true,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "back",
+          "emphasis": "primary"
+        },
+        {
+          "name": "core",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Dead Bug",
+      "pattern": "core",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 12,
+      "cue": "On your back, lower opposite arm and leg slowly, low back pinned to the floor.",
+      "complexity": "low",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": true,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "core",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "name": "Bird Dog",
+      "pattern": "core",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 10,
+      "cue": "All fours, extend opposite arm and leg, stay square, pause, return with control.",
+      "complexity": "low",
+      "unilateral": true,
+      "complexOnly": false,
+      "mobility": true,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "core",
+          "emphasis": "primary"
+        },
+        {
+          "name": "glutes",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Hollow Rock",
+      "pattern": "core",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 15,
+      "cue": "Hold a tight hollow (low back pinned) and rock back and forth as one rigid unit.",
+      "complexity": "medium",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "core",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "name": "Arch Rock",
+      "pattern": "core",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 15,
+      "cue": "Face-down, lift chest and legs into an arch and rock gently front to back.",
+      "complexity": "low",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "back",
+          "emphasis": "primary"
+        },
+        {
+          "name": "glutes",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Sit-Up",
+      "pattern": "core",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 20,
+      "cue": "Lie back, sit all the way up and reach past the knees, lower with control.",
+      "complexity": "low",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "core",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "name": "Russian Twist",
+      "pattern": "core",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 20,
+      "cue": "Seated, lean back, rotate side to side touching the floor each side (count = total).",
+      "complexity": "low",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "core",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "name": "Burpee Tuck Jump",
+      "pattern": "full",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 10,
+      "cue": "A burpee, then finish with an explosive tuck jump, knees to chest.",
+      "complexity": "high",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "quads",
+          "emphasis": "primary"
+        },
+        {
+          "name": "chest",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Pistol Squat",
+      "pattern": "squat",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 8,
+      "cue": "Single-leg squat, other leg straight out front, sit all the way down and stand.",
+      "complexity": "high",
+      "unilateral": true,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "quads",
+          "emphasis": "primary"
+        },
+        {
+          "name": "glutes",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Handstand Push-Up",
+      "pattern": "press",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 8,
+      "cue": "Kick up to a wall handstand, lower the head to the floor, press back up.",
+      "complexity": "high",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "shoulders",
+          "emphasis": "primary"
+        },
+        {
+          "name": "chest",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "1.5 Squat",
+      "pattern": "squat",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 12,
+      "cue": "Squat down, come up halfway, back down, then all the way up \u2014 that's one rep.",
+      "complexity": "medium",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "quads",
+          "emphasis": "primary"
+        },
+        {
+          "name": "glutes",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Jumping Jack",
+      "pattern": "full",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 30,
+      "cue": "Jump feet out and arms overhead, then back in \u2014 light and rhythmic.",
+      "complexity": "low",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "calves",
+          "emphasis": "primary"
+        },
+        {
+          "name": "shoulders",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Bulgarian Split Squat",
+      "pattern": "lunge",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 10,
+      "cue": "Rear foot elevated behind you, drop straight down on the front leg, drive up.",
+      "complexity": "medium",
+      "unilateral": true,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "quads",
+          "emphasis": "primary"
+        },
+        {
+          "name": "glutes",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Pike Raise",
+      "pattern": "core",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 10,
+      "cue": "From a pike/downward-dog, raise and lower with control through the shoulders and midline.",
+      "complexity": "medium",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "core",
+          "emphasis": "primary"
+        },
+        {
+          "name": "shoulders",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Skater Squat",
+      "pattern": "squat",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 10,
+      "cue": "Single-leg squat, rear leg bent behind, lower with control and stand tall.",
+      "complexity": "high",
+      "unilateral": true,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "quads",
+          "emphasis": "primary"
+        },
+        {
+          "name": "glutes",
+          "emphasis": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Wall Climb",
+      "pattern": "press",
+      "category": "bodyweight",
+      "loadType": "bodyweight",
+      "measure": "reps",
+      "target": 3,
+      "cue": "Feet on a wall, walk the hands in toward it climbing to a handstand, then back out.",
+      "complexity": "high",
+      "unilateral": false,
+      "complexOnly": false,
+      "mobility": false,
+      "seconds": 40,
+      "muscles": [
+        {
+          "name": "shoulders",
+          "emphasis": "primary"
+        },
+        {
+          "name": "core",
+          "emphasis": "secondary"
+        }
+      ]
+    }
+  ],
+  "workouts": [
+    {
+      "name": "Prison Mike",
+      "format": "for_time",
+      "scheme": "For time (14-min cap), in order: 60 jumping lunges, 20 prison burpees, 40 squats, 20 prison burpees, 60 jumping lunges",
+      "capMinutes": 14,
+      "rounds": null,
+      "repScheme": null,
+      "ladder": null,
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Jumping Lunge",
+          "reps": 60,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Prison Burpee",
+          "reps": 20,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Bodyweight Squat",
+          "reps": 40,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Prison Burpee",
+          "reps": 20,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Jumping Lunge",
+          "reps": 60,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "Atomic Ladder",
+      "format": "for_time",
+      "scheme": "For time (20-min cap): ascending ladder 1\u219210 \u2014 round 1 is 1 of each, up to round 10 (10 of each)",
+      "capMinutes": 20,
+      "rounds": null,
+      "repScheme": "ladder",
+      "ladder": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Push-Up",
+          "reps": null,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Atomic Sit-Up",
+          "reps": null,
+          "incrementPerMin": null
+        },
+        {
+          "name": "V-Up",
+          "reps": null,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "F#ck Corona (Not the Beer)",
+      "format": "for_time",
+      "scheme": "3 rounds for time: 25 burpees, 25 hand-release push-ups",
+      "capMinutes": 20,
+      "rounds": 3,
+      "repScheme": null,
+      "ladder": null,
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Burpees",
+          "reps": 25,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Hand-Release Push-Up",
+          "reps": 25,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "Shuttle 5RFT",
+      "format": "for_time",
+      "scheme": "5 rounds for time: 5 shuttle runs, 15 hand-release push-ups, 25 reverse lunges. (1 shuttle run = 2\u00d710 m. With a KB/DB, swap reverse lunges for 25 goblet lunges.)",
+      "capMinutes": 20,
+      "rounds": 5,
+      "repScheme": null,
+      "ladder": null,
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [
+        {
+          "whenEquipment": [
+            "kettlebell",
+            "dumbbell"
+          ],
+          "replace": "Reverse Lunge",
+          "with": "KB Goblet Lunge"
+        }
+      ],
+      "movements": [
+        {
+          "name": "Shuttle Run",
+          "reps": 5,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Hand-Release Push-Up",
+          "reps": 15,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Reverse Lunge",
+          "reps": 25,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "Lemmy",
+      "format": "for_time",
+      "scheme": "For time, descending ladder 50-40-30-20-10 of each: push-ups, air squats, hip thrusts",
+      "capMinutes": 20,
+      "rounds": null,
+      "repScheme": "ladder",
+      "ladder": [
+        50,
+        40,
+        30,
+        20,
+        10
+      ],
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Push-Up",
+          "reps": null,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Bodyweight Squat",
+          "reps": null,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Glute Bridge",
+          "reps": null,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "EMOM 16 Circuit",
+      "format": "emom",
+      "scheme": "EMOM 16 \u2014 every minute complete all four: 4 burpees, 4 push-ups, 8 squats, 8 jumping lunges. Cruise steady.",
+      "capMinutes": 16,
+      "rounds": null,
+      "repScheme": "emom_circuit",
+      "ladder": null,
+      "emomMinutes": 16,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Burpees",
+          "reps": 4,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Push-Up",
+          "reps": 4,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Bodyweight Squat",
+          "reps": 8,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Jumping Lunge",
+          "reps": 8,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "Death by Burpees",
+      "format": "emom",
+      "scheme": "EMOM \u2014 each minute: 10 jumping squats, 10 lunges, then burpees (start at 1, add 1 every minute). Go as far as possible.",
+      "capMinutes": 20,
+      "rounds": null,
+      "repScheme": "death_by",
+      "ladder": null,
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Jump Squat",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Reverse Lunge",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Burpees",
+          "reps": 1,
+          "incrementPerMin": 1
+        }
+      ]
+    },
+    {
+      "name": "Burpee & Core 3RFT",
+      "format": "for_time",
+      "scheme": "3 rounds for time: 15 burpees, 15 hollow rocks, 15 v-ups, 15 arch rocks, 15 hand-release push-ups",
+      "capMinutes": 18,
+      "rounds": 3,
+      "repScheme": null,
+      "ladder": null,
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Burpees",
+          "reps": 15,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Hollow Rock",
+          "reps": 15,
+          "incrementPerMin": null
+        },
+        {
+          "name": "V-Up",
+          "reps": 15,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Arch Rock",
+          "reps": 15,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Hand-Release Push-Up",
+          "reps": 15,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "Fast AMRAP 10",
+      "format": "amrap",
+      "scheme": "AMRAP 10: 7 burpees, 14 air squats, 28 mountain climbers",
+      "capMinutes": 10,
+      "rounds": null,
+      "repScheme": null,
+      "ladder": null,
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Burpees",
+          "reps": 7,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Bodyweight Squat",
+          "reps": 14,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Mountain Climbers",
+          "reps": 28,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "The Pyramid",
+      "format": "for_time",
+      "scheme": "For time, pyramid up and back down (with 10 burpees between each): 50 air squats, 40 sit-ups, 30 lunges, 20 KB swings, 10 push-ups, 20 KB swings, 30 lunges, 40 sit-ups, 50 air squats",
+      "capMinutes": 20,
+      "rounds": null,
+      "repScheme": "chipper",
+      "ladder": null,
+      "emomMinutes": null,
+      "equipment": [
+        "kettlebell"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Bodyweight Squat",
+          "reps": 50,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Burpees",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Sit-Up",
+          "reps": 40,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Burpees",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Reverse Lunge",
+          "reps": 30,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Burpees",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "KB Swing",
+          "reps": 20,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Burpees",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Push-Up",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Burpees",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "KB Swing",
+          "reps": 20,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Burpees",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Reverse Lunge",
+          "reps": 30,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Burpees",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Sit-Up",
+          "reps": 40,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Burpees",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Bodyweight Squat",
+          "reps": 50,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "Arca Lockdown Battle \u2014 Workout 4",
+      "format": "for_time",
+      "scheme": "For time (20-min cap): 100 air squats, 50 burpees, 80 lunges, 40 hand-release push-ups, 60 jumping squats, 30 burpee tuck jumps, 40 pistols, 20 handstand push-ups",
+      "capMinutes": 20,
+      "rounds": null,
+      "repScheme": "chipper",
+      "ladder": null,
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Bodyweight Squat",
+          "reps": 100,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Burpees",
+          "reps": 50,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Reverse Lunge",
+          "reps": 80,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Hand-Release Push-Up",
+          "reps": 40,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Jump Squat",
+          "reps": 60,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Burpee Tuck Jump",
+          "reps": 30,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Pistol Squat",
+          "reps": 40,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Handstand Push-Up",
+          "reps": 20,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "EMOM 20 \u2014 Rope",
+      "format": "emom",
+      "scheme": "EMOM 20 \u2014 min 1: 50 double unders, min 2: 20 russian twists, min 3: 20 air squats, min 4: rest. Repeat the 4-min cycle.",
+      "capMinutes": 20,
+      "rounds": null,
+      "repScheme": "emom_rotating",
+      "ladder": null,
+      "emomMinutes": 20,
+      "equipment": [
+        "skipping_rope"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Double Unders",
+          "reps": 50,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Russian Twist",
+          "reps": 20,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Bodyweight Squat",
+          "reps": 20,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "Death By 3s",
+      "format": "emom",
+      "scheme": "EMOM \u2014 minute 1: 3 burpees, 3 air squats, 3 sit-ups; add 1 rep to each movement every minute until you can't finish within the minute.",
+      "capMinutes": 20,
+      "rounds": null,
+      "repScheme": "death_by",
+      "ladder": null,
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Burpees",
+          "reps": 3,
+          "incrementPerMin": 1
+        },
+        {
+          "name": "Bodyweight Squat",
+          "reps": 3,
+          "incrementPerMin": 1
+        },
+        {
+          "name": "Sit-Up",
+          "reps": 3,
+          "incrementPerMin": 1
+        }
+      ]
+    },
+    {
+      "name": "Sprint 84 Lockdown",
+      "format": "for_time",
+      "scheme": "For time, descending ladder 21-18-15-12-9-6-3 of each: v-ups, 1.5 squats, jumping jacks",
+      "capMinutes": 20,
+      "rounds": null,
+      "repScheme": "ladder",
+      "ladder": [
+        21,
+        18,
+        15,
+        12,
+        9,
+        6,
+        3
+      ],
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "V-Up",
+          "reps": null,
+          "incrementPerMin": null
+        },
+        {
+          "name": "1.5 Squat",
+          "reps": null,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Jumping Jack",
+          "reps": null,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "At-Home Strength \u2014 5 Rounds",
+      "format": "quality",
+      "scheme": "5 rounds for quality (rest 1 min between): 10 strict handstand push-ups, 10/10 Bulgarian split squats (1.5 reps), 10 pike raises",
+      "capMinutes": 20,
+      "rounds": 5,
+      "repScheme": null,
+      "ladder": null,
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Handstand Push-Up",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Bulgarian Split Squat",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Pike Raise",
+          "reps": 10,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "Core Ladder",
+      "format": "for_time",
+      "scheme": "For time, ascending ladder 1\u219210 of hand-release push-ups, atomic sit-ups, v-ups \u2014 with 20 mountain climbers before each round",
+      "capMinutes": 20,
+      "rounds": null,
+      "repScheme": "ladder",
+      "ladder": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": {
+        "name": "Mountain Climbers",
+        "reps": 20
+      },
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Hand-Release Push-Up",
+          "reps": null,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Atomic Sit-Up",
+          "reps": null,
+          "incrementPerMin": null
+        },
+        {
+          "name": "V-Up",
+          "reps": null,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "10 RFT \u2014 Burpee / Sit-up / Squat",
+      "format": "for_time",
+      "scheme": "10 rounds for time: 10 burpees, 20 sit-ups, 30 air squats. Go fast, unbroken if you can.",
+      "capMinutes": 20,
+      "rounds": 10,
+      "repScheme": null,
+      "ladder": null,
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [
+        {
+          "whenEquipment": [
+            "kettlebell",
+            "dumbbell"
+          ],
+          "replace": "Sit-Up",
+          "with": "KB Swing"
+        },
+        {
+          "whenEquipment": [
+            "kettlebell",
+            "dumbbell"
+          ],
+          "replace": "Bodyweight Squat",
+          "with": "Goblet Squat"
+        }
+      ],
+      "movements": [
+        {
+          "name": "Burpees",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Sit-Up",
+          "reps": 20,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Bodyweight Squat",
+          "reps": 30,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "At-Home Strength \u2014 15 min",
+      "format": "quality",
+      "scheme": "15 minutes for quality: 10 skater squats, 3 wall climbs, 15 v-ups",
+      "capMinutes": 15,
+      "rounds": null,
+      "repScheme": null,
+      "ladder": null,
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Skater Squat",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Wall Climb",
+          "reps": 3,
+          "incrementPerMin": null
+        },
+        {
+          "name": "V-Up",
+          "reps": 15,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "Arca Build",
+      "format": "for_time",
+      "scheme": "For time (15-min cap), adding a movement each block: (10 push-ups, 25 air squats) \u2192 (+50 burpees) \u2192 (+100 sit-ups). Good form throughout.",
+      "capMinutes": 15,
+      "rounds": null,
+      "repScheme": "chipper",
+      "ladder": null,
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Push-Up",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Bodyweight Squat",
+          "reps": 25,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Push-Up",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Bodyweight Squat",
+          "reps": 25,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Burpees",
+          "reps": 50,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Push-Up",
+          "reps": 10,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Bodyweight Squat",
+          "reps": 25,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Burpees",
+          "reps": 50,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Sit-Up",
+          "reps": 100,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "A Hard Days Lockdown",
+      "format": "for_time",
+      "scheme": "3 rounds for time: 33 1.5 squats, 22 v-ups, 11 burpee tuck jumps",
+      "capMinutes": 20,
+      "rounds": 3,
+      "repScheme": null,
+      "ladder": null,
+      "emomMinutes": null,
+      "equipment": [
+        "bodyweight"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "1.5 Squat",
+          "reps": 33,
+          "incrementPerMin": null
+        },
+        {
+          "name": "V-Up",
+          "reps": 22,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Burpee Tuck Jump",
+          "reps": 11,
+          "incrementPerMin": null
+        }
+      ]
+    },
+    {
+      "name": "EMOM 20 \u2014 Grinder",
+      "format": "emom",
+      "scheme": "EMOM 20 (trimmed from EMOM 40) \u2014 min 1: 12 burpees, min 2: 24 goblet squats, min 3: 24 KB swings, min 4: 12 thrusters, min 5: 15 jump squats, min 6: 15 reverse lunges, min 7: 15 v-ups, min 8: rest. Repeat. (Original used box jumps \u2014 swapped to jump squats.)",
+      "capMinutes": 20,
+      "rounds": null,
+      "repScheme": "emom_rotating",
+      "ladder": null,
+      "emomMinutes": 20,
+      "equipment": [
+        "kettlebell",
+        "dumbbell"
+      ],
+      "buyIn": null,
+      "substitutions": [],
+      "movements": [
+        {
+          "name": "Burpees",
+          "reps": 12,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Goblet Squat",
+          "reps": 24,
+          "incrementPerMin": null
+        },
+        {
+          "name": "KB Swing",
+          "reps": 24,
+          "incrementPerMin": null
+        },
+        {
+          "name": "KB Thruster",
+          "reps": 12,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Jump Squat",
+          "reps": 15,
+          "incrementPerMin": null
+        },
+        {
+          "name": "Reverse Lunge",
+          "reps": 15,
+          "incrementPerMin": null
+        },
+        {
+          "name": "V-Up",
+          "reps": 15,
+          "incrementPerMin": null
         }
       ]
     }
