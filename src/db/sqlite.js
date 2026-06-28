@@ -18,6 +18,8 @@ const SCHEMA_VERSION = 7;
 
 // Drop order: children before parents (FK-safe).
 const DROP_ALL = `
+DROP TABLE IF EXISTS progress_photos;
+DROP TABLE IF EXISTS weight_log;
 DROP TABLE IF EXISTS session_movements;
 DROP TABLE IF EXISTS session_equipment;
 DROP TABLE IF EXISTS movement_progress;
@@ -51,6 +53,22 @@ CREATE TABLE IF NOT EXISTS profile (
   start_date TEXT,
   fitness_level TEXT,
   owned_equipment TEXT
+);
+
+-- Personal progress tracking (You tab). Added additively — created on launch by
+-- CREATE TABLE IF NOT EXISTS, so no SCHEMA_VERSION bump / data wipe is needed.
+CREATE TABLE IF NOT EXISTS progress_photos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  date TEXT NOT NULL,
+  uri TEXT NOT NULL,
+  note TEXT,
+  created_at TEXT
+);
+CREATE TABLE IF NOT EXISTS weight_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  date TEXT NOT NULL,
+  weight_kg REAL NOT NULL,
+  created_at TEXT
 );
 
 CREATE TABLE IF NOT EXISTS muscle_groups (

@@ -13,6 +13,7 @@ import ProfileScreen from '../screens/ProfileScreen';
 import AboutScreen from '../screens/AboutScreen';
 import HistoryScreen from '../screens/HistoryScreen';
 import SessionDetailScreen from '../screens/SessionDetailScreen';
+import ProgressScreen from '../screens/ProgressScreen';
 import EquipmentScreen from '../screens/EquipmentScreen';
 import SuggestionScreen from '../screens/SuggestionScreen';
 import RunSessionScreen from '../screens/RunSessionScreen';
@@ -101,6 +102,11 @@ export default function RootNavigator() {
             name="SessionDetail"
             component={SessionDetailScreen}
             options={{ ...stackHeader, presentation: 'modal', headerShown: true, title: 'Session' }}
+          />
+          <Stack.Screen
+            name="Progress"
+            component={ProgressScreen}
+            options={{ ...stackHeader, presentation: 'modal', headerShown: true, title: 'Progress' }}
           />
         </Stack.Navigator>
       )}

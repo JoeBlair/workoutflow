@@ -38,7 +38,22 @@
       "expo-audio",
       "expo-web-browser",
       "expo-notifications",
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "WorkoutFlow uses your photos so you can add progress pictures.",
+          "cameraPermission": "WorkoutFlow uses the camera to take progress photos."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "WorkoutFlow saves your progress photos to your camera roll.",
+          "savePhotosPermission": "WorkoutFlow saves your progress photos to your camera roll.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ]
     ],
     "extra": {
       "eas": {

@@ -145,7 +145,11 @@ export default function ProfileScreen() {
           </View>
         )}
 
-        <Pressable onPress={() => navigation.navigate('About')} style={[styles.aboutRow, { marginTop: 28 }]}>
+        <Pressable onPress={() => navigation.navigate('Progress')} style={[styles.aboutRow, { marginTop: 28 }]}>
+          <Text style={[styles.aboutText, { color: colors.ink }]}>Progress — photos & weight</Text>
+          <Text style={styles.aboutChevron}>›</Text>
+        </Pressable>
+        <Pressable onPress={() => navigation.navigate('About')} style={styles.aboutRow}>
           <Text style={styles.aboutText}>About WorkoutFlow</Text>
           <Text style={styles.aboutChevron}>›</Text>
         </Pressable>

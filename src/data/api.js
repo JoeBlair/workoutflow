@@ -339,6 +339,52 @@ export async function fetchProgressHighlights() {
   }));
 }
 
+// ───────────────────── progress tracking (You tab) ─────────────────────
+export async function addProgressPhoto({ uri, note = null }) {
+  const db = await getDb();
+  await db.runAsync(
+    'INSERT INTO progress_photos (date, uri, note, created_at) VALUES (?, ?, ?, ?)',
+    dayKey(new Date()),
+    uri,
+    note,
+    new Date().toISOString()
+  );
+}
+
+// Oldest → newest, so first = your starting photo, last = most recent.
+export async function fetchProgressPhotos() {
+  const db = await getDb();
+  const rows = await db.getAllAsync(
+    'SELECT id, date, uri, note FROM progress_photos ORDER BY date ASC, id ASC'
+  );
+  return rows.map((r) => ({ id: r.id, date: r.date, uri: r.uri, note: r.note }));
+}
+
+export async function deleteProgressPhoto(id) {
+  const db = await getDb();
+  await db.runAsync('DELETE FROM progress_photos WHERE id = ?', id);
+}
+
+export async function logWeight({ weightKg }) {
+  const db = await getDb();
+  await db.runAsync(
+    'INSERT INTO weight_log (date, weight_kg, created_at) VALUES (?, ?, ?)',
+    dayKey(new Date()),
+    weightKg,
+    new Date().toISOString()
+  );
+}
+
+// Oldest → newest for the trend sparkline.
+export async function fetchWeights(limit = 60) {
+  const db = await getDb();
+  const rows = await db.getAllAsync(
+    'SELECT id, date, weight_kg FROM weight_log ORDER BY date DESC, id DESC LIMIT ?',
+    limit
+  );
+  return rows.map((r) => ({ id: r.id, date: r.date, weightKg: r.weight_kg })).reverse();
+}
+
 // ───────────────────────────── writes ─────────────────────────────
 // A session is created only when completed (one row per day = done).
 // Pool day logs explicit per-set rows from the dial: setRows = [{ movementId,
