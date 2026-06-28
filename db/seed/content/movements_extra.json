@@ -58,5 +58,29 @@
     "complexity": "high",
     "unilateral": false,
     "cue": "Navy SEAL burpee: drop to plank, three knee-tucks, a push-up, then jump up."
+  },
+  {
+    "name": "Atomic Sit-Up",
+    "equipment": "bodyweight",
+    "pattern": "core",
+    "primary": "core",
+    "secondary": null,
+    "measure": "reps",
+    "target": 15,
+    "complexity": "medium",
+    "unilateral": false,
+    "cue": "Sit up and draw both knees in together, reaching the hands past the knees, then extend back out."
+  },
+  {
+    "name": "V-Up",
+    "equipment": "bodyweight",
+    "pattern": "core",
+    "primary": "core",
+    "secondary": null,
+    "measure": "reps",
+    "target": 12,
+    "complexity": "medium",
+    "unilateral": false,
+    "cue": "Lie flat, lift legs and torso together into a V, reach for your toes, lower with control."
   }
 ]
