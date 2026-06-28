@@ -34,5 +34,29 @@
     "complexity": "medium",
     "unilateral": false,
     "cue": "Bells in the rack, sit between the knees, chest tall, drive up."
+  },
+  {
+    "name": "Jumping Lunge",
+    "equipment": "bodyweight",
+    "pattern": "lunge",
+    "primary": "quads",
+    "secondary": "glutes",
+    "measure": "reps",
+    "target": 20,
+    "complexity": "medium",
+    "unilateral": false,
+    "cue": "Drop into a lunge, jump and switch legs in the air, land soft. Count = total reps."
+  },
+  {
+    "name": "Prison Burpee",
+    "equipment": "bodyweight",
+    "pattern": "full",
+    "primary": "chest",
+    "secondary": "quads",
+    "measure": "reps",
+    "target": 10,
+    "complexity": "high",
+    "unilateral": false,
+    "cue": "Navy SEAL burpee: drop to plank, three knee-tucks, a push-up, then jump up."
   }
 ]
