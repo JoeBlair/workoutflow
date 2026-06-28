@@ -50,13 +50,31 @@ test('each session carries the muscle region for its focus', () => {
 
 test('sessions are labelled by format · focus, with stable week-scoped ids', () => {
   const wo = weekSessions(3, 0)[0];
-  assert.ok(/^(AMRAP|EMOM|TABATA) · /.test(wo.label));
+  assert.ok(/^(AMRAP|EMOM|TABATA|QUALITY) · /.test(wo.label));
   assert.ok(wo.id.startsWith('w0-'));
   assert.notEqual(weekSessions(3, 0)[0].id, weekSessions(3, 1)[0].id);
 });
 
 test('workout formats rotate week to week (variety)', () => {
   assert.notEqual(weekSessions(3, 0)[0].format, weekSessions(3, 1)[0].format);
+});
+
+test('same-focus days within a week differ in BOTH format and variety seed', () => {
+  // 4-day week = Lower, Upper, Lower, Upper
+  const s = weekSessions(4, 0);
+  const uppers = s.filter((x) => x.focus === 'Upper body');
+  const lowers = s.filter((x) => x.focus === 'Lower body');
+  assert.equal(uppers.length, 2);
+  assert.notEqual(uppers[0].format, uppers[1].format); // different type
+  assert.notEqual(uppers[0].seed, uppers[1].seed); // → different exercises
+  assert.notEqual(lowers[0].format, lowers[1].format);
+  assert.notEqual(lowers[0].seed, lowers[1].seed);
+});
+
+test("'quality' is part of the format rotation", () => {
+  const formats = new Set();
+  for (let wk = 0; wk < 4; wk++) for (const s of weekSessions(4, wk)) formats.add(s.format);
+  assert.ok(formats.has('quality'));
 });
 
 test('weekIndexFor counts weeks from the plan start', () => {

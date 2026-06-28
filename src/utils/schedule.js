@@ -4,7 +4,10 @@
 // targets across the 8-week block. No running/cardio — the formats ARE the
 // conditioning. No imports; CommonJS for `node --test`.
 
-const FORMATS = ['amrap', 'emom', 'tabata'];
+// Generated workout formats. 'quality' = spend the 20 min doing the work as well as
+// possible (controlled, no rush) rather than racing. 4 formats so that same-focus
+// days within a week always get DIFFERENT types.
+const WORKOUT_FORMATS = ['amrap', 'emom', 'tabata', 'quality'];
 
 const DAY_OPTIONS = [1, 2, 3, 4, 5, 6];
 const DAYS_MIN = 1;
@@ -89,14 +92,22 @@ function weekSessions(days, weekIndex, level = 'returning') {
   const focuses = SPLITS[n] || SPLITS[3];
   const ph = weekPhase(weekIndex, level);
   const scalar = levelScalar(level);
+  const seenFocus = {}; // how many times this focus has appeared earlier this week
   return focuses.map((focus, k) => {
-    const format = FORMATS[(k + weekIndex) % FORMATS.length]; // rotates week to week
+    // Format by POSITION-IN-WEEK across 4 formats → same-focus days differ in type.
+    const format = WORKOUT_FORMATS[(k + weekIndex) % WORKOUT_FORMATS.length];
+    // Variety seed: 0 for the 1st Upper day, 1 for the 2nd, … (+weekIndex so it also
+    // rotates week to week). The suggester uses it to pick DIFFERENT movements, so two
+    // same-focus days in a week are never the same workout.
+    const variant = seenFocus[focus] || 0;
+    seenFocus[focus] = variant + 1;
     return {
       id: `w${weekIndex}-wo${k}`,
       kind: 'workout',
       format,
       focus,
       focusGroups: FOCUS_GROUPS[focus] || null,
+      seed: variant + weekIndex,
       intensity: Math.round(ph.intensity * scalar * 100) / 100, // periodisation × level
       label: `${format.toUpperCase()} · ${focus}`,
     };

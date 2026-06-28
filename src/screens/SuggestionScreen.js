@@ -13,6 +13,7 @@ const FORMAT_BLURB = {
   amrap: 'As many rounds as possible in 20 minutes.',
   emom: 'Every minute on the minute, for 20 minutes.',
   tabata: '20s on / 10s off · 8 rounds × 4 blocks.',
+  quality: 'For quality — 20 minutes, move well and controlled. No rush.',
 };
 
 function daysSinceEpoch() {
@@ -44,6 +45,7 @@ export default function SuggestionScreen() {
         intensity: session?.intensity ?? 1,
         progress,
         focusGroups: session?.focusGroups ?? null,
+        roll: session?.seed ?? 0, // variety: same-focus days pick different movements
       }),
     [format, gap, movements, selectedEquip, session, progress]
   );

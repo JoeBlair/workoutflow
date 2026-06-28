@@ -48,6 +48,14 @@ test('TABATA single exercise = one block, no block-rest', () => {
   assert.equal(t.totalSeconds, 240);
 });
 
+test('QUALITY: round-counted 20-min block (AMRAP-shaped, own format tag)', () => {
+  const t = buildTimeline('quality', ex);
+  assert.equal(t.format, 'quality');
+  assert.equal(t.roundCounted, true);
+  assert.equal(t.totalSeconds, 1200);
+  assert.equal(t.exercises.length, 4);
+});
+
 test('pickFormat rotates and never repeats yesterday', () => {
   assert.equal(pickFormat(0), 'amrap');
   assert.equal(pickFormat(1), 'emom');
@@ -56,7 +64,7 @@ test('pickFormat rotates and never repeats yesterday', () => {
 });
 
 test('exerciseCount stays ≤5 for every format', () => {
-  for (const f of ['amrap', 'emom', 'tabata']) {
+  for (const f of ['amrap', 'emom', 'tabata', 'quality']) {
     assert.ok(exerciseCount(f) >= 1 && exerciseCount(f) <= 5);
   }
 });

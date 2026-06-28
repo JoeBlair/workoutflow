@@ -97,8 +97,15 @@ function buildTabata(exercises) {
   return { format: 'tabata', roundCounted: false, totalSeconds, exercises, segments, blocks };
 }
 
+// "For quality" — a 20-min block done unhurried (controlled rounds, good form). Same
+// round-counted shape as AMRAP under the hood; the framing/copy differ in the UI.
+function buildQuality(exercises) {
+  return { ...buildAmrap(exercises), format: 'quality' };
+}
+
 function buildTimeline(format, exercises) {
   if (format === 'amrap') return buildAmrap(exercises);
+  if (format === 'quality') return buildQuality(exercises);
   if (format === 'emom') return buildEmom(exercises);
   if (format === 'tabata') return buildTabata(exercises);
   throw new Error(`unknown format: ${format}`);
@@ -106,7 +113,7 @@ function buildTimeline(format, exercises) {
 
 // Format rotation: app-chosen, varied day to day, not yesterday's. `seed` is a day
 // index (or any integer); `last` is yesterday's format (optional) to avoid repeats.
-const FORMATS = ['amrap', 'emom', 'tabata'];
+const FORMATS = ['amrap', 'emom', 'tabata', 'quality'];
 function pickFormat(seed, last = null) {
   let f = FORMATS[((seed % FORMATS.length) + FORMATS.length) % FORMATS.length];
   if (f === last) f = FORMATS[(FORMATS.indexOf(f) + 1) % FORMATS.length];
@@ -116,6 +123,7 @@ function pickFormat(seed, last = null) {
 // How many exercises a format wants (≤5, simple).
 function exerciseCount(format) {
   if (format === 'amrap') return 4; // a round of 4
+  if (format === 'quality') return 4; // controlled rounds of 4
   if (format === 'emom') return 3; // rotated across the minutes
   return 4; // tabata: one per 4-min block
 }
