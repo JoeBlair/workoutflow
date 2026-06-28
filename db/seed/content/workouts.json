@@ -39,9 +39,9 @@
     "ladder": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
     "scheme": "For time (20-min cap): ascending ladder 1→10 — round 1 is 1 of each, round 2 is 2 of each, up to round 10 (10 of each)",
     "movements": [
-      { "name": "Push-Up", "reps": 55 },
-      { "name": "Atomic Sit-Up", "reps": 55 },
-      { "name": "V-Up", "reps": 55 }
+      { "name": "Push-Up" },
+      { "name": "Atomic Sit-Up" },
+      { "name": "V-Up" }
     ]
   }
 ]

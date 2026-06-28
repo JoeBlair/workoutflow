@@ -34,5 +34,12 @@ Three files:
 - **muscle (primary/secondary):** one of the 9 groups above
 - **format (workouts):** `amrap, emom, tabata, for_time`
 - Reps in a workout/complex are PER MOVEMENT and override the movement's default.
+- **Two rep styles for workouts:**
+  - **Fixed / chipper** (e.g. Prison Mike): each movement has its own `reps`; do them in
+    the listed order. The user sees each step's reps and ticks down the list.
+  - **Ladder** (e.g. Atomic Ladder): add `"rep_scheme": "ladder"` + a `"ladder"` array
+    (e.g. `[1,2,3,...,10]`) and list movements by **name only — no `reps`**. Round N shows
+    N reps of each movement; the total per movement (sum of the ladder) is derived
+    automatically for volume/history. The user sees the *current round's* reps, never the total.
 - Tip: match existing library names exactly (e.g. CrossFit "Air Squat" → use the library's
   "Bodyweight Squat"). Ask Claude for the current movement list if unsure.
