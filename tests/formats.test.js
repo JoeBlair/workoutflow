@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { buildTimeline, pickFormat, exerciseCount } = require('../src/utils/formats');
+const { buildTimeline, pickFormat, exerciseCount, emomMinuteMoves } = require('../src/utils/formats');
 
 // Station shape — matches what suggest.buildWorkout produces (movement + unit + target).
 function st(id, name, target, unit = 'reps') {
@@ -54,6 +54,19 @@ test('QUALITY: round-counted 20-min block (AMRAP-shaped, own format tag)', () =>
   assert.equal(t.roundCounted, true);
   assert.equal(t.totalSeconds, 1200);
   assert.equal(t.exercises.length, 4);
+});
+
+test('emomMinuteMoves: circuit = all every minute; rotating cycles; death-by grows', () => {
+  const circuit = { repScheme: 'emom_circuit', movements: [{ name: 'A', reps: 4 }, { name: 'B', reps: 8 }] };
+  assert.deepEqual(emomMinuteMoves(circuit, 3).map((m) => m.name), ['A', 'B']);
+
+  const rotating = { repScheme: 'emom_rotating', movements: [{ name: 'A', reps: 50 }, { name: 'B', reps: 20 }, { name: 'C', reps: 20 }] };
+  assert.equal(emomMinuteMoves(rotating, 1)[0].name, 'A');
+  assert.equal(emomMinuteMoves(rotating, 4)[0].name, 'A'); // wraps every 3
+
+  const deathBy = { repScheme: 'death_by', movements: [{ name: 'Burpee', reps: 3, incrementPerMin: 1 }] };
+  assert.equal(emomMinuteMoves(deathBy, 1)[0].reps, 3);
+  assert.equal(emomMinuteMoves(deathBy, 5)[0].reps, 7); // 3 + 4×1
 });
 
 test('pickFormat rotates and never repeats yesterday', () => {

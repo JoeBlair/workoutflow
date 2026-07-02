@@ -120,6 +120,22 @@ function pickFormat(seed, last = null) {
   return f;
 }
 
+// The movements (with the correct per-minute reps) for minute `n` of a named EMOM
+// library workout. Handles the three EMOM shapes: circuit (all moves every minute),
+// rotating (one move per minute, cycling), and death-by (reps grow each minute).
+function emomMinuteMoves(workout, n) {
+  const ms = workout.movements || [];
+  if (workout.repScheme === 'emom_circuit') return ms.map((m) => ({ name: m.name, reps: m.reps ?? null }));
+  if (workout.repScheme === 'death_by')
+    return ms.map((m) => ({
+      name: m.name,
+      reps: (m.reps || 0) + (m.incrementPerMin ? (n - 1) * m.incrementPerMin : 0),
+    }));
+  if (ms.length === 0) return [];
+  const m = ms[(n - 1) % ms.length];
+  return [{ name: m.name, reps: m.reps ?? null }];
+}
+
 // How many exercises a format wants (≤5, simple).
 function exerciseCount(format) {
   if (format === 'amrap') return 4; // a round of 4
@@ -136,5 +152,6 @@ module.exports = {
   buildTabata,
   pickFormat,
   exerciseCount,
+  emomMinuteMoves,
   FORMATS,
 };

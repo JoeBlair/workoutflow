@@ -8,6 +8,8 @@ import { useApp } from '../context/AppContext';
 import DialLogger from '../components/DialLogger';
 import Celebration from '../components/Celebration';
 import { Eyebrow } from '../components/ui';
+import { emomMinuteMoves } from '../utils/formats';
+import { initBeeper, disposeBeeper, beepTick, beepEnd } from '../utils/beeper';
 import { colors, fonts } from '../theme/colors';
 
 function mmss(sec) {
@@ -36,16 +38,48 @@ export default function WorkoutRunScreen() {
   const [paused, setPaused] = useState(false);
   const [rpe, setRpe] = useState(7);
   const [doneRpe, setDoneRpe] = useState(null);
+  const [minute, setMinute] = useState(1); // EMOM: current minute
+  const [secLeft, setSecLeft] = useState(60); // EMOM: seconds left this minute
   const pausedRef = useRef(false);
+  const secRef = useRef(60);
+  const minRef = useRef(1);
   const close = () => navigation.popToTop();
+
+  // EMOM library workouts run as minute intervals (with a 3-2-1 beeper); everything
+  // else is a count-up race to the cap.
+  const isEmom = workout?.format === 'emom';
+  const emomTotal = workout?.emomMinutes || workout?.capMinutes || 20;
+
+  useEffect(() => {
+    initBeeper();
+    return () => disposeBeeper();
+  }, []);
 
   useEffect(() => {
     if (phase !== 'run') return undefined;
     const id = setInterval(() => {
-      if (!pausedRef.current) setElapsed((e) => e + 1);
+      if (pausedRef.current) return;
+      setElapsed((e) => e + 1);
+      if (!isEmom) return;
+      const next = secRef.current - 1;
+      secRef.current = next;
+      setSecLeft(next);
+      if (next === 3 || next === 2 || next === 1) beepTick();
+      if (next <= 0) {
+        beepEnd();
+        const nm = minRef.current + 1;
+        if (nm > emomTotal) {
+          setPhase('rpe');
+          return;
+        }
+        minRef.current = nm;
+        setMinute(nm);
+        secRef.current = 60;
+        setSecLeft(60);
+      }
     }, 1000);
     return () => clearInterval(id);
-  }, [phase]);
+  }, [phase, isEmom, emomTotal]);
 
   if (!workout) {
     return (
@@ -113,6 +147,35 @@ export default function WorkoutRunScreen() {
         <View style={styles.bottom}>
           <Pressable onPress={save} style={styles.primaryBtn}>
             <Text style={styles.primaryText}>SAVE</Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (phase === 'run' && isEmom) {
+    const moves = emomMinuteMoves(workout, minute);
+    return (
+      <SafeAreaView style={styles.safe}>
+        <TopBar label={workout.name} onClose={close} />
+        <View style={styles.hero}>
+          <Eyebrow color={colors.sage}>MINUTE {minute} / {emomTotal}</Eyebrow>
+          <Text style={[styles.clock, secLeft <= 3 && { color: colors.sage }]}>{mmss(Math.max(0, secLeft))}</Text>
+          <View style={styles.emomMoves}>
+            {moves.map((m, i) => (
+              <Text key={i} style={styles.emomMove}>
+                {m.reps != null ? `${m.reps}  ` : ''}
+                {m.name}
+              </Text>
+            ))}
+          </View>
+        </View>
+        <View style={styles.bottom}>
+          <Pressable onPress={togglePause} style={styles.pauseBtn}>
+            <Text style={styles.pauseText}>{paused ? '▶  Resume' : '❚❚  Pause'}</Text>
+          </Pressable>
+          <Pressable onPress={() => setPhase('rpe')} style={styles.primaryBtn}>
+            <Text style={styles.primaryText}>FINISH</Text>
           </Pressable>
         </View>
       </SafeAreaView>
@@ -191,6 +254,8 @@ const styles = StyleSheet.create({
   clock: { fontSize: 92, fontWeight: fonts.weightBlack, color: colors.ink, letterSpacing: -2, lineHeight: 100, marginTop: 4 },
   clockOver: { color: colors.muted },
   capLabel: { fontSize: 13, color: colors.muted, fontWeight: fonts.weightBold, letterSpacing: 1, textTransform: 'uppercase' },
+  emomMoves: { marginTop: 22, alignItems: 'center', gap: 8 },
+  emomMove: { fontSize: 21, color: colors.ink, fontWeight: fonts.weightMed, textAlign: 'center' },
   card: {
     alignSelf: 'stretch',
     backgroundColor: colors.card,
