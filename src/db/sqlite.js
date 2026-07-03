@@ -14,8 +14,9 @@ const DB_NAME = 'workoutflow.db';
 // movement_progress) + simplified equipment; v6 = plan_slot (which weekly plan
 // session a completion satisfies); v7 = profile personalisation (fitness_level +
 // owned_equipment) from onboarding; v8 = movement.mobility + named workout library
-// (workouts + workout_movements), seeded from db/seed/content.
-const SCHEMA_VERSION = 8;
+// (workouts + workout_movements), seeded from db/seed/content; v9 = force-heal
+// workout_sessions.name for devices that migrated to a partial v8 (missing that column).
+const SCHEMA_VERSION = 9;
 
 // Drop order: children before parents (FK-safe). NOTE: progress_photos and weight_log
 // are USER DATA and are deliberately NOT dropped here — a library reseed must never
@@ -339,7 +340,8 @@ export async function initDb() {
     (await hasColumn(db, 'workout_sessions', 'plan_slot')) &&
     (await hasColumn(db, 'profile', 'fitness_level')) &&
     (await hasColumn(db, 'profile', 'owned_equipment')) &&
-    (await hasColumn(db, 'movements', 'mobility'));
+    (await hasColumn(db, 'movements', 'mobility')) &&
+    (await hasColumn(db, 'workout_sessions', 'name'));
 
   if (version < SCHEMA_VERSION || !schemaCurrent) {
     await db.execAsync('PRAGMA foreign_keys = OFF;');
