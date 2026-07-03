@@ -2899,14 +2899,14 @@ module.exports = {
       ]
     },
     {
-      "name": "EMOM 20 \u2014 Grinder",
+      "name": "EMOM Grinder",
       "format": "emom",
-      "scheme": "EMOM 20 (trimmed from EMOM 40) \u2014 min 1: 12 burpees, min 2: 24 goblet squats, min 3: 24 KB swings, min 4: 12 thrusters, min 5: 15 jump squats, min 6: 15 reverse lunges, min 7: 15 v-ups, min 8: rest. Repeat. (Original used box jumps \u2014 swapped to jump squats.)",
-      "capMinutes": 20,
+      "scheme": "EMOM \u2014 an 8-minute cycle done twice (16 min): min 1: 12 burpees, min 2: 24 goblet squats, min 3: 24 KB swings, min 4: 12 thrusters, min 5: 15 jump squats, min 6: 15 reverse lunges, min 7: 15 v-ups, min 8: rest. (Original used box jumps \u2014 swapped to jump squats.)",
+      "capMinutes": 16,
       "rounds": null,
       "repScheme": "emom_rotating",
       "ladder": null,
-      "emomMinutes": 20,
+      "emomMinutes": 16,
       "equipment": [
         "kettlebell",
         "dumbbell"

@@ -265,13 +265,13 @@
     ]
   },
   {
-    "name": "EMOM 20 — Grinder",
+    "name": "EMOM Grinder",
     "format": "emom",
-    "emom_minutes": 20,
+    "emom_minutes": 16,
     "rep_scheme": "emom_rotating",
-    "cap_minutes": 20,
+    "cap_minutes": 16,
     "equipment": ["kettlebell", "dumbbell"],
-    "scheme": "EMOM 20 (trimmed from EMOM 40) — min 1: 12 burpees, min 2: 24 goblet squats, min 3: 24 KB swings, min 4: 12 thrusters, min 5: 15 jump squats, min 6: 15 reverse lunges, min 7: 15 v-ups, min 8: rest. Repeat. (Original used box jumps — swapped to jump squats.)",
+    "scheme": "EMOM — an 8-minute cycle done twice (16 min): min 1: 12 burpees, min 2: 24 goblet squats, min 3: 24 KB swings, min 4: 12 thrusters, min 5: 15 jump squats, min 6: 15 reverse lunges, min 7: 15 v-ups, min 8: rest. (Original used box jumps — swapped to jump squats.)",
     "movements": [
       { "name": "Burpees", "reps": 12 },
       { "name": "Goblet Squat", "reps": 24 },

@@ -132,7 +132,13 @@ function emomMinuteMoves(workout, n) {
       reps: (m.reps || 0) + (m.incrementPerMin ? (n - 1) * m.incrementPerMin : 0),
     }));
   if (ms.length === 0) return [];
-  const m = ms[(n - 1) % ms.length];
+  // rotating: one movement per minute, with a REST minute ending each cycle (so a
+  // 3-move workout is a 4-min cycle, a 7-move workout an 8-min cycle — matching how
+  // these WODs are written).
+  const cycle = ms.length + 1;
+  const pos = (n - 1) % cycle;
+  if (pos >= ms.length) return [{ name: 'Rest', reps: null }];
+  const m = ms[pos];
   return [{ name: m.name, reps: m.reps ?? null }];
 }
 

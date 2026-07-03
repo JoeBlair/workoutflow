@@ -62,7 +62,8 @@ test('emomMinuteMoves: circuit = all every minute; rotating cycles; death-by gro
 
   const rotating = { repScheme: 'emom_rotating', movements: [{ name: 'A', reps: 50 }, { name: 'B', reps: 20 }, { name: 'C', reps: 20 }] };
   assert.equal(emomMinuteMoves(rotating, 1)[0].name, 'A');
-  assert.equal(emomMinuteMoves(rotating, 4)[0].name, 'A'); // wraps every 3
+  assert.equal(emomMinuteMoves(rotating, 4)[0].name, 'Rest'); // rest ends each 4-min cycle
+  assert.equal(emomMinuteMoves(rotating, 5)[0].name, 'A'); // next cycle starts
 
   const deathBy = { repScheme: 'death_by', movements: [{ name: 'Burpee', reps: 3, incrementPerMin: 1 }] };
   assert.equal(emomMinuteMoves(deathBy, 1)[0].reps, 3);
