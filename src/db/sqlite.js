@@ -17,7 +17,7 @@ const DB_NAME = 'workoutflow.db';
 // (workouts + workout_movements), seeded from db/seed/content; v9 = force-heal
 // workout_sessions.name for devices that migrated to a partial v8 (missing that column);
 // v10 = content update (EMOM Grinder → clean 16-min 2-cycle) — forces a reseed.
-const SCHEMA_VERSION = 10;
+const SCHEMA_VERSION = 11;
 
 // Drop order: children before parents (FK-safe). NOTE: progress_photos and weight_log
 // are USER DATA and are deliberately NOT dropped here — a library reseed must never

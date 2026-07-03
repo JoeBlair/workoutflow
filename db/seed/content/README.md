@@ -44,11 +44,11 @@ Three files:
     (e.g. `[1,2,3,...,10]`) and list movements by **name only — no `reps`**. Round N shows
     N reps of each movement; the total per movement (sum of the ladder) is derived
     automatically for volume/history. The user sees the *current round's* reps, never the total.
-  - **Rounds for time** (e.g. F#ck Corona): add `"rounds": N` and give each movement its
+  - **Rounds for time** (e.g. Burpee Burnout): add `"rounds": N` and give each movement its
     fixed `reps`. The list repeats N times; total per movement = reps × rounds (derived).
     The user sees the round counter (Round 1/N) + each movement's reps.
 - **Equipment variants:** if a workout swaps a movement when you have kit, add a
-  `"substitutions"` array (e.g. Shuttle 5RFT swaps reverse lunges → goblet lunges with a
+  `"substitutions"` array (e.g. Shuttle Sprints swaps reverse lunges → goblet lunges with a
   KB/DB): `{ "when_equipment": ["kettlebell","dumbbell"], "replace": "<move>", "with": "<move>" }`.
 - **EMOM styles** (`format: "emom"`, `emom_minutes: N`): `rep_scheme: "emom_circuit"` =
   do ALL listed movements every minute; `rep_scheme: "emom_rotating"` = one movement per

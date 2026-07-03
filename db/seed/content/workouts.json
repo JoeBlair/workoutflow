@@ -3,72 +3,175 @@
     "name": "Prison Mike",
     "format": "for_time",
     "cap_minutes": 14,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "For time (14-min cap), in order: 60 jumping lunges, 20 prison burpees, 40 squats, 20 prison burpees, 60 jumping lunges",
     "movements": [
-      { "name": "Jumping Lunge", "reps": 60 },
-      { "name": "Prison Burpee", "reps": 20 },
-      { "name": "Bodyweight Squat", "reps": 40 },
-      { "name": "Prison Burpee", "reps": 20 },
-      { "name": "Jumping Lunge", "reps": 60 }
+      {
+        "name": "Jumping Lunge",
+        "reps": 60
+      },
+      {
+        "name": "Prison Burpee",
+        "reps": 20
+      },
+      {
+        "name": "Bodyweight Squat",
+        "reps": 40
+      },
+      {
+        "name": "Prison Burpee",
+        "reps": 20
+      },
+      {
+        "name": "Jumping Lunge",
+        "reps": 60
+      }
     ]
   },
   {
     "name": "Atomic Ladder",
     "format": "for_time",
     "cap_minutes": 20,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "rep_scheme": "ladder",
-    "ladder": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "ladder": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "scheme": "For time (20-min cap): ascending ladder 1→10 — round 1 is 1 of each, up to round 10 (10 of each)",
-    "movements": [{ "name": "Push-Up" }, { "name": "Atomic Sit-Up" }, { "name": "V-Up" }]
+    "movements": [
+      {
+        "name": "Push-Up"
+      },
+      {
+        "name": "Atomic Sit-Up"
+      },
+      {
+        "name": "V-Up"
+      }
+    ]
   },
   {
-    "name": "F#ck Corona (Not the Beer)",
+    "name": "Burpee Burnout",
     "format": "for_time",
     "rounds": 3,
     "cap_minutes": 20,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "3 rounds for time: 25 burpees, 25 hand-release push-ups",
-    "movements": [{ "name": "Burpees", "reps": 25 }, { "name": "Hand-Release Push-Up", "reps": 25 }]
+    "movements": [
+      {
+        "name": "Burpees",
+        "reps": 25
+      },
+      {
+        "name": "Hand-Release Push-Up",
+        "reps": 25
+      }
+    ]
   },
   {
-    "name": "Shuttle 5RFT",
+    "name": "Shuttle Sprints",
     "format": "for_time",
     "rounds": 5,
     "cap_minutes": 20,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "5 rounds for time: 5 shuttle runs, 15 hand-release push-ups, 25 reverse lunges. (1 shuttle run = 2×10 m. With a KB/DB, swap reverse lunges for 25 goblet lunges.)",
     "movements": [
-      { "name": "Shuttle Run", "reps": 5 },
-      { "name": "Hand-Release Push-Up", "reps": 15 },
-      { "name": "Reverse Lunge", "reps": 25 }
+      {
+        "name": "Shuttle Run",
+        "reps": 5
+      },
+      {
+        "name": "Hand-Release Push-Up",
+        "reps": 15
+      },
+      {
+        "name": "Reverse Lunge",
+        "reps": 25
+      }
     ],
-    "substitutions": [{ "when_equipment": ["kettlebell", "dumbbell"], "replace": "Reverse Lunge", "with": "KB Goblet Lunge" }]
+    "substitutions": [
+      {
+        "when_equipment": [
+          "kettlebell",
+          "dumbbell"
+        ],
+        "replace": "Reverse Lunge",
+        "with": "KB Goblet Lunge"
+      }
+    ]
   },
   {
     "name": "Lemmy",
     "format": "for_time",
     "rep_scheme": "ladder",
-    "ladder": [50, 40, 30, 20, 10],
+    "ladder": [
+      50,
+      40,
+      30,
+      20,
+      10
+    ],
     "cap_minutes": 20,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "For time, descending ladder 50-40-30-20-10 of each: push-ups, air squats, hip thrusts",
-    "movements": [{ "name": "Push-Up" }, { "name": "Bodyweight Squat" }, { "name": "Glute Bridge" }]
+    "movements": [
+      {
+        "name": "Push-Up"
+      },
+      {
+        "name": "Bodyweight Squat"
+      },
+      {
+        "name": "Glute Bridge"
+      }
+    ]
   },
   {
-    "name": "EMOM 16 Circuit",
+    "name": "The Circuit",
     "format": "emom",
     "emom_minutes": 16,
     "rep_scheme": "emom_circuit",
     "cap_minutes": 16,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "EMOM 16 — every minute complete all four: 4 burpees, 4 push-ups, 8 squats, 8 jumping lunges. Cruise steady.",
     "movements": [
-      { "name": "Burpees", "reps": 4 },
-      { "name": "Push-Up", "reps": 4 },
-      { "name": "Bodyweight Squat", "reps": 8 },
-      { "name": "Jumping Lunge", "reps": 8 }
+      {
+        "name": "Burpees",
+        "reps": 4
+      },
+      {
+        "name": "Push-Up",
+        "reps": 4
+      },
+      {
+        "name": "Bodyweight Squat",
+        "reps": 8
+      },
+      {
+        "name": "Jumping Lunge",
+        "reps": 8
+      }
     ]
   },
   {
@@ -76,39 +179,79 @@
     "format": "emom",
     "rep_scheme": "death_by",
     "cap_minutes": 20,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "EMOM — each minute: 10 jumping squats, 10 lunges, then burpees (start at 1, add 1 every minute). Go as far as possible.",
     "movements": [
-      { "name": "Jump Squat", "reps": 10 },
-      { "name": "Reverse Lunge", "reps": 10 },
-      { "name": "Burpees", "reps": 1, "increment_per_min": 1 }
+      {
+        "name": "Jump Squat",
+        "reps": 10
+      },
+      {
+        "name": "Reverse Lunge",
+        "reps": 10
+      },
+      {
+        "name": "Burpees",
+        "reps": 1,
+        "increment_per_min": 1
+      }
     ]
   },
   {
-    "name": "Burpee & Core 3RFT",
+    "name": "Burpees & Abs",
     "format": "for_time",
     "rounds": 3,
     "cap_minutes": 18,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "3 rounds for time: 15 burpees, 15 hollow rocks, 15 v-ups, 15 arch rocks, 15 hand-release push-ups",
     "movements": [
-      { "name": "Burpees", "reps": 15 },
-      { "name": "Hollow Rock", "reps": 15 },
-      { "name": "V-Up", "reps": 15 },
-      { "name": "Arch Rock", "reps": 15 },
-      { "name": "Hand-Release Push-Up", "reps": 15 }
+      {
+        "name": "Burpees",
+        "reps": 15
+      },
+      {
+        "name": "Hollow Rock",
+        "reps": 15
+      },
+      {
+        "name": "V-Up",
+        "reps": 15
+      },
+      {
+        "name": "Arch Rock",
+        "reps": 15
+      },
+      {
+        "name": "Hand-Release Push-Up",
+        "reps": 15
+      }
     ]
   },
   {
-    "name": "Fast AMRAP 10",
+    "name": "Quick Ten",
     "format": "amrap",
     "cap_minutes": 10,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "AMRAP 10: 7 burpees, 14 air squats, 28 mountain climbers",
     "movements": [
-      { "name": "Burpees", "reps": 7 },
-      { "name": "Bodyweight Squat", "reps": 14 },
-      { "name": "Mountain Climbers", "reps": 28 }
+      {
+        "name": "Burpees",
+        "reps": 7
+      },
+      {
+        "name": "Bodyweight Squat",
+        "reps": 14
+      },
+      {
+        "name": "Mountain Climbers",
+        "reps": 28
+      }
     ]
   },
   {
@@ -116,50 +259,148 @@
     "format": "for_time",
     "rep_scheme": "chipper",
     "cap_minutes": 20,
-    "equipment": ["kettlebell"],
+    "equipment": [
+      "kettlebell"
+    ],
     "scheme": "For time, pyramid up and back down (with 10 burpees between each): 50 air squats, 40 sit-ups, 30 lunges, 20 KB swings, 10 push-ups, 20 KB swings, 30 lunges, 40 sit-ups, 50 air squats",
     "movements": [
-      { "name": "Bodyweight Squat", "reps": 50 }, { "name": "Burpees", "reps": 10 },
-      { "name": "Sit-Up", "reps": 40 }, { "name": "Burpees", "reps": 10 },
-      { "name": "Reverse Lunge", "reps": 30 }, { "name": "Burpees", "reps": 10 },
-      { "name": "KB Swing", "reps": 20 }, { "name": "Burpees", "reps": 10 },
-      { "name": "Push-Up", "reps": 10 }, { "name": "Burpees", "reps": 10 },
-      { "name": "KB Swing", "reps": 20 }, { "name": "Burpees", "reps": 10 },
-      { "name": "Reverse Lunge", "reps": 30 }, { "name": "Burpees", "reps": 10 },
-      { "name": "Sit-Up", "reps": 40 }, { "name": "Burpees", "reps": 10 },
-      { "name": "Bodyweight Squat", "reps": 50 }
+      {
+        "name": "Bodyweight Squat",
+        "reps": 50
+      },
+      {
+        "name": "Burpees",
+        "reps": 10
+      },
+      {
+        "name": "Sit-Up",
+        "reps": 40
+      },
+      {
+        "name": "Burpees",
+        "reps": 10
+      },
+      {
+        "name": "Reverse Lunge",
+        "reps": 30
+      },
+      {
+        "name": "Burpees",
+        "reps": 10
+      },
+      {
+        "name": "KB Swing",
+        "reps": 20
+      },
+      {
+        "name": "Burpees",
+        "reps": 10
+      },
+      {
+        "name": "Push-Up",
+        "reps": 10
+      },
+      {
+        "name": "Burpees",
+        "reps": 10
+      },
+      {
+        "name": "KB Swing",
+        "reps": 20
+      },
+      {
+        "name": "Burpees",
+        "reps": 10
+      },
+      {
+        "name": "Reverse Lunge",
+        "reps": 30
+      },
+      {
+        "name": "Burpees",
+        "reps": 10
+      },
+      {
+        "name": "Sit-Up",
+        "reps": 40
+      },
+      {
+        "name": "Burpees",
+        "reps": 10
+      },
+      {
+        "name": "Bodyweight Squat",
+        "reps": 50
+      }
     ]
   },
   {
-    "name": "Arca Lockdown Battle — Workout 4",
+    "name": "Lockdown Battle",
     "format": "for_time",
     "rep_scheme": "chipper",
     "cap_minutes": 20,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "For time (20-min cap): 100 air squats, 50 burpees, 80 lunges, 40 hand-release push-ups, 60 jumping squats, 30 burpee tuck jumps, 40 pistols, 20 handstand push-ups",
     "movements": [
-      { "name": "Bodyweight Squat", "reps": 100 },
-      { "name": "Burpees", "reps": 50 },
-      { "name": "Reverse Lunge", "reps": 80 },
-      { "name": "Hand-Release Push-Up", "reps": 40 },
-      { "name": "Jump Squat", "reps": 60 },
-      { "name": "Burpee Tuck Jump", "reps": 30 },
-      { "name": "Pistol Squat", "reps": 40 },
-      { "name": "Handstand Push-Up", "reps": 20 }
+      {
+        "name": "Bodyweight Squat",
+        "reps": 100
+      },
+      {
+        "name": "Burpees",
+        "reps": 50
+      },
+      {
+        "name": "Reverse Lunge",
+        "reps": 80
+      },
+      {
+        "name": "Hand-Release Push-Up",
+        "reps": 40
+      },
+      {
+        "name": "Jump Squat",
+        "reps": 60
+      },
+      {
+        "name": "Burpee Tuck Jump",
+        "reps": 30
+      },
+      {
+        "name": "Pistol Squat",
+        "reps": 40
+      },
+      {
+        "name": "Handstand Push-Up",
+        "reps": 20
+      }
     ]
   },
   {
-    "name": "EMOM 20 — Rope",
+    "name": "Rope EMOM",
     "format": "emom",
     "emom_minutes": 20,
     "rep_scheme": "emom_rotating",
     "cap_minutes": 20,
-    "equipment": ["skipping_rope"],
+    "equipment": [
+      "skipping_rope"
+    ],
     "scheme": "EMOM 20 — min 1: 50 double unders, min 2: 20 russian twists, min 3: 20 air squats, min 4: rest. Repeat the 4-min cycle.",
     "movements": [
-      { "name": "Double Unders", "reps": 50 },
-      { "name": "Russian Twist", "reps": 20 },
-      { "name": "Bodyweight Squat", "reps": 20 }
+      {
+        "name": "Double Unders",
+        "reps": 50
+      },
+      {
+        "name": "Russian Twist",
+        "reps": 20
+      },
+      {
+        "name": "Bodyweight Squat",
+        "reps": 20
+      }
     ]
   },
   {
@@ -167,101 +408,254 @@
     "format": "emom",
     "rep_scheme": "death_by",
     "cap_minutes": 20,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "EMOM — minute 1: 3 burpees, 3 air squats, 3 sit-ups; add 1 rep to each movement every minute until you can't finish within the minute.",
     "movements": [
-      { "name": "Burpees", "reps": 3, "increment_per_min": 1 },
-      { "name": "Bodyweight Squat", "reps": 3, "increment_per_min": 1 },
-      { "name": "Sit-Up", "reps": 3, "increment_per_min": 1 }
+      {
+        "name": "Burpees",
+        "reps": 3,
+        "increment_per_min": 1
+      },
+      {
+        "name": "Bodyweight Squat",
+        "reps": 3,
+        "increment_per_min": 1
+      },
+      {
+        "name": "Sit-Up",
+        "reps": 3,
+        "increment_per_min": 1
+      }
     ]
   },
   {
-    "name": "Sprint 84 Lockdown",
+    "name": "Sprint 84",
     "format": "for_time",
     "rep_scheme": "ladder",
-    "ladder": [21, 18, 15, 12, 9, 6, 3],
+    "ladder": [
+      21,
+      18,
+      15,
+      12,
+      9,
+      6,
+      3
+    ],
     "cap_minutes": 20,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "For time, descending ladder 21-18-15-12-9-6-3 of each: v-ups, 1.5 squats, jumping jacks",
-    "movements": [{ "name": "V-Up" }, { "name": "1.5 Squat" }, { "name": "Jumping Jack" }]
+    "movements": [
+      {
+        "name": "V-Up"
+      },
+      {
+        "name": "1.5 Squat"
+      },
+      {
+        "name": "Jumping Jack"
+      }
+    ]
   },
   {
-    "name": "At-Home Strength — 5 Rounds",
+    "name": "Handstand Strength",
     "format": "quality",
     "rounds": 5,
     "cap_minutes": 20,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "5 rounds for quality (rest 1 min between): 10 strict handstand push-ups, 10/10 Bulgarian split squats (1.5 reps), 10 pike raises",
     "movements": [
-      { "name": "Handstand Push-Up", "reps": 10 },
-      { "name": "Bulgarian Split Squat", "reps": 10 },
-      { "name": "Pike Raise", "reps": 10 }
+      {
+        "name": "Handstand Push-Up",
+        "reps": 10
+      },
+      {
+        "name": "Bulgarian Split Squat",
+        "reps": 10
+      },
+      {
+        "name": "Pike Raise",
+        "reps": 10
+      }
     ]
   },
   {
     "name": "Core Ladder",
     "format": "for_time",
     "rep_scheme": "ladder",
-    "ladder": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "ladder": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "cap_minutes": 20,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "For time, ascending ladder 1→10 of hand-release push-ups, atomic sit-ups, v-ups — with 20 mountain climbers before each round",
-    "buy_in_each_round": { "name": "Mountain Climbers", "reps": 20 },
-    "movements": [{ "name": "Hand-Release Push-Up" }, { "name": "Atomic Sit-Up" }, { "name": "V-Up" }]
+    "buy_in_each_round": {
+      "name": "Mountain Climbers",
+      "reps": 20
+    },
+    "movements": [
+      {
+        "name": "Hand-Release Push-Up"
+      },
+      {
+        "name": "Atomic Sit-Up"
+      },
+      {
+        "name": "V-Up"
+      }
+    ]
   },
   {
-    "name": "10 RFT — Burpee / Sit-up / Squat",
+    "name": "The Ten",
     "format": "for_time",
     "rounds": 10,
     "cap_minutes": 20,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "10 rounds for time: 10 burpees, 20 sit-ups, 30 air squats. Go fast, unbroken if you can.",
     "movements": [
-      { "name": "Burpees", "reps": 10 },
-      { "name": "Sit-Up", "reps": 20 },
-      { "name": "Bodyweight Squat", "reps": 30 }
+      {
+        "name": "Burpees",
+        "reps": 10
+      },
+      {
+        "name": "Sit-Up",
+        "reps": 20
+      },
+      {
+        "name": "Bodyweight Squat",
+        "reps": 30
+      }
     ],
     "substitutions": [
-      { "when_equipment": ["kettlebell", "dumbbell"], "replace": "Sit-Up", "with": "KB Swing" },
-      { "when_equipment": ["kettlebell", "dumbbell"], "replace": "Bodyweight Squat", "with": "Goblet Squat" }
+      {
+        "when_equipment": [
+          "kettlebell",
+          "dumbbell"
+        ],
+        "replace": "Sit-Up",
+        "with": "KB Swing"
+      },
+      {
+        "when_equipment": [
+          "kettlebell",
+          "dumbbell"
+        ],
+        "replace": "Bodyweight Squat",
+        "with": "Goblet Squat"
+      }
     ]
   },
   {
-    "name": "At-Home Strength — 15 min",
+    "name": "Skater Flow",
     "format": "quality",
     "cap_minutes": 15,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "15 minutes for quality: 10 skater squats, 3 wall climbs, 15 v-ups",
     "movements": [
-      { "name": "Skater Squat", "reps": 10 },
-      { "name": "Wall Climb", "reps": 3 },
-      { "name": "V-Up", "reps": 15 }
+      {
+        "name": "Skater Squat",
+        "reps": 10
+      },
+      {
+        "name": "Wall Climb",
+        "reps": 3
+      },
+      {
+        "name": "V-Up",
+        "reps": 15
+      }
     ]
   },
   {
-    "name": "Arca Build",
+    "name": "The Build",
     "format": "for_time",
     "rep_scheme": "chipper",
     "cap_minutes": 15,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "For time (15-min cap), adding a movement each block: (10 push-ups, 25 air squats) → (+50 burpees) → (+100 sit-ups). Good form throughout.",
     "movements": [
-      { "name": "Push-Up", "reps": 10 }, { "name": "Bodyweight Squat", "reps": 25 },
-      { "name": "Push-Up", "reps": 10 }, { "name": "Bodyweight Squat", "reps": 25 }, { "name": "Burpees", "reps": 50 },
-      { "name": "Push-Up", "reps": 10 }, { "name": "Bodyweight Squat", "reps": 25 }, { "name": "Burpees", "reps": 50 }, { "name": "Sit-Up", "reps": 100 }
+      {
+        "name": "Push-Up",
+        "reps": 10
+      },
+      {
+        "name": "Bodyweight Squat",
+        "reps": 25
+      },
+      {
+        "name": "Push-Up",
+        "reps": 10
+      },
+      {
+        "name": "Bodyweight Squat",
+        "reps": 25
+      },
+      {
+        "name": "Burpees",
+        "reps": 50
+      },
+      {
+        "name": "Push-Up",
+        "reps": 10
+      },
+      {
+        "name": "Bodyweight Squat",
+        "reps": 25
+      },
+      {
+        "name": "Burpees",
+        "reps": 50
+      },
+      {
+        "name": "Sit-Up",
+        "reps": 100
+      }
     ]
   },
   {
-    "name": "A Hard Days Lockdown",
+    "name": "Hard Day",
     "format": "for_time",
     "rounds": 3,
     "cap_minutes": 20,
-    "equipment": ["bodyweight"],
+    "equipment": [
+      "bodyweight"
+    ],
     "scheme": "3 rounds for time: 33 1.5 squats, 22 v-ups, 11 burpee tuck jumps",
     "movements": [
-      { "name": "1.5 Squat", "reps": 33 },
-      { "name": "V-Up", "reps": 22 },
-      { "name": "Burpee Tuck Jump", "reps": 11 }
+      {
+        "name": "1.5 Squat",
+        "reps": 33
+      },
+      {
+        "name": "V-Up",
+        "reps": 22
+      },
+      {
+        "name": "Burpee Tuck Jump",
+        "reps": 11
+      }
     ]
   },
   {
@@ -270,16 +664,40 @@
     "emom_minutes": 16,
     "rep_scheme": "emom_rotating",
     "cap_minutes": 16,
-    "equipment": ["kettlebell", "dumbbell"],
+    "equipment": [
+      "kettlebell",
+      "dumbbell"
+    ],
     "scheme": "EMOM — an 8-minute cycle done twice (16 min): min 1: 12 burpees, min 2: 24 goblet squats, min 3: 24 KB swings, min 4: 12 thrusters, min 5: 15 jump squats, min 6: 15 reverse lunges, min 7: 15 v-ups, min 8: rest. (Original used box jumps — swapped to jump squats.)",
     "movements": [
-      { "name": "Burpees", "reps": 12 },
-      { "name": "Goblet Squat", "reps": 24 },
-      { "name": "KB Swing", "reps": 24 },
-      { "name": "KB Thruster", "reps": 12 },
-      { "name": "Jump Squat", "reps": 15 },
-      { "name": "Reverse Lunge", "reps": 15 },
-      { "name": "V-Up", "reps": 15 }
+      {
+        "name": "Burpees",
+        "reps": 12
+      },
+      {
+        "name": "Goblet Squat",
+        "reps": 24
+      },
+      {
+        "name": "KB Swing",
+        "reps": 24
+      },
+      {
+        "name": "KB Thruster",
+        "reps": 12
+      },
+      {
+        "name": "Jump Squat",
+        "reps": 15
+      },
+      {
+        "name": "Reverse Lunge",
+        "reps": 15
+      },
+      {
+        "name": "V-Up",
+        "reps": 15
+      }
     ]
   }
 ]

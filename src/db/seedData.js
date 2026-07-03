@@ -2134,7 +2134,7 @@ module.exports = {
       ]
     },
     {
-      "name": "F#ck Corona (Not the Beer)",
+      "name": "Burpee Burnout",
       "format": "for_time",
       "scheme": "3 rounds for time: 25 burpees, 25 hand-release push-ups",
       "capMinutes": 20,
@@ -2161,7 +2161,7 @@ module.exports = {
       ]
     },
     {
-      "name": "Shuttle 5RFT",
+      "name": "Shuttle Sprints",
       "format": "for_time",
       "scheme": "5 rounds for time: 5 shuttle runs, 15 hand-release push-ups, 25 reverse lunges. (1 shuttle run = 2\u00d710 m. With a KB/DB, swap reverse lunges for 25 goblet lunges.)",
       "capMinutes": 20,
@@ -2240,7 +2240,7 @@ module.exports = {
       ]
     },
     {
-      "name": "EMOM 16 Circuit",
+      "name": "The Circuit",
       "format": "emom",
       "scheme": "EMOM 16 \u2014 every minute complete all four: 4 burpees, 4 push-ups, 8 squats, 8 jumping lunges. Cruise steady.",
       "capMinutes": 16,
@@ -2309,7 +2309,7 @@ module.exports = {
       ]
     },
     {
-      "name": "Burpee & Core 3RFT",
+      "name": "Burpees & Abs",
       "format": "for_time",
       "scheme": "3 rounds for time: 15 burpees, 15 hollow rocks, 15 v-ups, 15 arch rocks, 15 hand-release push-ups",
       "capMinutes": 18,
@@ -2351,7 +2351,7 @@ module.exports = {
       ]
     },
     {
-      "name": "Fast AMRAP 10",
+      "name": "Quick Ten",
       "format": "amrap",
       "scheme": "AMRAP 10: 7 burpees, 14 air squats, 28 mountain climbers",
       "capMinutes": 10,
@@ -2485,7 +2485,7 @@ module.exports = {
       ]
     },
     {
-      "name": "Arca Lockdown Battle \u2014 Workout 4",
+      "name": "Lockdown Battle",
       "format": "for_time",
       "scheme": "For time (20-min cap): 100 air squats, 50 burpees, 80 lunges, 40 hand-release push-ups, 60 jumping squats, 30 burpee tuck jumps, 40 pistols, 20 handstand push-ups",
       "capMinutes": 20,
@@ -2542,7 +2542,7 @@ module.exports = {
       ]
     },
     {
-      "name": "EMOM 20 \u2014 Rope",
+      "name": "Rope EMOM",
       "format": "emom",
       "scheme": "EMOM 20 \u2014 min 1: 50 double unders, min 2: 20 russian twists, min 3: 20 air squats, min 4: rest. Repeat the 4-min cycle.",
       "capMinutes": 20,
@@ -2606,7 +2606,7 @@ module.exports = {
       ]
     },
     {
-      "name": "Sprint 84 Lockdown",
+      "name": "Sprint 84",
       "format": "for_time",
       "scheme": "For time, descending ladder 21-18-15-12-9-6-3 of each: v-ups, 1.5 squats, jumping jacks",
       "capMinutes": 20,
@@ -2646,7 +2646,7 @@ module.exports = {
       ]
     },
     {
-      "name": "At-Home Strength \u2014 5 Rounds",
+      "name": "Handstand Strength",
       "format": "quality",
       "scheme": "5 rounds for quality (rest 1 min between): 10 strict handstand push-ups, 10/10 Bulgarian split squats (1.5 reps), 10 pike raises",
       "capMinutes": 20,
@@ -2724,7 +2724,7 @@ module.exports = {
       ]
     },
     {
-      "name": "10 RFT \u2014 Burpee / Sit-up / Squat",
+      "name": "The Ten",
       "format": "for_time",
       "scheme": "10 rounds for time: 10 burpees, 20 sit-ups, 30 air squats. Go fast, unbroken if you can.",
       "capMinutes": 20,
@@ -2773,7 +2773,7 @@ module.exports = {
       ]
     },
     {
-      "name": "At-Home Strength \u2014 15 min",
+      "name": "Skater Flow",
       "format": "quality",
       "scheme": "15 minutes for quality: 10 skater squats, 3 wall climbs, 15 v-ups",
       "capMinutes": 15,
@@ -2805,7 +2805,7 @@ module.exports = {
       ]
     },
     {
-      "name": "Arca Build",
+      "name": "The Build",
       "format": "for_time",
       "scheme": "For time (15-min cap), adding a movement each block: (10 push-ups, 25 air squats) \u2192 (+50 burpees) \u2192 (+100 sit-ups). Good form throughout.",
       "capMinutes": 15,
@@ -2867,7 +2867,7 @@ module.exports = {
       ]
     },
     {
-      "name": "A Hard Days Lockdown",
+      "name": "Hard Day",
       "format": "for_time",
       "scheme": "3 rounds for time: 33 1.5 squats, 22 v-ups, 11 burpee tuck jumps",
       "capMinutes": 20,
