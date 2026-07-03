@@ -12,6 +12,8 @@ import { emomMinuteMoves } from '../utils/formats';
 import { initBeeper, disposeBeeper, beepTick, beepEnd } from '../utils/beeper';
 import { colors, fonts } from '../theme/colors';
 
+const LEAD_IN = 10; // "get ready" countdown before the workout starts
+
 function mmss(sec) {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
@@ -40,9 +42,11 @@ export default function WorkoutRunScreen() {
   const [doneRpe, setDoneRpe] = useState(null);
   const [minute, setMinute] = useState(1); // EMOM: current minute
   const [secLeft, setSecLeft] = useState(60); // EMOM: seconds left this minute
+  const [countLeft, setCountLeft] = useState(LEAD_IN); // get-ready countdown
   const pausedRef = useRef(false);
   const secRef = useRef(60);
   const minRef = useRef(1);
+  const countRef = useRef(LEAD_IN);
   const close = () => navigation.popToTop();
 
   // EMOM library workouts run as minute intervals (with a 3-2-1 beeper); everything
@@ -54,6 +58,25 @@ export default function WorkoutRunScreen() {
     initBeeper();
     return () => disposeBeeper();
   }, []);
+
+  // Get-ready lead-in: 10 → GO, with the 3-2-1 beeper, then start the workout.
+  useEffect(() => {
+    if (phase !== 'countin') return undefined;
+    countRef.current = LEAD_IN;
+    setCountLeft(LEAD_IN);
+    const id = setInterval(() => {
+      const next = countRef.current - 1;
+      countRef.current = next;
+      setCountLeft(next);
+      if (next === 3 || next === 2 || next === 1) beepTick();
+      if (next <= 0) {
+        beepEnd();
+        clearInterval(id);
+        setPhase('run');
+      }
+    }, 1000);
+    return () => clearInterval(id);
+  }, [phase]);
 
   useEffect(() => {
     if (phase !== 'run') return undefined;
@@ -153,6 +176,19 @@ export default function WorkoutRunScreen() {
     );
   }
 
+  if (phase === 'countin') {
+    return (
+      <SafeAreaView style={styles.safe}>
+        <TopBar label="GET READY" onClose={close} />
+        <View style={styles.hero}>
+          <Eyebrow color={colors.sage}>STARTING IN</Eyebrow>
+          <Text style={styles.clock}>{Math.max(0, countLeft)}</Text>
+          <Text style={styles.cue}>{workout.name}</Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
   if (phase === 'run' && isEmom) {
     const moves = emomMinuteMoves(workout, minute);
     return (
@@ -215,7 +251,7 @@ export default function WorkoutRunScreen() {
         <Prescription />
       </ScrollView>
       <View style={styles.bottom}>
-        <Pressable onPress={() => setPhase('run')} style={styles.primaryBtn}>
+        <Pressable onPress={() => setPhase('countin')} style={styles.primaryBtn}>
           <Text style={styles.primaryText}>START</Text>
         </Pressable>
       </View>
