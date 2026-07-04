@@ -9,6 +9,7 @@ import {
   Modal,
   TextInput,
   Alert,
+  ActivityIndicator,
   Dimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -30,6 +31,7 @@ function shortDate(iso) {
 export default function ProgressScreen() {
   const [photos, setPhotos] = useState([]);
   const [weights, setWeights] = useState([]);
+  const [loading, setLoading] = useState(true); // first load only
   const [viewer, setViewer] = useState(null); // a photo row
   const [weighIn, setWeighIn] = useState(false);
   const [wInput, setWInput] = useState('');
@@ -37,10 +39,16 @@ export default function ProgressScreen() {
   const load = useCallback(() => {
     let on = true;
     (async () => {
-      const [p, w] = await Promise.all([api.fetchProgressPhotos(), api.fetchWeights()]);
-      if (!on) return;
-      setPhotos(p);
-      setWeights(w);
+      try {
+        const [p, w] = await Promise.all([api.fetchProgressPhotos(), api.fetchWeights()]);
+        if (!on) return;
+        setPhotos(p);
+        setWeights(w);
+      } catch (e) {
+        if (on) Alert.alert('Couldn’t load your progress', e.message || 'Please try again.');
+      } finally {
+        if (on) setLoading(false);
+      }
     })();
     return () => {
       on = false;
@@ -72,10 +80,14 @@ export default function ProgressScreen() {
         text: 'Delete',
         style: 'destructive',
         onPress: async () => {
-          await api.deleteProgressPhoto(p.id);
-          await deletePhotoFile(p.uri);
-          setViewer(null);
-          load();
+          try {
+            await api.deleteProgressPhoto(p.id);
+            await deletePhotoFile(p.uri);
+            setViewer(null);
+            load();
+          } catch (e) {
+            Alert.alert('Couldn’t delete photo', e.message || 'Please try again.');
+          }
         },
       },
     ]);
@@ -83,10 +95,14 @@ export default function ProgressScreen() {
   const saveWeight = async () => {
     const kg = parseFloat(wInput.replace(',', '.'));
     if (!kg || kg <= 0) return;
-    await api.logWeight({ weightKg: Math.round(kg * 10) / 10 });
-    setWInput('');
-    setWeighIn(false);
-    load();
+    try {
+      await api.logWeight({ weightKg: Math.round(kg * 10) / 10 });
+      setWInput('');
+      setWeighIn(false);
+      load();
+    } catch (e) {
+      Alert.alert('Couldn’t save your weight', e.message || 'Please try again.');
+    }
   };
 
   const first = photos[0];
@@ -108,6 +124,10 @@ export default function ProgressScreen() {
           Progress
         </Masthead>
 
+        {loading ? (
+          <ActivityIndicator color={colors.ink} style={styles.loader} />
+        ) : (
+        <>
         {/* Weight */}
         <Text style={styles.section}>BODY WEIGHT</Text>
         <Card>
@@ -165,6 +185,8 @@ export default function ProgressScreen() {
 
         <Button title="Add photo" onPress={chooseSource} style={{ marginTop: 16 }} />
         <Text style={styles.note}>Photos stay on your phone. We also save a copy to your camera roll.</Text>
+        </>
+        )}
       </ScrollView>
 
       {/* Weight entry */}
@@ -220,6 +242,7 @@ const styles = StyleSheet.create({
   },
   empty: { fontSize: 14, color: colors.muted, lineHeight: 20 },
   note: { fontSize: 12, color: colors.muted, marginTop: 12, lineHeight: 17 },
+  loader: { marginTop: 60 },
 
   weightHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   weightNow: { fontSize: 34, fontWeight: fonts.weightBlack, color: colors.ink, letterSpacing: -1 },

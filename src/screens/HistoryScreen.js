@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, Pressable, ActivityIndicator, Alert, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 
@@ -33,16 +33,23 @@ export default function HistoryScreen() {
   const { recentSessions, streak } = useApp();
   const [history, setHistory] = useState([]);
   const [highlights, setHighlights] = useState([]);
+  const [loading, setLoading] = useState(true); // first load only
 
   // Reload whenever the tab gains focus (after a workout completes).
   useFocusEffect(
     useCallback(() => {
       let on = true;
       (async () => {
-        const [h, hi] = await Promise.all([api.fetchWorkoutHistory(), api.fetchProgressHighlights()]);
-        if (!on) return;
-        setHistory(h);
-        setHighlights(hi);
+        try {
+          const [h, hi] = await Promise.all([api.fetchWorkoutHistory(), api.fetchProgressHighlights()]);
+          if (!on) return;
+          setHistory(h);
+          setHighlights(hi);
+        } catch (e) {
+          if (on) Alert.alert('Couldn’t load your history', e.message || 'Please try again.');
+        } finally {
+          if (on) setLoading(false);
+        }
       })();
       return () => {
         on = false;
@@ -81,6 +88,10 @@ export default function HistoryScreen() {
           </Card>
         </View>
 
+        {loading ? (
+          <ActivityIndicator color={colors.ink} style={styles.loader} />
+        ) : (
+        <>
         {/* Weekly volume — only once there's enough to be a trend */}
         <Text style={styles.section}>WEEKLY VOLUME</Text>
         <Card>
@@ -164,6 +175,9 @@ export default function HistoryScreen() {
           </View>
         )}
 
+        </>
+        )}
+
         {/* Calendar */}
         <Text style={styles.section}>{monthLabel.toUpperCase()}</Text>
         <Card>
@@ -245,6 +259,7 @@ const styles = StyleSheet.create({
   rpeLabel: { fontSize: 9, color: colors.muted, letterSpacing: 1, fontWeight: fonts.weightBold },
   chevron: { fontSize: 22, color: colors.muted },
   empty: { fontSize: 14, color: colors.muted, lineHeight: 20 },
+  loader: { marginTop: 40 },
 
   weekRow: { flexDirection: 'row', marginBottom: 8 },
   weekday: { flex: 1, textAlign: 'center', fontSize: 11, color: colors.muted, fontWeight: fonts.weightBold },

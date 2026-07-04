@@ -7,7 +7,7 @@ import * as Haptics from 'expo-haptics';
 import { useApp } from '../context/AppContext';
 import DialLogger from '../components/DialLogger';
 import Celebration from '../components/Celebration';
-import { buildTimeline } from '../utils/formats';
+import { buildTimeline, formatLabel } from '../utils/formats';
 import { initBeeper, disposeBeeper, beepTick, beepEnd } from '../utils/beeper';
 import { Eyebrow } from '../components/ui';
 import { colors, fonts } from '../theme/colors';
@@ -76,13 +76,13 @@ function ReadyView({ timeline, onPlay, onClose }) {
     amrap: 'As many rounds as possible in 20 min.',
     emom: 'Every minute, on the minute · 20 min.',
     tabata: '20s on / 10s off · 4 blocks.',
-    quality: 'For quality — move well, controlled reps, no rush.',
+    quality: 'Strength — controlled reps, move well, no rush.',
   }[timeline.format];
   return (
     <SafeAreaView style={styles.safe}>
-      <TopBar label="READY" onClose={onClose} tint={tone.main} />
+      <TopBar label="READY" onClose={onClose} />
       <View style={styles.hero}>
-        <Eyebrow color={tone.main}>{timeline.format.toUpperCase()} · 20 MIN</Eyebrow>
+        <Eyebrow color={tone.main}>{formatLabel(timeline.format)} · 20 MIN</Eyebrow>
         <Text style={styles.readyBlurb}>{blurb}</Text>
         <View style={styles.readyList}>
           {timeline.exercises.map((x, i) => (
@@ -218,7 +218,7 @@ function AmrapRun({ timeline, onFinish, onClose }) {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <TopBar label={timeline.format.toUpperCase()} onClose={onClose} progress={(total - left) / total} tint={tone.main} />
+      <TopBar label={formatLabel(timeline.format)} onClose={onClose} progress={(total - left) / total} tint={tone.main} />
       <View style={styles.hero}>
         <Eyebrow color={paused ? colors.muted : tone.main}>{paused ? 'PAUSED' : 'REMAINING'}</Eyebrow>
         <Text style={[styles.clock, paused && styles.clockPaused]}>{mmss(left)}</Text>
@@ -337,7 +337,7 @@ function WalkRun({ timeline, onFinish, onClose }) {
   return (
     <SafeAreaView style={[styles.safe, !isWork && { backgroundColor: tone.soft }]}>
       <TopBar
-        label={timeline.format.toUpperCase()}
+        label={formatLabel(timeline.format)}
         onClose={onClose}
         progress={isTabata ? null : (idx + 1) / segments.length}
         tint={tone.main}

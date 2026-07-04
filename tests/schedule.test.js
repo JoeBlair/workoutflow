@@ -50,7 +50,7 @@ test('each session carries the muscle region for its focus', () => {
 
 test('sessions are labelled by format · focus, with stable week-scoped ids', () => {
   const wo = weekSessions(3, 0)[0];
-  assert.ok(/^(AMRAP|EMOM|TABATA|QUALITY) · /.test(wo.label));
+  assert.ok(/^(AMRAP|EMOM|TABATA|STRENGTH) · /.test(wo.label));
   assert.ok(wo.id.startsWith('w0-'));
   assert.notEqual(weekSessions(3, 0)[0].id, weekSessions(3, 1)[0].id);
 });

@@ -11,11 +11,11 @@ const FMT_LABEL = {
   amrap: 'AMRAP',
   emom: 'EMOM',
   tabata: 'TABATA',
-  quality: 'QUALITY',
+  quality: 'STRENGTH',
   for_time: 'FOR TIME',
 };
 
-// Browse the named workout library (CrossFit-style WODs). Tap one to do it.
+// Browse the named workout library. Tap one to do it.
 export default function WorkoutsScreen() {
   const navigation = useNavigation();
   const { workouts } = useApp();
@@ -33,7 +33,7 @@ export default function WorkoutsScreen() {
         <Masthead size={36} style={{ marginTop: 4 }}>
           Workouts
         </Masthead>
-        <Text style={styles.sub}>Hand-picked WODs. Pick one and go — these sit alongside your daily plan.</Text>
+        <Text style={styles.sub}>Hand-picked workouts. Pick one and go — these sit alongside your daily plan.</Text>
 
         <Pressable onPress={() => setEquipOnly((v) => !v)} style={[styles.filter, equipOnly && styles.filterOn]}>
           <Text style={[styles.filterText, equipOnly && styles.filterTextOn]}>

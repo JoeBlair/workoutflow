@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, Pressable, Image, Animated, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import * as Haptics from 'expo-haptics';
@@ -13,6 +13,35 @@ import { initBeeper, disposeBeeper, beepTick, beepEnd } from '../utils/beeper';
 import { colors, fonts } from '../theme/colors';
 
 const LEAD_IN = 10; // "get ready" countdown before the workout starts
+
+// Line-art characters shown on the pre-start briefing: the celebrating runner for
+// most workouts, the flexing figure for strength-heavy ones (STRENGTH format or
+// anything that needs loaded kit).
+const CHAR_RUN = require('../../assets/char-run.png');
+const CHAR_STRONG = require('../../assets/char-strong.png');
+
+function isStrengthHeavy(workout) {
+  if (workout.format === 'quality') return true;
+  return (workout.equipment || []).some((e) => e && e !== 'bodyweight');
+}
+
+// Slide-up + fade entrance for the pre-start character. Uses RN's Animated with the
+// native driver, matching the celebration screen (Reanimated isn't a dependency).
+function ReadyCharacter({ strong }) {
+  const enter = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.spring(enter, { toValue: 1, friction: 7, tension: 55, useNativeDriver: true }).start();
+  }, [enter]);
+  const style = {
+    opacity: enter,
+    transform: [{ translateY: enter.interpolate({ inputRange: [0, 1], outputRange: [48, 0] }) }],
+  };
+  return (
+    <Animated.View style={[styles.charWrap, style]} pointerEvents="none">
+      <Image source={strong ? CHAR_STRONG : CHAR_RUN} style={styles.char} resizeMode="contain" />
+    </Animated.View>
+  );
+}
 
 function mmss(sec) {
   const m = Math.floor(sec / 60);
@@ -245,10 +274,11 @@ export default function WorkoutRunScreen() {
   return (
     <SafeAreaView style={styles.safe}>
       <TopBar label="READY" onClose={close} />
-      <ScrollView contentContainerStyle={styles.runScroll}>
+      <ScrollView contentContainerStyle={[styles.runScroll, styles.readyScroll]}>
         <Eyebrow color={colors.muted}>{(workout.capMinutes || 20)} MIN CAP</Eyebrow>
         <Text style={styles.title}>{workout.name}</Text>
         <Prescription />
+        <ReadyCharacter strong={isStrengthHeavy(workout)} />
       </ScrollView>
       <View style={styles.bottom}>
         <Pressable onPress={() => setPhase('countin')} style={styles.primaryBtn}>
@@ -285,6 +315,9 @@ const styles = StyleSheet.create({
   },
   closeText: { fontSize: 14, color: colors.muted, fontWeight: fonts.weightMed, width: 44 },
   runScroll: { padding: 22, paddingBottom: 20, alignItems: 'center' },
+  readyScroll: { flexGrow: 1 },
+  charWrap: { flex: 1, justifyContent: 'flex-end', alignItems: 'center', marginTop: 12, minHeight: 150 },
+  char: { width: 190, height: 200 },
   hero: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
   title: { fontSize: 30, fontWeight: fonts.weightBlack, color: colors.ink, letterSpacing: -0.6, marginTop: 6, alignSelf: 'flex-start' },
   clock: { fontSize: 92, fontWeight: fonts.weightBlack, color: colors.ink, letterSpacing: -2, lineHeight: 100, marginTop: 4 },

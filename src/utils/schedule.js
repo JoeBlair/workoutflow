@@ -2,7 +2,9 @@
 // order (no calendar dates) — AMRAP/EMOM/TABATA × a focus. Formats rotate week to
 // week for light variety; periodisation (volume/intensity ramp + deload) scales
 // targets across the 8-week block. No running/cardio — the formats ARE the
-// conditioning. No imports; CommonJS for `node --test`.
+// conditioning. CommonJS for `node --test`.
+
+const { formatLabel } = require('./formats');
 
 // Generated workout formats. 'quality' = spend the 20 min doing the work as well as
 // possible (controlled, no rush) rather than racing. 4 formats so that same-focus
@@ -109,7 +111,7 @@ function weekSessions(days, weekIndex, level = 'returning') {
       focusGroups: FOCUS_GROUPS[focus] || null,
       seed: variant + weekIndex,
       intensity: Math.round(ph.intensity * scalar * 100) / 100, // periodisation × level
-      label: `${format.toUpperCase()} · ${focus}`,
+      label: `${formatLabel(format)} · ${focus}`,
     };
   });
 }

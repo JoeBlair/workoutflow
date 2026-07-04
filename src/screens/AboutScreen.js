@@ -6,7 +6,7 @@ import Constants from 'expo-constants';
 import { Masthead, Eyebrow, Rule } from '../components/ui';
 import { colors, fonts } from '../theme/colors';
 
-const SUPPORT_EMAIL = 'josephpmblair@gmail.com';
+const SUPPORT_EMAIL = 'support@prova.one';
 const VERSION = Constants.expoConfig?.version || '1.0.0';
 
 export default function AboutScreen() {

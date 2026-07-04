@@ -58,7 +58,7 @@ Everything stays on your phone. No account, no sign-up, no tracking.
 **Keywords (≤100 chars):**
 20 minute,home workout,kettlebell,amrap,emom,hiit,strength,conditioning,running,no equipment
 
-**Support URL:** (your hosted page or a mailto landing)
+**Support URL:** mailto:support@prova.one  (or a hosted support page)
 **Privacy Policy URL:** (hosted PRIVACY.md)
 
 ## Known notes for review

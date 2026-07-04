@@ -142,6 +142,19 @@ function emomMinuteMoves(workout, n) {
   return [{ name: m.name, reps: m.reps ?? null }];
 }
 
+// User-facing format labels. The `quality` format is surfaced as "STRENGTH" —
+// "quality" isn't self-explanatory to new users (the key stays `quality`).
+const FORMAT_LABELS = {
+  amrap: 'AMRAP',
+  emom: 'EMOM',
+  tabata: 'TABATA',
+  quality: 'STRENGTH',
+  for_time: 'FOR TIME',
+};
+function formatLabel(format) {
+  return FORMAT_LABELS[format] || String(format).toUpperCase();
+}
+
 // How many exercises a format wants (≤5, simple).
 function exerciseCount(format) {
   if (format === 'amrap') return 4; // a round of 4
@@ -159,5 +172,7 @@ module.exports = {
   pickFormat,
   exerciseCount,
   emomMinuteMoves,
+  formatLabel,
+  FORMAT_LABELS,
   FORMATS,
 };

@@ -130,7 +130,7 @@ export async function fetchMovements() {
   const db = await getDb();
   const rows = await db.getAllAsync(`
     SELECT m.id, m.name, m.movement_pattern, m.required_load_type, m.required_equipment,
-           m.measure, m.target_default, m.cue, m.complexity, m.complex_only, m.mobility, m.est_seconds_per_set,
+           m.measure, m.target_default, m.cue, m.complexity, m.complex_only, m.mobility, m.unilateral, m.est_seconds_per_set,
            mg.name AS muscle, mmg.emphasis
     FROM movements m
     LEFT JOIN movement_muscle_groups mmg ON mmg.movement_id = m.id
@@ -153,6 +153,7 @@ export async function fetchMovements() {
         complexity: r.complexity,
         complexOnly: !!r.complex_only,
         mobility: !!r.mobility,
+        unilateral: !!r.unilateral,
         seconds: r.est_seconds_per_set,
         muscles: [],
       };

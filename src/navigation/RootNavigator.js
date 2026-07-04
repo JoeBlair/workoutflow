@@ -61,6 +61,9 @@ const stackHeader = {
   headerShadowVisible: false,
   headerTintColor: colors.ink,
   headerTitle: '',
+  // Show only the chevron on pushed screens — otherwise iOS leaks the previous
+  // route name ("Tabs") as the back-button label.
+  headerBackButtonDisplayMode: 'minimal',
 };
 
 export default function RootNavigator() {

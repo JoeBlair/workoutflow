@@ -5,6 +5,7 @@ import { useNavigation } from '@react-navigation/native';
 
 import { useApp } from '../context/AppContext';
 import { weekSessions, weekIndexFor, weekPhase, daysLabel } from '../utils/schedule';
+import { formatLabel } from '../utils/formats';
 import { Masthead, Eyebrow, Card } from '../components/ui';
 import { colors, fonts, sessionColor } from '../theme/colors';
 
@@ -68,7 +69,7 @@ export default function WeekScreen() {
               >
                 <View style={[styles.accentBar, { backgroundColor: tone.main }]} />
                 <View style={[styles.kind, { backgroundColor: tone.soft }]}>
-                  <Text style={[styles.kindText, { color: tone.main }]}>{s.format.toUpperCase()}</Text>
+                  <Text style={[styles.kindText, { color: tone.main }]}>{formatLabel(s.format)}</Text>
                 </View>
                 <View style={styles.labelCol}>
                   <Text style={[styles.label, done && styles.labelDone]}>{s.label}</Text>

@@ -5,7 +5,7 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 
 import { useApp } from '../context/AppContext';
 import { buildWorkout } from '../utils/suggest';
-import { pickFormat } from '../utils/formats';
+import { pickFormat, formatLabel } from '../utils/formats';
 import { Masthead, Eyebrow, Card, Button, Rule } from '../components/ui';
 import { colors, fonts, sessionColor } from '../theme/colors';
 
@@ -13,7 +13,7 @@ const FORMAT_BLURB = {
   amrap: 'As many rounds as possible in 20 minutes.',
   emom: 'Every minute on the minute, for 20 minutes.',
   tabata: '20s on / 10s off · 8 rounds × 4 blocks.',
-  quality: 'For quality — 20 minutes, move well and controlled. No rush.',
+  quality: 'Strength — 20 minutes at a controlled pace. Move well, quality reps, no rush.',
 };
 
 function daysSinceEpoch() {
@@ -60,7 +60,7 @@ export default function SuggestionScreen() {
           {session?.focus ? `${session.focus} · 20 min` : 'Today · 20 minutes'}
         </Eyebrow>
         <Masthead size={44} style={{ marginTop: 4 }}>
-          {format.toUpperCase()}
+          {formatLabel(format)}
         </Masthead>
         <Text style={styles.blurb}>{FORMAT_BLURB[format]}</Text>
 
