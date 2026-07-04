@@ -12,8 +12,11 @@ Status legend: [x] done · [ ] to do · [~] needs your input/account
 - [x] Privacy policy text — `PRIVACY.md`
 
 ## You need to do
-- [~] **Host the privacy policy** → public URL (e.g. GitHub Pages, or paste PRIVACY.md
-      into a gist / Notion public page). App Store Connect requires a URL.
+- [~] **Enable GitHub Pages** → repo Settings → Pages → Source: `main` branch, `/docs`
+      folder. Serves the ready-made pages (same setup as FamilyFlow):
+      - Privacy: https://joeblair.github.io/workoutflow/privacy.html
+      - Support: https://joeblair.github.io/workoutflow/support.html
+      Requires pushing `main` to GitHub first.
 - [~] **`eas init`** to create the EAS project id (writes `extra.eas.projectId` to app.json).
 - [~] **Production build**: `eas build --platform ios --profile production`
 - [~] **Screenshots** (6.7" iPhone required; 1290×2796). Capture on a simulator/device:
@@ -58,8 +61,9 @@ Everything stays on your phone. No account, no sign-up, no tracking.
 **Keywords (≤100 chars):**
 20 minute,home workout,kettlebell,amrap,emom,hiit,strength,conditioning,running,no equipment
 
-**Support URL:** mailto:support@prova.one  (or a hosted support page)
-**Privacy Policy URL:** (hosted PRIVACY.md)
+**Support URL:** https://joeblair.github.io/workoutflow/support.html
+**Privacy Policy URL:** https://joeblair.github.io/workoutflow/privacy.html
+**Marketing / support email:** support@prova.one
 
 ## Known notes for review
 - No login → simplest possible review.

@@ -1,6 +1,6 @@
 # WorkoutFlow — Privacy Policy
 
-_Last updated: 27 June 2026_
+_Last updated: 4 July 2026_
 
 WorkoutFlow is built to be private by default.
 
@@ -16,6 +16,13 @@ is stored **only on your device**, in a local database. It never leaves your pho
 and is not sent to us or to any third party. There are no analytics or tracking SDKs.
 
 If you delete the app, that data is removed with it.
+
+## Photos & camera
+
+Progress photos are optional. If you add one, the app asks permission to use your
+camera or photo library, saves the photo **on your device**, and (with your permission)
+keeps a copy in your camera roll so you always own it. Photos are never uploaded
+anywhere. You can delete any photo in the app at any time.
 
 ## Notifications
 
