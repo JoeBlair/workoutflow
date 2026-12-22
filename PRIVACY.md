@@ -57,4 +57,4 @@ If this policy changes, the updated version will be posted here with a new date.
 
 ## Contact
 
-Questions? Email **support@prova.one**.
+Questions? Use **Tell Joe** in the app (You tab), or the contact link on the support page.

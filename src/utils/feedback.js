@@ -27,6 +27,6 @@ export async function sendFeedback({ week, context } = {}) {
   try {
     await Linking.openURL(url);
   } catch {
-    Alert.alert('No mail app found', `You can email ${SUPPORT_EMAIL} directly.`);
+    Alert.alert('No mail app found', 'Set up Mail on this phone to send feedback, or use the support page linked in the App Store listing.');
   }
 }

@@ -68,6 +68,16 @@
   the top of the page.</p>
 
   <h2>Contact</h2>
-  <p>Questions? Email <a href="mailto:support@prova.one">support@prova.one</a>.</p>
+  <p>Questions? <a href="#" data-mail>Email Joe</a>, or use <em>Tell Joe</em> in the app (You tab).</p>
+  <script>
+    // Address is assembled on click so it never appears in the page source as text.
+    document.querySelectorAll('a[data-mail]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var u = ['josephpmblair', 'gmail.com'].join('@');
+        location.href = 'mailto:' + u + '?subject=' + encodeURIComponent('Beansprout support');
+      });
+    });
+  </script>
 </body>
 </html>

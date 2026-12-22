@@ -22,9 +22,8 @@
   hands-free, and tuned to how hard it feels. No account, no fuss, all on your phone.</p>
 
   <h2>Contact us</h2>
-  <p>Questions, bugs, or feedback? In the app, go to the <em>You</em> tab → <em>Tell Joe</em>, or email
-  <a href="mailto:support@prova.one">support@prova.one</a> and we’ll get back to you as
-  soon as we can.</p>
+  <p>Questions, bugs, or feedback? In the app, go to the <em>You</em> tab → <em>Tell Joe</em>, or
+  <a href="#" data-mail>Email Joe</a> and I’ll get back to you as soon as I can.</p>
 
   <h2>Common questions</h2>
   <ul>
@@ -49,5 +48,15 @@
 
   <h2>Privacy</h2>
   <p>See our <a href="./privacy.html">Privacy Policy</a>.</p>
+  <script>
+    // Address is assembled on click so it never appears in the page source as text.
+    document.querySelectorAll('a[data-mail]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var u = ['josephpmblair', 'gmail.com'].join('@');
+        location.href = 'mailto:' + u + '?subject=' + encodeURIComponent('Beansprout support');
+      });
+    });
+  </script>
 </body>
 </html>

@@ -6,7 +6,7 @@ import Constants from 'expo-constants';
 import { Masthead, Eyebrow, Rule } from '../components/ui';
 import Sprout from '../components/Sprout';
 import { colors, fonts } from '../theme/colors';
-import { APP_NAME, SUPPORT_EMAIL, FEEDBACK_LABEL } from '../config';
+import { APP_NAME, FEEDBACK_LABEL } from '../config';
 import { sendFeedback } from '../utils/feedback';
 const VERSION = Constants.expoConfig?.version || '1.0.0';
 
@@ -44,7 +44,7 @@ export default function AboutScreen() {
         <Pressable onPress={() => sendFeedback({ context: 'About' })}>
           <Text style={styles.link}>{FEEDBACK_LABEL} →</Text>
         </Pressable>
-        <Text style={styles.meta}>{SUPPORT_EMAIL}</Text>
+        <Text style={styles.meta}>Opens an email in your mail app. You see everything before it&apos;s sent.</Text>
 
         <Rule style={{ marginVertical: 24 }} />
         <Text style={styles.meta}>Version {VERSION}</Text>

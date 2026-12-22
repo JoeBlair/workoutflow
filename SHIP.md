@@ -15,8 +15,9 @@ Status legend: [x] done · [ ] to do · [~] needs your input/account
 - [x] Privacy + support pages updated to Beansprout — `docs/privacy.html`, `docs/support.html`
 
 ## You need to do
-- [~] **Support email**: `support@prova.one` must actually receive mail (domain not active yet).
-      Set up forwarding, or change `SUPPORT_EMAIL` in `src/config.js` + the two docs pages.
+- [~] **Support email**: temporarily your personal Gmail (hidden on screen; assembled on click on
+      the web pages, but readable in this public repo). Before promoting widely, switch to a
+      dedicated inbox: `SUPPORT_EMAIL` in `src/config.js` + the script in both docs pages.
 - [~] **Trademark check**: US, UK, EU, Swiss registers for "Beansprout".
 - [~] **GitHub Pages**: repo Settings → Pages → `main` branch, `/docs` folder.
       - Privacy: https://joeblair.github.io/workoutflow/privacy.html
@@ -67,7 +68,7 @@ cardio plans, Apple Watch.
 
 **Support URL:** https://joeblair.github.io/workoutflow/support.html
 **Privacy Policy URL:** https://joeblair.github.io/workoutflow/privacy.html
-**Support email:** support@prova.one
+**Contact email (App Review Information — visible to Apple only):** your Gmail
 
 ## Screenshots
 | # | Show | Caption |
