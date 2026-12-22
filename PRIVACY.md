@@ -1,17 +1,17 @@
-# WorkoutFlow — Privacy Policy
+# Beansprout — Privacy Policy
 
-_Last updated: 4 July 2026_
+_Last updated: 22 December 2026_
 
-WorkoutFlow is built to be private by default.
+Beansprout is built to be private by default.
 
 ## What we collect
 
-**Nothing.** WorkoutFlow does not collect, transmit, sell, or share any personal
+**Nothing.** Beansprout does not collect, transmit, sell, or share any personal
 data. There is no account and no sign-up.
 
 ## Where your data lives
 
-Everything you do in the app — your goal, settings, logged workouts, and progress —
+Everything you do in the app — your plan, settings, logged workouts, and progress —
 is stored **only on your device**, in a local database. It never leaves your phone
 and is not sent to us or to any third party. There are no analytics or tracking SDKs.
 
@@ -31,13 +31,25 @@ device**. No information is sent anywhere to deliver it.
 
 ## Network
 
-WorkoutFlow works fully offline. The only time it may open the internet is if you
+Beansprout works fully offline. The only time it may open the internet is if you
 tap "Watch demo" for an exercise, which opens a web search in your browser — handled
 by your browser under its own privacy policy.
 
+## Feedback emails
+
+If you tap **Tell Joe**, your own mail app opens a draft addressed to us. It includes the
+app version, your iOS version, your phone model and which plan week you're on. You can
+see and edit all of it, and nothing is sent unless you press send. We use these emails
+only to reply to you and improve the app.
+
+## Ratings
+
+After a few sessions the app may show Apple's standard rating prompt. That prompt is run
+by Apple; the app receives nothing from it.
+
 ## Children
 
-WorkoutFlow is a general fitness app and is not directed at children under 13.
+Beansprout is a general fitness app and is not directed at children under 13.
 
 ## Changes
 

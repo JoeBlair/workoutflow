@@ -1,4 +1,4 @@
-// WorkoutFlow — warm, earthy palette drawn from the brand logo: cream canvas,
+// Beansprout — warm, earthy palette drawn from the brand logo: cream canvas,
 // deep teal-green ink/brand, terracotta as the action accent, gold for completion.
 // Calm and editorial; colour is used with intent (action / done), not decoration.
 //   teal  = text, headings, selected/active surfaces (brand)

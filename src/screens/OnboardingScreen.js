@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { View, Text, ScrollView, Pressable, StyleSheet, Image } from 'react-native';
+import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 
 import { useApp } from '../context/AppContext';
 import { LEVELS } from '../utils/schedule';
 import { Masthead, Eyebrow, Button, Dots, DaysPicker } from '../components/ui';
+import Sprout from '../components/Sprout';
 import { colors, fonts } from '../theme/colors';
 
 // First-run personalisation. Three quick steps — days/week, fitness level, the kit
@@ -75,7 +76,7 @@ export default function OnboardingScreen() {
       <ScrollView contentContainerStyle={styles.scroll}>
         {which === 'days' && (
           <>
-            {step === 0 && <Image source={require('../../assets/logo.png')} style={styles.logo} resizeMode="contain" />}
+            {step === 0 && <Sprout mode="idle" size={160} style={styles.logo} />}
             <Eyebrow color={colors.accent}>Step 1 · Your week</Eyebrow>
             <Masthead size={34} style={styles.title}>
               How many days a week?
@@ -163,7 +164,7 @@ const styles = StyleSheet.create({
   },
   back: { fontSize: 14, color: colors.muted, fontWeight: fonts.weightMed },
   scroll: { padding: 22, paddingTop: 14, paddingBottom: 20 },
-  logo: { width: 96, height: 96, alignSelf: 'center', marginBottom: 12 },
+  logo: { alignSelf: 'center', marginBottom: 8 },
   title: { marginTop: 6 },
   sub: { fontSize: 14, color: colors.muted, marginTop: 10, lineHeight: 20 },
   list: { marginTop: 22, gap: 12 },

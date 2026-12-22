@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "WorkoutFlow",
+    "name": "Beansprout",
     "slug": "workoutflow",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -14,7 +14,7 @@
     "newArchEnabled": true,
     "ios": {
       "bundleIdentifier": "com.joeblair.workoutflow",
-      "supportsTablet": true,
+      "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "UISupportedInterfaceOrientations": [
@@ -42,15 +42,15 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "WorkoutFlow uses your photos so you can add progress pictures.",
-          "cameraPermission": "WorkoutFlow uses the camera to take progress photos."
+          "photosPermission": "Beansprout uses your photos so you can add progress pictures.",
+          "cameraPermission": "Beansprout uses the camera to take progress photos."
         }
       ],
       [
         "expo-media-library",
         {
-          "photosPermission": "WorkoutFlow saves your progress photos to your camera roll.",
-          "savePhotosPermission": "WorkoutFlow saves your progress photos to your camera roll.",
+          "photosPermission": "Beansprout saves your progress photos to your camera roll.",
+          "savePhotosPermission": "Beansprout saves your progress photos to your camera roll.",
           "isAccessMediaLocationEnabled": false
         }
       ]

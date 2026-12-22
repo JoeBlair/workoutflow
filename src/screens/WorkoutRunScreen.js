@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, Pressable, Image, Animated, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, Pressable, Animated, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import * as Haptics from 'expo-haptics';
@@ -7,6 +7,7 @@ import * as Haptics from 'expo-haptics';
 import { useApp } from '../context/AppContext';
 import DialLogger from '../components/DialLogger';
 import Celebration from '../components/Celebration';
+import Sprout from '../components/Sprout';
 import { Eyebrow } from '../components/ui';
 import { emomMinuteMoves } from '../utils/formats';
 import { initBeeper, disposeBeeper, beepTick, beepEnd } from '../utils/beeper';
@@ -14,11 +15,8 @@ import { colors, fonts } from '../theme/colors';
 
 const LEAD_IN = 10; // "get ready" countdown before the workout starts
 
-// Line-art characters shown on the pre-start briefing: the celebrating runner for
-// most workouts, the flexing figure for strength-heavy ones (STRENGTH format or
-// anything that needs loaded kit).
-const CHAR_RUN = require('../../assets/char-run.png');
-const CHAR_STRONG = require('../../assets/char-strong.png');
+// Sprout on the pre-start briefing: pressing dumbbells for strength-heavy
+// workouts (STRENGTH format or anything that needs loaded kit), squatting otherwise.
 
 function isStrengthHeavy(workout) {
   if (workout.format === 'quality') return true;
@@ -38,7 +36,7 @@ function ReadyCharacter({ strong }) {
   };
   return (
     <Animated.View style={[styles.charWrap, style]} pointerEvents="none">
-      <Image source={strong ? CHAR_STRONG : CHAR_RUN} style={styles.char} resizeMode="contain" />
+      <Sprout mode={strong ? 'press' : 'squat'} size={230} />
     </Animated.View>
   );
 }
@@ -317,7 +315,6 @@ const styles = StyleSheet.create({
   runScroll: { padding: 22, paddingBottom: 20, alignItems: 'center' },
   readyScroll: { flexGrow: 1 },
   charWrap: { flex: 1, justifyContent: 'flex-end', alignItems: 'center', marginTop: 12, minHeight: 150 },
-  char: { width: 190, height: 200 },
   hero: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
   title: { fontSize: 30, fontWeight: fonts.weightBlack, color: colors.ink, letterSpacing: -0.6, marginTop: 6, alignSelf: 'flex-start' },
   clock: { fontSize: 92, fontWeight: fonts.weightBlack, color: colors.ink, letterSpacing: -2, lineHeight: 100, marginTop: 4 },

@@ -293,6 +293,13 @@ export async function fetchMuscleGap() {
     .sort((a, b) => b.deficitToFloor - a.deficitToFloor);
 }
 
+// Total finished sessions, ever (drives the one-time rating prompt).
+export async function countCompletedSessions() {
+  const db = await getDb();
+  const row = await db.getFirstAsync('SELECT COUNT(*) AS n FROM workout_sessions WHERE completed_at IS NOT NULL');
+  return row?.n ?? 0;
+}
+
 export async function fetchRecentSessions(limit = 90) {
   const db = await getDb();
   const rows = await db.getAllAsync(

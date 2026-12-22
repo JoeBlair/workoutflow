@@ -3,6 +3,7 @@ import { View, ActivityIndicator } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { Ionicons } from '@expo/vector-icons';
 
 import { useApp } from '../context/AppContext';
 import GoalScreen from '../screens/GoalScreen';
@@ -33,6 +34,13 @@ function Splash() {
   );
 }
 
+// Filled icon when the tab is active, outline otherwise.
+const tabIcon = (name) => ({
+  tabBarIcon: ({ focused, color }) => (
+    <Ionicons name={focused ? name : `${name}-outline`} size={24} color={color} />
+  ),
+});
+
 function Tabs() {
   return (
     <Tab.Navigator
@@ -40,18 +48,15 @@ function Tabs() {
         headerShown: false,
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.muted,
-        tabBarStyle: { backgroundColor: colors.card, borderTopColor: colors.line, height: 84, paddingTop: 12 },
+        tabBarStyle: { backgroundColor: colors.card, borderTopColor: colors.line, height: 88, paddingTop: 8 },
         tabBarLabelStyle: { fontSize: 10.5, fontWeight: fonts.weightBold, letterSpacing: 0.6, textTransform: 'uppercase' },
-        tabBarIcon: ({ focused }) => (
-          <View style={{ width: 6, height: 6, borderRadius: 3, marginBottom: 3, backgroundColor: focused ? colors.accent : 'transparent' }} />
-        ),
       }}
     >
-      <Tab.Screen name="Week" component={WeekScreen} />
-      <Tab.Screen name="Plan" component={PlanScreen} />
-      <Tab.Screen name="Workouts" component={WorkoutsScreen} />
-      <Tab.Screen name="History" component={HistoryScreen} />
-      <Tab.Screen name="You" component={ProfileScreen} />
+      <Tab.Screen name="Home" component={WeekScreen} options={tabIcon('home')} />
+      <Tab.Screen name="Plan" component={PlanScreen} options={tabIcon('calendar')} />
+      <Tab.Screen name="Workouts" component={WorkoutsScreen} options={tabIcon('barbell')} />
+      <Tab.Screen name="History" component={HistoryScreen} options={tabIcon('time')} />
+      <Tab.Screen name="You" component={ProfileScreen} options={tabIcon('person')} />
     </Tab.Navigator>
   );
 }

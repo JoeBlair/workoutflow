@@ -6,12 +6,20 @@ import { useNavigation } from '@react-navigation/native';
 import { useApp } from '../context/AppContext';
 import { weekSessions, weekIndexFor, weekPhase, daysLabel } from '../utils/schedule';
 import { formatLabel } from '../utils/formats';
-import { Masthead, Eyebrow, Card } from '../components/ui';
+import { Masthead, Eyebrow, Card, Button } from '../components/ui';
+import Sprout from '../components/Sprout';
 import { colors, fonts, sessionColor } from '../theme/colors';
+
+function greeting(date = new Date()) {
+  const h = date.getHours();
+  if (h < 12) return 'Good morning';
+  if (h < 18) return 'Good afternoon';
+  return 'Good evening';
+}
 
 export default function WeekScreen() {
   const navigation = useNavigation();
-  const { days, startDate, fitnessLevel, recentSessions, streak } = useApp();
+  const { days, startDate, fitnessLevel, recentSessions, streak, ownedEquipment } = useApp();
 
   const weekIndex = useMemo(
     () => (startDate ? weekIndexFor(startDate, new Date()) : 0),
@@ -27,19 +35,51 @@ export default function WeekScreen() {
     return s;
   }, [recentSessions]);
   const doneCount = sessions.filter((s) => doneSlots.has(s.id)).length;
+  const upNext = sessions.find((s) => !doneSlots.has(s.id)) || null;
+  const weekDone = sessions.length > 0 && !upNext;
 
   const act = (session) => {
     if (doneSlots.has(session.id)) return;
-    navigation.navigate('Equipment', { session });
+    // No kit at all → nothing to ask; go straight to a bodyweight session.
+    if (!ownedEquipment || ownedEquipment.length === 0) {
+      navigation.navigate('Suggestion', { equipmentIds: [], selectedCategories: [], modes: {}, session });
+    } else {
+      navigation.navigate('Equipment', { session });
+    }
   };
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scroll}>
-        <Eyebrow color={colors.accent}>
+        {/* Hero: Sprout + what to do now */}
+        <View style={styles.hero}>
+          <View style={styles.heroText}>
+            <Eyebrow color={colors.accent}>{greeting()}</Eyebrow>
+            <Masthead size={30} style={{ marginTop: 4 }}>
+              {weekDone ? 'Week done!' : upNext ? "Let's train" : 'Rest up'}
+            </Masthead>
+            <Text style={styles.heroSub}>
+              {weekDone
+                ? 'Every session ticked off. Sprout is proud of you.'
+                : '20 minutes. Sprout will tell you exactly what to do.'}
+            </Text>
+          </View>
+          <Sprout mode={weekDone ? 'celebrate' : 'idle'} size={130} />
+        </View>
+
+        {upNext && (
+          <Card style={styles.next}>
+            <Text style={styles.nextEyebrow}>UP NEXT</Text>
+            <Text style={styles.nextTitle}>{upNext.label}</Text>
+            <Text style={styles.nextMeta}>{formatLabel(upNext.format)} · 20 min</Text>
+            <Button title="Start workout" onPress={() => act(upNext)} style={{ marginTop: 16 }} />
+          </Card>
+        )}
+
+        <Eyebrow color={colors.accent} style={{ marginTop: 28 }}>
           {days ? daysLabel(days) : 'Your plan'} · Week {weekIndex + 1} · {weekPhase(weekIndex, fitnessLevel).label}
         </Eyebrow>
-        <Masthead size={36} style={{ marginTop: 4 }}>
+        <Masthead size={24} style={{ marginTop: 4 }}>
           This week
         </Masthead>
 
@@ -89,6 +129,13 @@ export default function WeekScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   scroll: { padding: 22, paddingBottom: 40 },
+  hero: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
+  heroText: { flex: 1, paddingBottom: 18, paddingRight: 8 },
+  heroSub: { fontSize: 14, color: colors.charcoal, marginTop: 8, lineHeight: 20 },
+  next: { padding: 20, marginTop: 4 },
+  nextEyebrow: { fontSize: 11, fontWeight: fonts.weightBlack, letterSpacing: 1.2, color: colors.muted },
+  nextTitle: { fontSize: 22, fontWeight: fonts.weightBlack, color: colors.ink, marginTop: 6, letterSpacing: -0.4 },
+  nextMeta: { fontSize: 14, color: colors.charcoal, marginTop: 4 },
   summary: { flexDirection: 'row', gap: 12, marginTop: 16 },
   sumCard: { flex: 1, alignItems: 'center', paddingVertical: 16 },
   sumNum: { fontSize: 34, fontWeight: fonts.weightBlack, color: colors.ink, letterSpacing: -1 },

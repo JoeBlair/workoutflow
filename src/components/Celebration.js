@@ -1,9 +1,9 @@
-import React, { useEffect, useMemo, useRef } from 'react';
-import { View, Text, Image, Pressable, Animated, StyleSheet } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import { View, Text, Pressable, Animated, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fonts } from '../theme/colors';
-
-const STRONG = require('../../assets/char-strong.png');
+import Sprout from './Sprout';
+import { maybeAskForReview } from '../utils/review';
 
 // Headline + line keyed to how hard it felt — ties the moment to the RPE that
 // drives progression (an easy day tells you targets will rise).
@@ -20,6 +20,15 @@ const AUTO_MS = 2200;
 
 export default function Celebration({ rpe, onDone }) {
   const [title, line] = message(rpe);
+
+  // Leave once (timer or tap), then maybe show Apple's rating prompt on Home.
+  const left = useRef(false);
+  const finish = useCallback(() => {
+    if (left.current) return;
+    left.current = true;
+    onDone();
+    maybeAskForReview();
+  }, [onDone]);
 
   const enter = useRef(new Animated.Value(0)).current; // character/text
   const burst = useRef(new Animated.Value(0)).current; // confetti
@@ -43,9 +52,9 @@ export default function Celebration({ rpe, onDone }) {
       Animated.spring(enter, { toValue: 1, friction: 6, tension: 70, useNativeDriver: true }),
       Animated.timing(burst, { toValue: 1, duration: 1100, useNativeDriver: true }),
     ]).start();
-    const t = setTimeout(onDone, AUTO_MS);
+    const t = setTimeout(finish, AUTO_MS);
     return () => clearTimeout(t);
-  }, [enter, burst, onDone]);
+  }, [enter, burst, finish]);
 
   const charStyle = {
     opacity: enter,
@@ -56,7 +65,7 @@ export default function Celebration({ rpe, onDone }) {
   };
 
   return (
-    <Pressable style={styles.fill} onPress={onDone}>
+    <Pressable style={styles.fill} onPress={finish}>
       <SafeAreaView style={styles.fill}>
         <View style={styles.center}>
           {/* confetti */}
@@ -82,7 +91,7 @@ export default function Celebration({ rpe, onDone }) {
           </View>
 
           <Animated.View style={[styles.charWrap, charStyle]}>
-            <Image source={STRONG} style={styles.char} resizeMode="contain" />
+            <Sprout mode="celebrate" size={270} />
           </Animated.View>
 
           <Animated.View style={{ opacity: enter, alignItems: 'center' }}>
@@ -100,8 +109,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1, backgroundColor: colors.bg },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
   burstLayer: { position: 'absolute', top: '34%', alignItems: 'center', justifyContent: 'center' },
-  charWrap: { height: 240, marginBottom: 18 },
-  char: { height: 240, width: 260 },
+  charWrap: { marginBottom: 12 },
   title: { fontSize: 40, fontWeight: fonts.weightBlack, color: colors.ink, letterSpacing: -1 },
   line: { fontSize: 16, color: colors.charcoal, marginTop: 8, textAlign: 'center' },
   hint: { textAlign: 'center', fontSize: 13, color: colors.muted, paddingBottom: 18 },

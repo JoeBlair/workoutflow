@@ -5,7 +5,9 @@ import { useNavigation } from '@react-navigation/native';
 import * as Haptics from 'expo-haptics';
 
 import { useApp } from '../context/AppContext';
-import { LEVELS } from '../utils/schedule';
+import { LEVELS, weekIndexFor } from '../utils/schedule';
+import { sendFeedback } from '../utils/feedback';
+import { APP_NAME, FEEDBACK_LABEL } from '../config';
 import { getReminder, setReminder } from '../utils/reminders';
 import { Masthead, Eyebrow, DaysPicker } from '../components/ui';
 import { colors, fonts } from '../theme/colors';
@@ -21,7 +23,7 @@ const hhmm = (h) => `${String(h).padStart(2, '0')}:00`;
 
 export default function ProfileScreen() {
   const navigation = useNavigation();
-  const { days, fitnessLevel, ownedEquipment, equipment, saveProfile, setDays } = useApp();
+  const { days, fitnessLevel, ownedEquipment, equipment, saveProfile, setDays, startDate } = useApp();
 
   const equipCats = useMemo(() => {
     const seen = new Set();
@@ -54,7 +56,7 @@ export default function ProfileScreen() {
       setRem({ ...next, enabled: false });
       Alert.alert(
         'Notifications are off',
-        'Turn on notifications for WorkoutFlow in Settings to get a daily reminder.'
+        'Turn on notifications for Beansprout in Settings to get a daily reminder.'
       );
     }
   };
@@ -150,7 +152,19 @@ export default function ProfileScreen() {
           <Text style={styles.aboutChevron}>›</Text>
         </Pressable>
         <Pressable onPress={() => navigation.navigate('About')} style={styles.aboutRow}>
-          <Text style={styles.aboutText}>About WorkoutFlow</Text>
+          <Text style={styles.aboutText}>About {APP_NAME}</Text>
+          <Text style={styles.aboutChevron}>›</Text>
+        </Pressable>
+        <Pressable
+          onPress={() =>
+            sendFeedback({ week: startDate ? weekIndexFor(startDate, new Date()) + 1 : null, context: 'Settings' })
+          }
+          style={styles.aboutRow}
+        >
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.aboutText, { color: colors.ink }]}>{FEEDBACK_LABEL}</Text>
+            <Text style={styles.feedbackSub}>Something confusing or broken? I read every message.</Text>
+          </View>
           <Text style={styles.aboutChevron}>›</Text>
         </Pressable>
       </ScrollView>
@@ -160,6 +174,7 @@ export default function ProfileScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
+  feedbackSub: { fontSize: 12.5, color: colors.muted, marginTop: 3 },
   scroll: { padding: 22, paddingBottom: 40 },
   section: {
     fontSize: 11.5,

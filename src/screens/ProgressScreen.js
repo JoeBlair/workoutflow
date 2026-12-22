@@ -74,7 +74,7 @@ export default function ProgressScreen() {
     ]);
 
   const removePhoto = (p) =>
-    Alert.alert('Delete photo?', 'This removes it from WorkoutFlow (your camera-roll copy stays).', [
+    Alert.alert('Delete photo?', 'This removes it from Beansprout (your camera-roll copy stays).', [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Delete',

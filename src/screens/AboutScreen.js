@@ -1,24 +1,25 @@
 import React from 'react';
-import { View, Text, ScrollView, Pressable, StyleSheet, Linking, Image } from 'react-native';
+import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Constants from 'expo-constants';
 
 import { Masthead, Eyebrow, Rule } from '../components/ui';
+import Sprout from '../components/Sprout';
 import { colors, fonts } from '../theme/colors';
-
-const SUPPORT_EMAIL = 'support@prova.one';
+import { APP_NAME, SUPPORT_EMAIL, FEEDBACK_LABEL } from '../config';
+import { sendFeedback } from '../utils/feedback';
 const VERSION = Constants.expoConfig?.version || '1.0.0';
 
 export default function AboutScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scroll}>
-        <Image source={require('../../assets/logo.png')} style={styles.logo} resizeMode="contain" />
+        <Sprout mode="idle" size={130} style={styles.logo} />
         <Eyebrow color={colors.muted}>About</Eyebrow>
         <Masthead size={38} style={{ marginTop: 4 }}>
-          WorkoutFlow
+          {APP_NAME}
         </Masthead>
-        <Text style={styles.tag}>20 minutes. Every day. No fuss.</Text>
+        <Text style={styles.tag}>Start small. Get strong.</Text>
 
         <Text style={styles.body}>
           A coach in your pocket: pick how many days a week you can train, and the app
@@ -40,9 +41,10 @@ export default function AboutScreen() {
         </Text>
 
         <Text style={styles.section}>SUPPORT</Text>
-        <Pressable onPress={() => Linking.openURL(`mailto:${SUPPORT_EMAIL}`)}>
-          <Text style={styles.link}>{SUPPORT_EMAIL}</Text>
+        <Pressable onPress={() => sendFeedback({ context: 'About' })}>
+          <Text style={styles.link}>{FEEDBACK_LABEL} →</Text>
         </Pressable>
+        <Text style={styles.meta}>{SUPPORT_EMAIL}</Text>
 
         <Rule style={{ marginVertical: 24 }} />
         <Text style={styles.meta}>Version {VERSION}</Text>
@@ -55,7 +57,7 @@ export default function AboutScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   scroll: { padding: 22, paddingBottom: 40 },
-  logo: { width: 88, height: 88, marginBottom: 8, marginLeft: -6 },
+  logo: { marginBottom: 4, marginLeft: -10 },
   tag: { fontSize: 16, color: colors.charcoal, marginTop: 10, fontWeight: fonts.weightMed },
   body: { fontSize: 15, color: colors.charcoal, lineHeight: 22, marginTop: 12 },
   section: {

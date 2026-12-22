@@ -49,7 +49,7 @@ async function arm(hour, minute) {
   await Notifications.cancelAllScheduledNotificationsAsync();
   await Notifications.scheduleNotificationAsync({
     content: {
-      title: 'WorkoutFlow',
+      title: 'Beansprout',
       body: MESSAGES[Math.floor(Math.random() * MESSAGES.length)],
     },
     trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour, minute },
