@@ -14,7 +14,7 @@ export default function AboutScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scroll}>
-        <Sprout mode="idle" size={130} style={styles.logo} />
+        <Sprout mode="wave" size={130} style={styles.logo} />
         <Eyebrow color={colors.muted}>About</Eyebrow>
         <Masthead size={38} style={{ marginTop: 4 }}>
           {APP_NAME}

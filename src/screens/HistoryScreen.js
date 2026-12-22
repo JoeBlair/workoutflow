@@ -9,6 +9,7 @@ import { weeklyVolume } from '../utils/stats';
 import { completedDayKeys, dayKey } from '../utils/streak';
 import { Masthead, Eyebrow, Card } from '../components/ui';
 import { colors, fonts } from '../theme/colors';
+import Sprout from '../components/Sprout';
 
 const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 const FMT_LABEL = { amrap: 'AMRAP', emom: 'EMOM', tabata: 'TABATA' };
@@ -145,8 +146,11 @@ export default function HistoryScreen() {
         {/* Recent workouts */}
         <Text style={styles.section}>RECENT WORKOUTS</Text>
         {history.length === 0 ? (
-          <Card>
-            <Text style={styles.empty}>No workouts logged yet. Your sessions will show up here.</Text>
+          <Card style={{ alignItems: 'center' }}>
+            <Sprout mode="wave" size={110} />
+            <Text style={[styles.empty, { textAlign: 'center', marginTop: 8 }]}>
+              No workouts logged yet. Your sessions will show up here.
+            </Text>
           </Card>
         ) : (
           <View style={styles.list}>

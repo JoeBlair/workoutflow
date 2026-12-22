@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
@@ -6,6 +6,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useApp } from '../context/AppContext';
 import { weekSessions, weekIndexFor, weekPhase, daysLabel } from '../utils/schedule';
 import { formatLabel } from '../utils/formats';
+import { dayKey } from '../utils/streak';
 import { Masthead, Eyebrow, Card, Button } from '../components/ui';
 import Sprout from '../components/Sprout';
 import { colors, fonts, sessionColor } from '../theme/colors';
@@ -37,6 +38,25 @@ export default function WeekScreen() {
   const doneCount = sessions.filter((s) => doneSlots.has(s.id)).length;
   const upNext = sessions.find((s) => !doneSlots.has(s.id)) || null;
   const weekDone = sessions.length > 0 && !upNext;
+  const phase = weekPhase(weekIndex, fitnessLevel);
+  const today = dayKey(new Date());
+  const trainedToday = recentSessions.some((r) => r.completedAt && r.date === today);
+
+  // Sprout says hello when you arrive, then settles into whatever fits the day.
+  const [greeted, setGreeted] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setGreeted(true), 3200);
+    return () => clearTimeout(t);
+  }, []);
+  const sproutMode = weekDone
+    ? 'celebrate'
+    : trainedToday
+      ? 'hydrate'
+      : !greeted
+        ? 'wave'
+        : phase.type === 'deload'
+          ? 'stretch'
+          : 'idle';
 
   const act = (session) => {
     if (doneSlots.has(session.id)) return;
@@ -56,15 +76,19 @@ export default function WeekScreen() {
           <View style={styles.heroText}>
             <Eyebrow color={colors.accent}>{greeting()}</Eyebrow>
             <Masthead size={30} style={{ marginTop: 4 }}>
-              {weekDone ? 'Week done!' : upNext ? "Let's train" : 'Rest up'}
+              {weekDone ? 'Week done!' : trainedToday ? 'Nice work today' : upNext ? "Let's train" : 'Rest up'}
             </Masthead>
             <Text style={styles.heroSub}>
               {weekDone
                 ? 'Every session ticked off. Sprout is proud of you.'
-                : '20 minutes. Sprout will tell you exactly what to do.'}
+                : trainedToday
+                  ? 'Drink some water. Go again whenever you’re ready.'
+                  : phase.type === 'deload'
+                    ? 'Easy week — lighter targets so you come back stronger.'
+                    : '20 minutes. Sprout will tell you exactly what to do.'}
             </Text>
           </View>
-          <Sprout mode={weekDone ? 'celebrate' : 'idle'} size={130} />
+          <Sprout mode={sproutMode} size={130} />
         </View>
 
         {upNext && (
@@ -77,7 +101,7 @@ export default function WeekScreen() {
         )}
 
         <Eyebrow color={colors.accent} style={{ marginTop: 28 }}>
-          {days ? daysLabel(days) : 'Your plan'} · Week {weekIndex + 1} · {weekPhase(weekIndex, fitnessLevel).label}
+          {days ? daysLabel(days) : 'Your plan'} · Week {weekIndex + 1} · {phase.label}
         </Eyebrow>
         <Masthead size={24} style={{ marginTop: 4 }}>
           This week

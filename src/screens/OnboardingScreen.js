@@ -74,9 +74,13 @@ export default function OnboardingScreen() {
       </View>
 
       <ScrollView contentContainerStyle={styles.scroll}>
+        <Sprout
+          mode={['wave', 'stretch', 'press'][step]}
+          size={step === 0 ? 160 : 120}
+          style={styles.logo}
+        />
         {which === 'days' && (
           <>
-            {step === 0 && <Sprout mode="idle" size={160} style={styles.logo} />}
             <Eyebrow color={colors.accent}>Step 1 · Your week</Eyebrow>
             <Masthead size={34} style={styles.title}>
               How many days a week?

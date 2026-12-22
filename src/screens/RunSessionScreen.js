@@ -11,6 +11,7 @@ import { buildTimeline, formatLabel } from '../utils/formats';
 import { initBeeper, disposeBeeper, beepTick, beepEnd } from '../utils/beeper';
 import { Eyebrow } from '../components/ui';
 import { colors, fonts } from '../theme/colors';
+import Sprout from '../components/Sprout';
 
 function mmss(sec) {
   const m = Math.floor(sec / 60);
@@ -82,6 +83,7 @@ function ReadyView({ timeline, onPlay, onClose }) {
     <SafeAreaView style={styles.safe}>
       <TopBar label="READY" onClose={onClose} />
       <View style={styles.hero}>
+        <Sprout mode={timeline.format === 'quality' ? 'press' : 'squat'} size={140} style={styles.sprout} />
         <Eyebrow color={tone.main}>{formatLabel(timeline.format)} · 20 MIN</Eyebrow>
         <Text style={styles.readyBlurb}>{blurb}</Text>
         <View style={styles.readyList}>
@@ -132,6 +134,7 @@ function CountdownView({ onDone, onClose }) {
     <SafeAreaView style={styles.safe}>
       <TopBar label="GET READY" onClose={onClose} />
       <View style={styles.hero}>
+        <Sprout mode="stretch" size={180} style={styles.sprout} />
         <Eyebrow color={colors.accent}>STARTING IN</Eyebrow>
         <Text style={styles.clock}>{left}</Text>
       </View>
@@ -220,6 +223,7 @@ function AmrapRun({ timeline, onFinish, onClose }) {
     <SafeAreaView style={styles.safe}>
       <TopBar label={formatLabel(timeline.format)} onClose={onClose} progress={(total - left) / total} tint={tone.main} />
       <View style={styles.hero}>
+        {paused && <Sprout mode="pause" size={110} />}
         <Eyebrow color={paused ? colors.muted : tone.main}>{paused ? 'PAUSED' : 'REMAINING'}</Eyebrow>
         <Text style={[styles.clock, paused && styles.clockPaused]}>{mmss(left)}</Text>
         <Pressable onPress={togglePause} style={styles.pauseBtn}>
@@ -350,6 +354,11 @@ function WalkRun({ timeline, onFinish, onClose }) {
       )}
 
       <View style={styles.hero}>
+        {paused ? (
+          <Sprout mode="pause" size={100} />
+        ) : isBlockRest && !showDial ? (
+          <Sprout mode="hydrate" size={110} />
+        ) : null}
         <Eyebrow color={paused || !isWork ? colors.muted : tone.main}>{eyebrow}</Eyebrow>
 
         {exName ? (
@@ -405,6 +414,7 @@ function RpeView({ onSave, onClose }) {
     <SafeAreaView style={styles.safe}>
       <TopBar label="DONE" onClose={onClose} />
       <View style={styles.hero}>
+        <Sprout mode="hydrate" size={120} />
         <Text style={styles.move}>How hard was that?</Text>
         <Text style={styles.cue}>1 = easy · 10 = all-out. This tunes your next session.</Text>
         <View style={styles.dialWrap}>
@@ -448,6 +458,7 @@ const styles = StyleSheet.create({
   upNext: { fontSize: 11, color: colors.muted, fontWeight: fonts.weightBold, letterSpacing: 1.5, marginTop: 6 },
 
   hero: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
+  sprout: { marginBottom: 6 },
   clock: { fontSize: 110, fontWeight: fonts.weightBlack, color: colors.ink, letterSpacing: -3, lineHeight: 116, marginTop: 6 },
   clockSmall: { fontSize: 66, lineHeight: 72 },
   clockRest: { color: colors.muted },

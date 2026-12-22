@@ -188,6 +188,7 @@ export default function WorkoutRunScreen() {
       <SafeAreaView style={styles.safe}>
         <TopBar label="DONE" onClose={close} />
         <View style={styles.hero}>
+          <Sprout mode="hydrate" size={120} />
           <Text style={styles.move}>How hard was that?</Text>
           <Text style={styles.cue}>1 = easy · 10 = all-out.</Text>
           <View style={{ marginTop: 12 }}>
@@ -208,6 +209,7 @@ export default function WorkoutRunScreen() {
       <SafeAreaView style={styles.safe}>
         <TopBar label="GET READY" onClose={close} />
         <View style={styles.hero}>
+          <Sprout mode="stretch" size={180} />
           <Eyebrow color={colors.sage}>STARTING IN</Eyebrow>
           <Text style={styles.clock}>{Math.max(0, countLeft)}</Text>
           <Text style={styles.cue}>{workout.name}</Text>
@@ -222,6 +224,7 @@ export default function WorkoutRunScreen() {
       <SafeAreaView style={styles.safe}>
         <TopBar label={workout.name} onClose={close} />
         <View style={styles.hero}>
+          {paused && <Sprout mode="pause" size={100} />}
           <Eyebrow color={colors.sage}>MINUTE {minute} / {emomTotal}</Eyebrow>
           <Text style={[styles.clock, secLeft <= 3 && { color: colors.sage }]}>{mmss(Math.max(0, secLeft))}</Text>
           <View style={styles.emomMoves}>
@@ -250,6 +253,7 @@ export default function WorkoutRunScreen() {
       <SafeAreaView style={styles.safe}>
         <TopBar label={workout.name} onClose={close} />
         <ScrollView contentContainerStyle={styles.runScroll}>
+          {paused && <Sprout mode="pause" size={100} style={{ alignSelf: 'center' }} />}
           <Text style={[styles.clock, overCap && styles.clockOver]}>{mmss(elapsed)}</Text>
           <Text style={styles.capLabel}>
             {overCap ? 'over cap' : `cap ${workout.capMinutes || 20}:00`}
