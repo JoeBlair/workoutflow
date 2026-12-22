@@ -10,7 +10,7 @@ Status legend: [x] done · [ ] to do · [~] needs your input/account
 - [x] `supportsTablet: false` (no iPad screenshots needed)
 - [x] `ITSAppUsesNonExemptEncryption: false`
 - [x] No third-party SDKs — no analytics, no RevenueCat in v1.0
-- [x] "Tell Joe" feedback email (You tab, About) — pre-filled, user sees everything before sending
+- [x] "Ask Beansprout" feedback email (You tab, About) — pre-filled, user sees everything before sending
 - [x] Apple rating prompt once, after the 5th completed session, on leaving the celebration
 - [x] Privacy + support pages updated to Beansprout — `docs/privacy.html`, `docs/support.html`
 
@@ -26,7 +26,7 @@ Status legend: [x] done · [ ] to do · [~] needs your input/account
 - [~] **Clean-install test**: two setups (no kit / kettlebell), check Week 1 differs and kit reaches the session.
 - [~] **Production build**: `eas build --platform ios --profile production` → `eas submit --platform ios`.
 - [~] **Screenshots** (6.9"/6.7" iPhone, 1290×2796) — see list below.
-- [~] **App Privacy questionnaire**: "Data Not Collected". (Tell Joe is optional, user-initiated
+- [~] **App Privacy questionnaire**: "Data Not Collected". (Ask Beansprout is optional, user-initiated
       email, which Apple treats as not collected; the rating prompt is Apple's own.)
 - [~] **Age rating**: 4+.
 - [~] **Submit with manual release.**

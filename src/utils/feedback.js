@@ -4,7 +4,7 @@ import * as Device from 'expo-device';
 
 import { APP_NAME, SUPPORT_EMAIL } from '../config';
 
-// "Tell Joe": opens the user's mail app with a pre-filled email. The diagnostic
+// "Ask Beansprout": opens the user's mail app with a pre-filled email. The diagnostic
 // lines are visible in the draft, so the user sees everything before sending —
 // nothing is sent automatically and no data leaves the phone otherwise.
 export async function sendFeedback({ week, context } = {}) {

@@ -37,7 +37,7 @@ by your browser under its own privacy policy.
 
 ## Feedback emails
 
-If you tap **Tell Joe**, your own mail app opens a draft addressed to us. It includes the
+If you tap **Ask Beansprout**, your own mail app opens a draft addressed to us. It includes the
 app version, your iOS version, your phone model and which plan week you're on. You can
 see and edit all of it, and nothing is sent unless you press send. We use these emails
 only to reply to you and improve the app.
@@ -57,4 +57,4 @@ If this policy changes, the updated version will be posted here with a new date.
 
 ## Contact
 
-Questions? Use **Tell Joe** in the app (You tab), or the contact link on the support page.
+Questions? Use **Ask Beansprout** in the app (You tab), or the contact link on the support page.

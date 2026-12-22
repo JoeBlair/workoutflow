@@ -163,7 +163,7 @@ export default function ProfileScreen() {
         >
           <View style={{ flex: 1 }}>
             <Text style={[styles.aboutText, { color: colors.ink }]}>{FEEDBACK_LABEL}</Text>
-            <Text style={styles.feedbackSub}>Something confusing or broken? I read every message.</Text>
+            <Text style={styles.feedbackSub}>Something confusing or broken? We read every message.</Text>
           </View>
           <Text style={styles.aboutChevron}>›</Text>
         </Pressable>
