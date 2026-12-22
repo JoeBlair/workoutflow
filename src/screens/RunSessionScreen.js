@@ -268,6 +268,15 @@ function WalkRun({ timeline, onFinish, onClose }) {
   const pausedRef = useRef(false);
   const rowsRef = useRef([]);
   const doneRef = useRef(false);
+  // EMOM "skip this minute": the clock keeps running (you just rest), and the
+  // minute isn't logged so it can't drag your targets down. Undo-able.
+  const [skipped, setSkipped] = useState(false);
+  const skippedRef = useRef(false);
+  const toggleSkip = () => {
+    skippedRef.current = !skippedRef.current;
+    setSkipped(skippedRef.current);
+    Haptics.selectionAsync().catch(() => {});
+  };
   const togglePause = () => {
     pausedRef.current = !pausedRef.current;
     setPaused(pausedRef.current);
@@ -289,6 +298,8 @@ function WalkRun({ timeline, onFinish, onClose }) {
     }
     leftRef.current = seg.seconds;
     setLeft(seg.seconds);
+    skippedRef.current = false;
+    setSkipped(false);
     if (seg.targetReps != null) setReps(seg.targetReps);
     Haptics.impactAsync(
       seg.phase === 'work' ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Light
@@ -304,7 +315,7 @@ function WalkRun({ timeline, onFinish, onClose }) {
         clearInterval(id);
         beepEnd();
         // Log reps for segments that carry a target (EMOM work; TABATA block-rest).
-        if (seg.exercise?.movement && seg.targetReps != null) {
+        if (seg.exercise?.movement && seg.targetReps != null && !skippedRef.current) {
           rowsRef.current.push({
             movementId: seg.exercise.movement.id,
             setNumber: rowsRef.current.length + 1,
@@ -332,9 +343,11 @@ function WalkRun({ timeline, onFinish, onClose }) {
   const isWork = seg.phase === 'work';
   const isBlockRest = seg.phase === 'block-rest';
   const isTabata = timeline.format === 'tabata';
+  const canSkip = timeline.format === 'emom' && isWork;
+  const resting = canSkip && skipped;
   const move = seg.exercise?.movement;
   const exName = move?.name;
-  const eyebrow = paused ? 'PAUSED' : isWork ? 'WORK' : isBlockRest ? 'BLOCK REST' : 'REST';
+  const eyebrow = paused ? 'PAUSED' : resting ? 'SKIPPED · REST' : isWork ? 'WORK' : isBlockRest ? 'BLOCK REST' : 'REST';
   const blocks = timeline.blocks || 1;
   const tone = { main: colors.sage, soft: colors.sageSoft };
 
@@ -356,7 +369,7 @@ function WalkRun({ timeline, onFinish, onClose }) {
       <View style={styles.hero}>
         {paused ? (
           <Sprout mode="pause" size={100} />
-        ) : isBlockRest && !showDial ? (
+        ) : resting || (isBlockRest && !showDial) ? (
           <Sprout mode="hydrate" size={110} />
         ) : null}
         <Eyebrow color={paused || !isWork ? colors.muted : tone.main}>{eyebrow}</Eyebrow>
@@ -374,9 +387,10 @@ function WalkRun({ timeline, onFinish, onClose }) {
           {mmss(left)}
         </Text>
 
-        {move?.cue && !showDial ? <Text style={styles.cue}>{move.cue}</Text> : null}
+        {resting ? <Text style={styles.cue}>Rest until the next minute starts.</Text> : null}
+        {move?.cue && !showDial && !resting ? <Text style={styles.cue}>{move.cue}</Text> : null}
 
-        {showDial ? (
+        {showDial && !resting ? (
           <View style={styles.dialWrap}>
             <Text style={styles.targetHint}>
               {seg.phase === 'rest' ? `${exName} — reps that round` : `target ${seg.targetReps} — dial what you did`}
@@ -390,6 +404,11 @@ function WalkRun({ timeline, onFinish, onClose }) {
         <Pressable onPress={togglePause} style={styles.pauseBtn}>
           <Text style={styles.pauseText}>{paused ? '▶  Resume' : '❚❚  Pause'}</Text>
         </Pressable>
+        {canSkip && (
+          <Pressable onPress={toggleSkip} style={styles.finishLink} hitSlop={8}>
+            <Text style={styles.finishLinkText}>{skipped ? 'I did it anyway' : 'Skip this minute'}</Text>
+          </Pressable>
+        )}
       </View>
     </SafeAreaView>
   );

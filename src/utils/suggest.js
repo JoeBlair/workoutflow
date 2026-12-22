@@ -89,6 +89,39 @@ function pickExercises({
   return chosen;
 }
 
+// Swap one exercise for another that trains the same muscle group with the kit
+// you have. Cycles through the candidates in simplest-first order, so tapping
+// Swap repeatedly walks the options and eventually comes back round. Never
+// duplicates another move already in the session. Returns the new exercises
+// array, or null when there is no alternative.
+function swapExercise({ exercises, index, movements, selectedEquip, intensity = 1, progress = null }) {
+  const current = exercises[index];
+  if (!current) return null;
+  const group = current.targetGroup || current.movement.muscles?.find((m) => m.emphasis === 'primary')?.name;
+  if (!group) return null;
+  const others = new Set(exercises.filter((_, i) => i !== index).map((x) => x.movement.id));
+  const wantMobility = !!current.movement.mobility;
+
+  const cands = movements
+    .filter(
+      (mv) =>
+        !mv.complexOnly &&
+        !!mv.mobility === wantMobility &&
+        matchesEquipment(mv.category, selectedEquip) &&
+        mv.muscles.some((mm) => mm.name === group && mm.emphasis === 'primary') &&
+        (mv.id === current.movement.id || !others.has(mv.id))
+    )
+    .sort((a, b) => COMPLEXITY_ORDER[a.complexity] - COMPLEXITY_ORDER[b.complexity] || String(a.id).localeCompare(String(b.id)));
+
+  if (cands.length < 2) return null;
+  const at = cands.findIndex((mv) => mv.id === current.movement.id);
+  const pick = cands[(at + 1) % cands.length];
+  const { unit, target } = stationTarget(pick, intensity, progress);
+  const next = exercises.slice();
+  next[index] = { movement: pick, unit, target, targetGroup: group };
+  return next;
+}
+
 // Build today's workout for an app-chosen format. Returns { format, exercises }.
 function buildWorkout({ format, gap, movements, selectedEquip, roll = 0, intensity = 1, progress = null, focusGroups = null }) {
   const count = exerciseCount(format);
@@ -103,4 +136,5 @@ module.exports = {
   stationTarget,
   pickExercises,
   buildWorkout,
+  swapExercise,
 };

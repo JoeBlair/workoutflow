@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { buildWorkout, pickExercises, matchesEquipment } = require('../src/utils/suggest');
+const { buildWorkout, pickExercises, matchesEquipment, swapExercise } = require('../src/utils/suggest');
 const { computeStreak, dayKey } = require('../src/utils/streak');
 
 const gap = [
@@ -138,4 +138,48 @@ test('streak: breaks on a gap', () => {
 });
 test('streak: zero when nothing completed', () => {
   assert.equal(computeStreak([]), 0);
+});
+
+test('swapExercise: replaces with another move for the same muscle group and kit', () => {
+  const equip = new Set(['kettlebell', 'dumbbell']);
+  const w = buildWorkout({ format: 'amrap', gap, movements, selectedEquip: equip });
+  const i = w.exercises.findIndex((x) => x.targetGroup === 'quads');
+  const swapped = swapExercise({ exercises: w.exercises, index: i, movements, selectedEquip: equip });
+  assert.ok(swapped);
+  assert.notEqual(swapped[i].movement.id, w.exercises[i].movement.id);
+  assert.ok(swapped[i].movement.muscles.some((m) => m.name === 'quads'));
+  // other slots untouched
+  w.exercises.forEach((x, j) => j !== i && assert.equal(swapped[j].movement.id, x.movement.id));
+});
+
+test('swapExercise: repeated swaps cycle back to the original', () => {
+  const equip = new Set(['kettlebell', 'dumbbell']);
+  const w = buildWorkout({ format: 'amrap', gap, movements, selectedEquip: equip });
+  const i = w.exercises.findIndex((x) => x.targetGroup === 'quads');
+  let ex = w.exercises;
+  const seen = new Set([ex[i].movement.id]);
+  for (let n = 0; n < 3; n++) {
+    ex = swapExercise({ exercises: ex, index: i, movements, selectedEquip: equip });
+    seen.add(ex[i].movement.id);
+  }
+  assert.equal(ex[i].movement.id, w.exercises[i].movement.id); // 3 quad moves → back to start
+  assert.equal(seen.size, 3);
+});
+
+test('swapExercise: respects kit and returns null with no alternative', () => {
+  const none = new Set();
+  const w = buildWorkout({ format: 'amrap', gap, movements, selectedEquip: none });
+  const i = w.exercises.findIndex((x) => x.targetGroup === 'quads');
+  // bodyweight only: squat_bw is the only quad move
+  assert.equal(swapExercise({ exercises: w.exercises, index: i, movements, selectedEquip: none }), null);
+});
+
+test('swapExercise: never duplicates a move already in the session', () => {
+  const equip = new Set(['kettlebell', 'dumbbell']);
+  const ex = [
+    { movement: movements.find((m) => m.id === 'squat_bw'), unit: 'reps', target: 12, targetGroup: 'quads' },
+    { movement: movements.find((m) => m.id === 'squat_db'), unit: 'reps', target: 12, targetGroup: 'quads' },
+  ];
+  const out = swapExercise({ exercises: ex, index: 0, movements, selectedEquip: equip });
+  assert.equal(out[0].movement.id, 'squat_kb');
 });
