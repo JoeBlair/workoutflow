@@ -365,7 +365,7 @@ function WalkRun({ timeline, onFinish, onClose }) {
   const resting = canSkip && skipped;
   const move = seg.exercise?.movement;
   const exName = move?.name;
-  const eyebrow = paused ? 'PAUSED' : resting ? 'SKIPPED · REST' : isWork ? 'WORK' : isBlockRest ? 'BLOCK REST' : 'REST';
+  const eyebrow = paused ? 'PAUSED' : resting ? 'SKIPPED · REST' : isWork ? 'WORK' : isBlockRest ? 'BLOCK REST' : seg.phase === 'block-log' ? 'ALL BLOCKS DONE' : 'REST';
   const blocks = timeline.blocks || 1;
   const tone = { main: colors.sage, soft: colors.sageSoft };
 
