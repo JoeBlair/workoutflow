@@ -24,6 +24,9 @@ function stationTarget(movement, intensity = 1, progress = null) {
   };
 }
 
+// Simplest first; ties keep library order (Array.sort is stable), so picks don't shift.
+const bySimplest = (a, b) => COMPLEXITY_ORDER[a.complexity] - COMPLEXITY_ORDER[b.complexity];
+
 function pickCandidate(cands, roll) {
   if (cands.length === 0) return null;
   const limit = Math.min(cands.length, 3); // bias toward simpler moves
@@ -51,11 +54,19 @@ function pickExercises({
   const chosen = [];
 
   const region = focusGroups ? new Set(focusGroups) : null;
-  // Full body: deficit-driven (only groups below their floor). Focus day: every
-  // group in the region, deficit-ordered, so it always fills from that region.
+  // Every group in the region (all groups for full body), least-trained first. Groups
+  // that already met their weekly floor still count — skipping them is what used to
+  // leave late-week full-body sessions empty on 5-6 day plans.
   const targets = gap
-    .filter((g) => (region ? region.has(g.name) : g.deficitToFloor > 0))
+    .filter((g) => !region || region.has(g.name))
     .sort((a, b) => b.deficitToFloor - a.deficitToFloor);
+  const inRegion = (mv) =>
+    mv.muscles.some((mm) => mm.emphasis === 'primary' && (!region || region.has(mm.name)));
+  const eligible = (mv, wantMobility) =>
+    !used.has(mv.id) &&
+    !mv.complexOnly &&
+    !!mv.mobility === wantMobility &&
+    matchesEquipment(mv.category, selectedEquip);
 
   // One pass over the target groups picking either mobility or strength movements.
   // `wantMobility` keeps mobility drills OUT of hard formats and reserves them for
@@ -66,26 +77,34 @@ function pickExercises({
       const cands = movements
         .filter(
           (mv) =>
-            !used.has(mv.id) &&
-            !mv.complexOnly &&
-            !!mv.mobility === wantMobility &&
-            matchesEquipment(mv.category, selectedEquip) &&
+            eligible(mv, wantMobility) &&
             mv.muscles.some((mm) => mm.name === g.name && mm.emphasis === 'primary')
         )
-        .sort((a, b) => COMPLEXITY_ORDER[a.complexity] - COMPLEXITY_ORDER[b.complexity]);
-
-      const fresh = cands.filter((mv) => !usedPatterns.has(mv.pattern));
-      const pick = pickCandidate(fresh.length ? fresh : cands, roll);
-      if (!pick) continue;
-      const { unit, target } = stationTarget(pick, intensity, progress);
-      chosen.push({ movement: pick, unit, target, targetGroup: g.name });
-      used.add(pick.id);
-      usedPatterns.add(pick.pattern);
+        .sort(bySimplest);
+      take(cands, g.name);
     }
   }
 
+  function take(cands, groupName) {
+    const fresh = cands.filter((mv) => !usedPatterns.has(mv.pattern));
+    const pick = pickCandidate(fresh.length ? fresh : cands, roll);
+    if (!pick) return false;
+    const { unit, target } = stationTarget(pick, intensity, progress);
+    const primary = pick.muscles.find((mm) => mm.emphasis === 'primary' && (!region || region.has(mm.name)));
+    chosen.push({ movement: pick, unit, target, targetGroup: groupName || (primary && primary.name) });
+    used.add(pick.id);
+    usedPatterns.add(pick.pattern);
+    return true;
+  }
+
   if (mobilityCount > 0) pass(true, Math.min(mobilityCount, count)); // quality day: a couple of mobility drills
-  pass(false, count); // fill the rest with strength/conditioning movements
+  pass(false, count); // one strength/conditioning move per group, least-trained first
+  // Still short (few groups have a move for this kit)? Fill from any remaining
+  // move in the region, so the session has its full count whenever the kit allows.
+  while (chosen.length < count) {
+    const cands = movements.filter((mv) => eligible(mv, false) && inRegion(mv)).sort(bySimplest);
+    if (!take(cands)) break;
+  }
   return chosen;
 }
 

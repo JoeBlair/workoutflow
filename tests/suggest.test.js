@@ -183,3 +183,16 @@ test('swapExercise: never duplicates a move already in the session', () => {
   const out = swapExercise({ exercises: ex, index: 0, movements, selectedEquip: equip });
   assert.equal(out[0].movement.id, 'squat_kb');
 });
+
+test('full body still fills when every muscle group has met its weekly floor', () => {
+  const metGap = gap.map((g) => ({ ...g, deficitToFloor: -5 }));
+  const w = buildWorkout({ format: 'amrap', gap: metGap, movements, selectedEquip: new Set(['kettlebell', 'dumbbell']) });
+  assert.equal(w.exercises.length, 4);
+});
+
+test('a short region fills its full count from any eligible move in that region', () => {
+  // Only quads + core have bodyweight moves here; four slots must still fill.
+  const w = buildWorkout({ format: 'amrap', gap, movements, selectedEquip: new Set() });
+  const bwPool = movements.filter((m) => m.category === 'bodyweight').length;
+  assert.equal(w.exercises.length, Math.min(4, bwPool));
+});
