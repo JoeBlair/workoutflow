@@ -67,6 +67,7 @@ module.exports = {
   ],
   "movements": [
     {
+      "slug": "bodyweight-squat",
       "name": "Bodyweight Squat",
       "pattern": "squat",
       "category": "bodyweight",
@@ -91,6 +92,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "jump-squat",
       "name": "Jump Squat",
       "pattern": "squat",
       "category": "bodyweight",
@@ -115,6 +117,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "reverse-lunge",
       "name": "Reverse Lunge",
       "pattern": "lunge",
       "category": "bodyweight",
@@ -139,6 +142,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "glute-bridge",
       "name": "Glute Bridge",
       "pattern": "hinge",
       "category": "bodyweight",
@@ -163,6 +167,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "single-leg-rdl",
       "name": "Single-Leg RDL",
       "pattern": "hinge",
       "category": "bodyweight",
@@ -187,6 +192,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "push-up",
       "name": "Push-Up",
       "pattern": "press",
       "category": "bodyweight",
@@ -211,6 +217,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "pike-push-up",
       "name": "Pike Push-Up",
       "pattern": "press",
       "category": "bodyweight",
@@ -235,6 +242,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "superman",
       "name": "Superman",
       "pattern": "pull",
       "category": "bodyweight",
@@ -259,6 +267,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "plank",
       "name": "Plank",
       "pattern": "core",
       "category": "bodyweight",
@@ -279,6 +288,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "hollow-hold",
       "name": "Hollow Hold",
       "pattern": "core",
       "category": "bodyweight",
@@ -299,6 +309,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "side-plank",
       "name": "Side Plank",
       "pattern": "core",
       "category": "bodyweight",
@@ -319,6 +330,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "mountain-climbers",
       "name": "Mountain Climbers",
       "pattern": "core",
       "category": "bodyweight",
@@ -343,6 +355,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "burpees",
       "name": "Burpees",
       "pattern": "full",
       "category": "bodyweight",
@@ -367,6 +380,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "standing-calf-raise",
       "name": "Standing Calf Raise",
       "pattern": "calf",
       "category": "bodyweight",
@@ -387,6 +401,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "kb-swing",
       "name": "KB Swing",
       "pattern": "hinge",
       "category": "kettlebell",
@@ -411,6 +426,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "goblet-squat",
       "name": "Goblet Squat",
       "pattern": "squat",
       "category": "kettlebell",
@@ -435,6 +451,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "kb-romanian-deadlift",
       "name": "KB Romanian Deadlift",
       "pattern": "hinge",
       "category": "kettlebell",
@@ -459,6 +476,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "kb-goblet-lunge",
       "name": "KB Goblet Lunge",
       "pattern": "lunge",
       "category": "kettlebell",
@@ -483,6 +501,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "kb-overhead-press",
       "name": "KB Overhead Press",
       "pattern": "press",
       "category": "kettlebell",
@@ -507,6 +526,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "kb-row",
       "name": "KB Row",
       "pattern": "pull",
       "category": "kettlebell",
@@ -531,6 +551,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "kb-floor-press",
       "name": "KB Floor Press",
       "pattern": "press",
       "category": "kettlebell",
@@ -555,6 +576,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "kb-thruster",
       "name": "KB Thruster",
       "pattern": "press",
       "category": "kettlebell",
@@ -579,6 +601,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "kb-snatch",
       "name": "KB Snatch",
       "pattern": "press",
       "category": "kettlebell",
@@ -603,6 +626,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "kb-halo",
       "name": "KB Halo",
       "pattern": "core",
       "category": "kettlebell",
@@ -627,6 +651,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "kb-farmer-carry",
       "name": "KB Farmer Carry",
       "pattern": "carry",
       "category": "kettlebell",
@@ -651,6 +676,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "kb-suitcase-carry",
       "name": "KB Suitcase Carry",
       "pattern": "carry",
       "category": "kettlebell",
@@ -675,6 +701,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "db-goblet-squat",
       "name": "DB Goblet Squat",
       "pattern": "squat",
       "category": "dumbbell",
@@ -699,6 +726,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "db-romanian-deadlift",
       "name": "DB Romanian Deadlift",
       "pattern": "hinge",
       "category": "dumbbell",
@@ -723,6 +751,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "db-bent-over-row",
       "name": "DB Bent-Over Row",
       "pattern": "pull",
       "category": "dumbbell",
@@ -747,6 +776,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "db-overhead-press",
       "name": "DB Overhead Press",
       "pattern": "press",
       "category": "dumbbell",
@@ -771,6 +801,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "db-floor-press",
       "name": "DB Floor Press",
       "pattern": "press",
       "category": "dumbbell",
@@ -795,6 +826,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "db-reverse-lunge",
       "name": "DB Reverse Lunge",
       "pattern": "lunge",
       "category": "dumbbell",
@@ -819,6 +851,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "db-calf-raise",
       "name": "DB Calf Raise",
       "pattern": "calf",
       "category": "dumbbell",
@@ -839,6 +872,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "sandbag-squat",
       "name": "Sandbag Squat",
       "pattern": "squat",
       "category": "sandbag",
@@ -863,6 +897,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "sandbag-clean",
       "name": "Sandbag Clean",
       "pattern": "hinge",
       "category": "sandbag",
@@ -887,6 +922,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "sandbag-shoulder",
       "name": "Sandbag Shoulder",
       "pattern": "hinge",
       "category": "sandbag",
@@ -911,6 +947,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "sandbag-good-morning",
       "name": "Sandbag Good Morning",
       "pattern": "hinge",
       "category": "sandbag",
@@ -935,6 +972,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "sandbag-reverse-lunge",
       "name": "Sandbag Reverse Lunge",
       "pattern": "lunge",
       "category": "sandbag",
@@ -959,6 +997,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "sandbag-bear-hug-carry",
       "name": "Sandbag Bear-Hug Carry",
       "pattern": "carry",
       "category": "sandbag",
@@ -983,6 +1022,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "band-row",
       "name": "Band Row",
       "pattern": "pull",
       "category": "band",
@@ -1007,6 +1047,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "band-pull-apart",
       "name": "Band Pull-Apart",
       "pattern": "pull",
       "category": "band",
@@ -1031,6 +1072,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "band-overhead-press",
       "name": "Band Overhead Press",
       "pattern": "press",
       "category": "band",
@@ -1051,6 +1093,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "band-chest-press",
       "name": "Band Chest Press",
       "pattern": "press",
       "category": "band",
@@ -1075,6 +1118,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "band-lateral-walk",
       "name": "Band Lateral Walk",
       "pattern": "lunge",
       "category": "band",
@@ -1095,6 +1139,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "band-leg-curl",
       "name": "Band Leg Curl",
       "pattern": "hinge",
       "category": "band",
@@ -1115,6 +1160,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "pull-up",
       "name": "Pull-Up",
       "pattern": "pull",
       "category": "pullup_bar",
@@ -1139,6 +1185,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "chin-up",
       "name": "Chin-Up",
       "pattern": "pull",
       "category": "pullup_bar",
@@ -1163,6 +1210,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "hanging-knee-raise",
       "name": "Hanging Knee Raise",
       "pattern": "core",
       "category": "pullup_bar",
@@ -1187,6 +1235,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "dead-hang",
       "name": "Dead Hang",
       "pattern": "carry",
       "category": "pullup_bar",
@@ -1211,6 +1260,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "skipping",
       "name": "Skipping",
       "pattern": "conditioning",
       "category": "skipping_rope",
@@ -1235,6 +1285,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "double-unders",
       "name": "Double Unders",
       "pattern": "conditioning",
       "category": "skipping_rope",
@@ -1259,6 +1310,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "double-clean",
       "name": "Double Clean",
       "pattern": "hinge",
       "category": "kettlebell",
@@ -1283,6 +1335,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "double-press",
       "name": "Double Press",
       "pattern": "press",
       "category": "kettlebell",
@@ -1307,6 +1360,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "double-front-squat",
       "name": "Double Front Squat",
       "pattern": "squat",
       "category": "kettlebell",
@@ -1331,6 +1385,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "jumping-lunge",
       "name": "Jumping Lunge",
       "pattern": "lunge",
       "category": "bodyweight",
@@ -1355,6 +1410,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "prison-burpee",
       "name": "Prison Burpee",
       "pattern": "full",
       "category": "bodyweight",
@@ -1379,6 +1435,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "atomic-sit-up",
       "name": "Atomic Sit-Up",
       "pattern": "core",
       "category": "bodyweight",
@@ -1399,6 +1456,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "v-up",
       "name": "V-Up",
       "pattern": "core",
       "category": "bodyweight",
@@ -1419,6 +1477,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "hand-release-push-up",
       "name": "Hand-Release Push-Up",
       "pattern": "press",
       "category": "bodyweight",
@@ -1443,6 +1502,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "shuttle-run",
       "name": "Shuttle Run",
       "pattern": "full",
       "category": "bodyweight",
@@ -1467,6 +1527,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "deep-squat-hold",
       "name": "Deep Squat Hold",
       "pattern": "squat",
       "category": "bodyweight",
@@ -1491,6 +1552,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "cossack-squat",
       "name": "Cossack Squat",
       "pattern": "lunge",
       "category": "bodyweight",
@@ -1515,6 +1577,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "90-90-hip-switch",
       "name": "90/90 Hip Switch",
       "pattern": "hinge",
       "category": "bodyweight",
@@ -1539,6 +1602,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "couch-stretch",
       "name": "Couch Stretch",
       "pattern": "lunge",
       "category": "bodyweight",
@@ -1563,6 +1627,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "worlds-greatest-stretch",
       "name": "World's Greatest Stretch",
       "pattern": "lunge",
       "category": "bodyweight",
@@ -1587,6 +1652,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "ankle-rocks",
       "name": "Ankle Rocks",
       "pattern": "calf",
       "category": "bodyweight",
@@ -1607,6 +1673,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "scapular-push-up",
       "name": "Scapular Push-Up",
       "pattern": "press",
       "category": "bodyweight",
@@ -1631,6 +1698,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "wall-slides",
       "name": "Wall Slides",
       "pattern": "press",
       "category": "bodyweight",
@@ -1655,6 +1723,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "thoracic-rotation",
       "name": "Thoracic Rotation",
       "pattern": "pull",
       "category": "bodyweight",
@@ -1679,6 +1748,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "cat-cow",
       "name": "Cat-Cow",
       "pattern": "core",
       "category": "bodyweight",
@@ -1703,6 +1773,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "dead-bug",
       "name": "Dead Bug",
       "pattern": "core",
       "category": "bodyweight",
@@ -1723,6 +1794,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "bird-dog",
       "name": "Bird Dog",
       "pattern": "core",
       "category": "bodyweight",
@@ -1747,6 +1819,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "hollow-rock",
       "name": "Hollow Rock",
       "pattern": "core",
       "category": "bodyweight",
@@ -1767,6 +1840,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "arch-rock",
       "name": "Arch Rock",
       "pattern": "core",
       "category": "bodyweight",
@@ -1791,6 +1865,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "sit-up",
       "name": "Sit-Up",
       "pattern": "core",
       "category": "bodyweight",
@@ -1811,6 +1886,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "russian-twist",
       "name": "Russian Twist",
       "pattern": "core",
       "category": "bodyweight",
@@ -1831,6 +1907,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "burpee-tuck-jump",
       "name": "Burpee Tuck Jump",
       "pattern": "full",
       "category": "bodyweight",
@@ -1855,6 +1932,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "pistol-squat",
       "name": "Pistol Squat",
       "pattern": "squat",
       "category": "bodyweight",
@@ -1879,6 +1957,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "handstand-push-up",
       "name": "Handstand Push-Up",
       "pattern": "press",
       "category": "bodyweight",
@@ -1903,6 +1982,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "1-5-squat",
       "name": "1.5 Squat",
       "pattern": "squat",
       "category": "bodyweight",
@@ -1927,6 +2007,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "jumping-jack",
       "name": "Jumping Jack",
       "pattern": "full",
       "category": "bodyweight",
@@ -1951,6 +2032,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "bulgarian-split-squat",
       "name": "Bulgarian Split Squat",
       "pattern": "lunge",
       "category": "bodyweight",
@@ -1975,6 +2057,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "pike-raise",
       "name": "Pike Raise",
       "pattern": "core",
       "category": "bodyweight",
@@ -1999,6 +2082,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "skater-squat",
       "name": "Skater Squat",
       "pattern": "squat",
       "category": "bodyweight",
@@ -2023,6 +2107,7 @@ module.exports = {
       ]
     },
     {
+      "slug": "wall-climb",
       "name": "Wall Climb",
       "pattern": "press",
       "category": "bodyweight",

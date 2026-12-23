@@ -16,6 +16,7 @@ Run:  python3 db/seed/build_seed.py
 """
 import json
 import os
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 JS_OUT_PATH = os.path.join(HERE, "..", "..", "src", "db", "seedData.js")
@@ -186,6 +187,18 @@ COMPLEXES = []
 CONTENT_DIR = os.path.join(HERE, "content")
 
 
+# Permanent exercise IDs. A slug is derived from the name ONCE and must never
+# change afterwards: the on-device database matches library rows to existing ones
+# by slug, so history keeps pointing at the same exercise. If you rename an
+# exercise, pin its old slug here: {"New Name": "old-slug"}.
+SLUG_OVERRIDES = {}
+
+
+def slugify(name):
+    s = name.lower().replace("&", "and").replace("'", "")
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
 def load_content(name):
     p = os.path.join(CONTENT_DIR, name)
     if not os.path.exists(p):
@@ -209,6 +222,7 @@ def extra_to_raw(e):
         "cue": e.get("cue", ""),
         "complex_only": False,
         "mobility": e.get("mobility", False),
+        "slug": e.get("slug"),
     }
 
 
@@ -229,6 +243,7 @@ def build():
             muscles.append({"name": mv["secondary"], "emphasis": "secondary"})
         movements.append(
             {
+                "slug": mv.get("slug") or SLUG_OVERRIDES.get(mv["name"]) or slugify(mv["name"]),
                 "name": mv["name"],
                 "pattern": mv["pattern"],
                 "category": mv["category"],
@@ -244,6 +259,11 @@ def build():
                 "muscles": muscles,
             }
         )
+
+    slugs = [mv["slug"] for mv in movements]
+    dupes = {x for x in slugs if slugs.count(x) > 1}
+    if dupes:
+        raise SystemExit(f"Duplicate exercise slugs: {sorted(dupes)}")
 
     move_names = {mv["name"] for mv in movements}
 

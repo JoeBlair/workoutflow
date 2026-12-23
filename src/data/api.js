@@ -128,10 +128,10 @@ export async function fetchActivePhase() {
 
 export async function fetchMovements() {
   const db = await getDb();
+  // m.* rather than a column list: if an upgrade was rolled back, the older table
+  // simply lacks slug/seconds_per_rep/retired and the defaults below apply.
   const rows = await db.getAllAsync(`
-    SELECT m.id, m.name, m.movement_pattern, m.required_load_type, m.required_equipment,
-           m.measure, m.target_default, m.cue, m.complexity, m.complex_only, m.mobility, m.unilateral, m.est_seconds_per_set,
-           mg.name AS muscle, mmg.emphasis
+    SELECT m.*, mg.name AS muscle, mmg.emphasis
     FROM movements m
     LEFT JOIN movement_muscle_groups mmg ON mmg.movement_id = m.id
     LEFT JOIN muscle_groups mg ON mg.id = mmg.muscle_group_id
@@ -139,10 +139,12 @@ export async function fetchMovements() {
   // Fold the muscle rows into each movement.
   const byId = new Map();
   for (const r of rows) {
+    if (r.retired) continue; // no longer in the library; kept only for history
     let mv = byId.get(r.id);
     if (!mv) {
       mv = {
         id: r.id,
+        slug: r.slug ?? null,
         name: r.name,
         pattern: r.movement_pattern,
         loadType: r.required_load_type,
@@ -155,6 +157,7 @@ export async function fetchMovements() {
         mobility: !!r.mobility,
         unilateral: !!r.unilateral,
         seconds: r.est_seconds_per_set,
+        secondsPerRep: r.seconds_per_rep ?? null,
         muscles: [],
       };
       byId.set(r.id, mv);
