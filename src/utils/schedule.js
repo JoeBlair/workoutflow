@@ -110,6 +110,8 @@ function weekSessions(days, weekIndex, level = 'returning') {
       focus,
       focusGroups: FOCUS_GROUPS[focus] || null,
       seed: variant + weekIndex,
+      phaseType: ph.type, // build | peak | deload — sets the EMOM work cap
+      level,
       intensity: Math.round(ph.intensity * scalar * 100) / 100, // periodisation × level
       label: `${formatLabel(format)} · ${focus}`,
     };

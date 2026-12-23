@@ -80,6 +80,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2.5,
       "muscles": [
         {
           "name": "quads",
@@ -105,6 +106,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2.5,
       "muscles": [
         {
           "name": "quads",
@@ -130,6 +132,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2.5,
       "muscles": [
         {
           "name": "quads",
@@ -155,6 +158,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2.5,
       "muscles": [
         {
           "name": "glutes",
@@ -180,6 +184,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "hamstrings",
@@ -205,6 +210,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2.5,
       "muscles": [
         {
           "name": "chest",
@@ -230,6 +236,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "shoulders",
@@ -255,6 +262,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 30,
+      "secondsPerRep": null,
       "muscles": [
         {
           "name": "back",
@@ -280,6 +288,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": null,
       "muscles": [
         {
           "name": "core",
@@ -301,6 +310,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 30,
+      "secondsPerRep": null,
       "muscles": [
         {
           "name": "core",
@@ -322,6 +332,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 30,
+      "secondsPerRep": null,
       "muscles": [
         {
           "name": "core",
@@ -343,6 +354,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 30,
+      "secondsPerRep": null,
       "muscles": [
         {
           "name": "core",
@@ -368,6 +380,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 4.5,
       "muscles": [
         {
           "name": "quads",
@@ -393,6 +406,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 1.5,
       "muscles": [
         {
           "name": "calves",
@@ -414,6 +428,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2,
       "muscles": [
         {
           "name": "glutes",
@@ -439,6 +454,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "quads",
@@ -464,6 +480,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "hamstrings",
@@ -489,6 +506,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "quads",
@@ -514,6 +532,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2.5,
       "muscles": [
         {
           "name": "shoulders",
@@ -539,6 +558,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2.5,
       "muscles": [
         {
           "name": "back",
@@ -564,6 +584,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2.5,
       "muscles": [
         {
           "name": "chest",
@@ -589,6 +610,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "shoulders",
@@ -614,6 +636,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2.5,
       "muscles": [
         {
           "name": "shoulders",
@@ -639,6 +662,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "core",
@@ -664,6 +688,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": null,
       "muscles": [
         {
           "name": "grip",
@@ -689,6 +714,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 30,
+      "secondsPerRep": null,
       "muscles": [
         {
           "name": "core",
@@ -714,6 +740,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "quads",
@@ -739,6 +766,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "hamstrings",
@@ -764,6 +792,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2.5,
       "muscles": [
         {
           "name": "back",
@@ -789,6 +818,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2.5,
       "muscles": [
         {
           "name": "shoulders",
@@ -814,6 +844,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2.5,
       "muscles": [
         {
           "name": "chest",
@@ -839,6 +870,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "quads",
@@ -864,6 +896,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 1.5,
       "muscles": [
         {
           "name": "calves",
@@ -885,6 +918,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "quads",
@@ -910,6 +944,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3.5,
       "muscles": [
         {
           "name": "glutes",
@@ -935,6 +970,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 4,
       "muscles": [
         {
           "name": "shoulders",
@@ -960,6 +996,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "hamstrings",
@@ -985,6 +1022,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "quads",
@@ -1010,6 +1048,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": null,
       "muscles": [
         {
           "name": "core",
@@ -1035,6 +1074,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2,
       "muscles": [
         {
           "name": "back",
@@ -1060,6 +1100,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2,
       "muscles": [
         {
           "name": "back",
@@ -1085,6 +1126,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2,
       "muscles": [
         {
           "name": "shoulders",
@@ -1106,6 +1148,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2,
       "muscles": [
         {
           "name": "chest",
@@ -1131,6 +1174,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": null,
       "muscles": [
         {
           "name": "glutes",
@@ -1152,6 +1196,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2,
       "muscles": [
         {
           "name": "hamstrings",
@@ -1173,6 +1218,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3.5,
       "muscles": [
         {
           "name": "back",
@@ -1198,6 +1244,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3.5,
       "muscles": [
         {
           "name": "back",
@@ -1223,6 +1270,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2.5,
       "muscles": [
         {
           "name": "core",
@@ -1248,6 +1296,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 30,
+      "secondsPerRep": null,
       "muscles": [
         {
           "name": "grip",
@@ -1273,6 +1322,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": null,
       "muscles": [
         {
           "name": "calves",
@@ -1298,6 +1348,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 30,
+      "secondsPerRep": null,
       "muscles": [
         {
           "name": "calves",
@@ -1323,6 +1374,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "glutes",
@@ -1348,6 +1400,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "shoulders",
@@ -1373,6 +1426,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "quads",
@@ -1398,6 +1452,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 1.5,
       "muscles": [
         {
           "name": "quads",
@@ -1423,6 +1478,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 5,
       "muscles": [
         {
           "name": "chest",
@@ -1448,6 +1504,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "core",
@@ -1469,6 +1526,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2.5,
       "muscles": [
         {
           "name": "core",
@@ -1490,6 +1548,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3.5,
       "muscles": [
         {
           "name": "chest",
@@ -1515,6 +1574,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 8,
       "muscles": [
         {
           "name": "quads",
@@ -1540,6 +1600,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": true,
       "seconds": 45,
+      "secondsPerRep": null,
       "muscles": [
         {
           "name": "quads",
@@ -1565,6 +1626,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": true,
       "seconds": 40,
+      "secondsPerRep": 3.5,
       "muscles": [
         {
           "name": "quads",
@@ -1590,6 +1652,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": true,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "glutes",
@@ -1615,6 +1678,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": true,
       "seconds": 30,
+      "secondsPerRep": null,
       "muscles": [
         {
           "name": "quads",
@@ -1640,6 +1704,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": true,
       "seconds": 40,
+      "secondsPerRep": 6,
       "muscles": [
         {
           "name": "glutes",
@@ -1665,6 +1730,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": true,
       "seconds": 40,
+      "secondsPerRep": 2,
       "muscles": [
         {
           "name": "calves",
@@ -1686,6 +1752,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": true,
       "seconds": 40,
+      "secondsPerRep": 2,
       "muscles": [
         {
           "name": "shoulders",
@@ -1711,6 +1778,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": true,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "shoulders",
@@ -1736,6 +1804,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": true,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "back",
@@ -1761,6 +1830,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": true,
       "seconds": 40,
+      "secondsPerRep": 4,
       "muscles": [
         {
           "name": "back",
@@ -1786,6 +1856,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": true,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "core",
@@ -1807,6 +1878,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": true,
       "seconds": 40,
+      "secondsPerRep": 4,
       "muscles": [
         {
           "name": "core",
@@ -1832,6 +1904,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 1.5,
       "muscles": [
         {
           "name": "core",
@@ -1853,6 +1926,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 1.5,
       "muscles": [
         {
           "name": "back",
@@ -1878,6 +1952,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 2.5,
       "muscles": [
         {
           "name": "core",
@@ -1899,6 +1974,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 1.5,
       "muscles": [
         {
           "name": "core",
@@ -1920,6 +1996,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 5,
       "muscles": [
         {
           "name": "quads",
@@ -1945,6 +2022,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 4,
       "muscles": [
         {
           "name": "quads",
@@ -1970,6 +2048,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 4,
       "muscles": [
         {
           "name": "shoulders",
@@ -1995,6 +2074,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 4.5,
       "muscles": [
         {
           "name": "quads",
@@ -2020,6 +2100,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 1,
       "muscles": [
         {
           "name": "calves",
@@ -2045,6 +2126,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3.5,
       "muscles": [
         {
           "name": "quads",
@@ -2070,6 +2152,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3,
       "muscles": [
         {
           "name": "core",
@@ -2095,6 +2178,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 3.5,
       "muscles": [
         {
           "name": "quads",
@@ -2120,6 +2204,7 @@ module.exports = {
       "complexOnly": false,
       "mobility": false,
       "seconds": 40,
+      "secondsPerRep": 10,
       "muscles": [
         {
           "name": "shoulders",

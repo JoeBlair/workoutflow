@@ -155,6 +155,35 @@ function formatLabel(format) {
   return FORMAT_LABELS[format] || String(format).toUpperCase();
 }
 
+// ── Dose: how much work one slot may ask for ──
+// EMOM work must leave rest inside the minute. Easier (deload) weeks get a lower
+// cap, so they really are easier — a flat cap would give the same reps every week.
+const EMOM_WORK_CAP = { build: 40, peak: 40, deload: 30 };
+
+// Max seconds of work per slot for this format/week, or null when uncapped.
+function workCapSeconds(format, phaseType = 'build') {
+  if (format === 'emom') return EMOM_WORK_CAP[phaseType] ?? EMOM_WORK_CAP.build;
+  return null;
+}
+
+// Fallback for movements without a measured pace.
+const DEFAULT_SECONDS_PER_REP = 2.5;
+const sidesOf = (movement) => (movement && movement.unilateral ? 2 : 1);
+
+// Seconds of work a prescription takes, counting both sides of unilateral moves.
+function slotSeconds(movement, unit, target) {
+  if (unit === 'sec') return target * sidesOf(movement);
+  return target * (movement.secondsPerRep || DEFAULT_SECONDS_PER_REP) * sidesOf(movement);
+}
+
+// Largest target (reps, or seconds per side for holds) that fits in `cap` seconds.
+// 0 means not even one rep fits — the move can't be used in that slot.
+function maxTargetFor(movement, unit, cap) {
+  if (cap == null) return Infinity;
+  if (unit === 'sec') return Math.floor(cap / sidesOf(movement));
+  return Math.floor(cap / ((movement.secondsPerRep || DEFAULT_SECONDS_PER_REP) * sidesOf(movement)));
+}
+
 // How many exercises a format wants (≤5, simple).
 function exerciseCount(format) {
   if (format === 'amrap') return 4; // a round of 4
@@ -174,5 +203,9 @@ module.exports = {
   emomMinuteMoves,
   formatLabel,
   FORMAT_LABELS,
+  EMOM_WORK_CAP,
+  workCapSeconds,
+  slotSeconds,
+  maxTargetFor,
   FORMATS,
 };

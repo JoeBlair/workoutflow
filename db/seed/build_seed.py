@@ -194,6 +194,32 @@ CONTENT_DIR = os.path.join(HERE, "content")
 SLUG_OVERRIDES = {}
 
 
+# Estimated seconds per rep at a steady, controlled pace (per side for unilateral
+# moves). Used to keep timed slots doable: reps × seconds-per-rep × sides must fit
+# the slot (e.g. EMOM work ≤ 40 s). ESTIMATES — have a coach check before v1.1.
+# Timed moves (measure "time") don't need one. Every rep-based move must have one.
+SECONDS_PER_REP = {
+    "Bodyweight Squat": 2.5, "Jump Squat": 2.5, "Reverse Lunge": 2.5, "Glute Bridge": 2.5,
+    "Single-Leg RDL": 3, "Push-Up": 2.5, "Pike Push-Up": 3, "Burpees": 4.5,
+    "Standing Calf Raise": 1.5, "KB Swing": 2, "Goblet Squat": 3, "KB Romanian Deadlift": 3,
+    "KB Goblet Lunge": 3, "KB Overhead Press": 2.5, "KB Row": 2.5, "KB Floor Press": 2.5,
+    "KB Thruster": 3, "KB Snatch": 2.5, "KB Halo": 3, "DB Goblet Squat": 3,
+    "DB Romanian Deadlift": 3, "DB Bent-Over Row": 2.5, "DB Overhead Press": 2.5,
+    "DB Floor Press": 2.5, "DB Reverse Lunge": 3, "DB Calf Raise": 1.5, "Sandbag Squat": 3,
+    "Sandbag Clean": 3.5, "Sandbag Shoulder": 4, "Sandbag Good Morning": 3,
+    "Sandbag Reverse Lunge": 3, "Band Row": 2, "Band Pull-Apart": 2, "Band Overhead Press": 2,
+    "Band Chest Press": 2, "Band Leg Curl": 2, "Pull-Up": 3.5, "Chin-Up": 3.5,
+    "Hanging Knee Raise": 2.5, "Double Clean": 3, "Double Press": 3, "Double Front Squat": 3,
+    "Jumping Lunge": 1.5, "Prison Burpee": 5, "Atomic Sit-Up": 3, "V-Up": 2.5,
+    "Hand-Release Push-Up": 3.5, "Shuttle Run": 8, "Cossack Squat": 3.5, "90/90 Hip Switch": 3,
+    "World's Greatest Stretch": 6, "Ankle Rocks": 2, "Scapular Push-Up": 2, "Wall Slides": 3,
+    "Thoracic Rotation": 3, "Cat-Cow": 4, "Dead Bug": 3, "Bird Dog": 4, "Hollow Rock": 1.5,
+    "Arch Rock": 1.5, "Sit-Up": 2.5, "Russian Twist": 1.5, "Burpee Tuck Jump": 5,
+    "Pistol Squat": 4, "Handstand Push-Up": 4, "1.5 Squat": 4.5, "Jumping Jack": 1,
+    "Bulgarian Split Squat": 3.5, "Pike Raise": 3, "Skater Squat": 3.5, "Wall Climb": 10,
+}
+
+
 def slugify(name):
     s = name.lower().replace("&", "and").replace("'", "")
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
@@ -223,6 +249,7 @@ def extra_to_raw(e):
         "complex_only": False,
         "mobility": e.get("mobility", False),
         "slug": e.get("slug"),
+        "seconds_per_rep": e.get("seconds_per_rep"),
     }
 
 
@@ -256,9 +283,14 @@ def build():
                 "complexOnly": mv["complex_only"],
                 "mobility": mv.get("mobility", False),
                 "seconds": mv["target"] if mv["measure"] == "time" else 40,
+                "secondsPerRep": None if mv["measure"] == "time" else (mv.get("seconds_per_rep") or SECONDS_PER_REP.get(mv["name"])),
                 "muscles": muscles,
             }
         )
+
+    missing_spr = [mv["name"] for mv in movements if mv["measure"] != "time" and not mv["secondsPerRep"]]
+    if missing_spr:
+        raise SystemExit(f"Rep-based exercises without SECONDS_PER_REP: {missing_spr}")
 
     slugs = [mv["slug"] for mv in movements]
     dupes = {x for x in slugs if slugs.count(x) > 1}

@@ -47,6 +47,7 @@ export default function SuggestionScreen() {
         progress,
         focusGroups: session?.focusGroups ?? null,
         roll: session?.seed ?? 0, // variety: same-focus days pick different movements
+        phaseType: session?.phaseType ?? 'build',
       }),
     [format, gap, movements, selectedEquip, session, progress]
   );
@@ -66,6 +67,8 @@ export default function SuggestionScreen() {
       selectedEquip,
       intensity: session?.intensity ?? 1,
       progress,
+      format,
+      phaseType: session?.phaseType ?? 'build',
     });
     if (!next) {
       setNoAlt(exercises[index].movement.id);

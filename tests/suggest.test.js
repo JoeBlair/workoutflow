@@ -196,3 +196,43 @@ test('a short region fills its full count from any eligible move in that region'
   const bwPool = movements.filter((m) => m.category === 'bodyweight').length;
   assert.equal(w.exercises.length, Math.min(4, bwPool));
 });
+
+const { slotSeconds } = require('../src/utils/formats');
+
+test('EMOM work fits 40s in build weeks and 30s in deload weeks, both sides counted', () => {
+  const lunge = mv('lunge_u', 'lunge', 'bodyweight', 'low', 'quads', { unilateral: true, target: 12, secondsPerRep: 2.5 });
+  const plank = mv('side_plank', 'core', 'bodyweight', 'low', 'core', { unilateral: true, measure: 'time', target: 30 });
+  const lib = [lunge, plank, mv('pushup2', 'press', 'bodyweight', 'low', 'chest', { target: 30, secondsPerRep: 2.5 })];
+  const build = buildWorkout({ format: 'emom', gap, movements: lib, selectedEquip: new Set(), intensity: 1.2, phaseType: 'build' });
+  const deload = buildWorkout({ format: 'emom', gap, movements: lib, selectedEquip: new Set(), intensity: 1.2, phaseType: 'deload' });
+  for (const x of build.exercises) assert.ok(slotSeconds(x.movement, x.unit, x.target) <= 40, `${x.movement.id} ${x.target}`);
+  for (const x of deload.exercises) assert.ok(slotSeconds(x.movement, x.unit, x.target) <= 30, `${x.movement.id} ${x.target}`);
+  const t = (w, id) => w.exercises.find((x) => x.movement.id === id).target;
+  assert.equal(t(build, 'lunge_u'), 8); // 8 × 2.5 s × 2 sides = 40 s
+  assert.equal(t(deload, 'lunge_u'), 6); // easier week really is easier
+  assert.equal(t(build, 'side_plank'), 20); // 20 s per side
+  assert.equal(t(deload, 'side_plank'), 15);
+});
+
+test('caps only apply to EMOM', () => {
+  const lib = [mv('pushup3', 'press', 'bodyweight', 'low', 'chest', { target: 30, secondsPerRep: 2.5 })];
+  const w = buildWorkout({ format: 'amrap', gap, movements: lib, selectedEquip: new Set(), phaseType: 'deload' });
+  assert.equal(w.exercises[0].target, 30);
+});
+
+test('swapExercise applies the same EMOM cap', () => {
+  const lib = [
+    mv('sq_a', 'squat', 'bodyweight', 'low', 'quads', { target: 30, secondsPerRep: 2.5 }),
+    mv('sq_b', 'squat', 'bodyweight', 'low', 'quads', { target: 30, secondsPerRep: 3 }),
+    mv('sq_c', 'lunge', 'bodyweight', 'low', 'quads', { target: 30, secondsPerRep: 3, unilateral: true }),
+    mv('sq_d', 'squat', 'bodyweight', 'low', 'quads', { target: 30, secondsPerRep: 4 }),
+  ];
+  const w = buildWorkout({ format: 'emom', gap, movements: lib, selectedEquip: new Set(), phaseType: 'deload' });
+  const i = w.exercises.findIndex((x) => x.targetGroup === 'quads');
+  let cur = w.exercises;
+  for (let n = 0; n < 4; n++) {
+    cur = swapExercise({ exercises: cur, index: i, movements: lib, selectedEquip: new Set(), format: 'emom', phaseType: 'deload' });
+    assert.ok(cur, 'an alternative exists');
+    assert.ok(slotSeconds(cur[i].movement, cur[i].unit, cur[i].target) <= 30, cur[i].movement.id);
+  }
+});
