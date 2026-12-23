@@ -8,9 +8,11 @@ import Sprout from '../components/Sprout';
 import { colors, fonts } from '../theme/colors';
 import { APP_NAME, FEEDBACK_LABEL } from '../config';
 import { sendFeedback } from '../utils/feedback';
+import { useNavigation } from '@react-navigation/native';
 const VERSION = Constants.expoConfig?.version || '1.0.0';
 
 export default function AboutScreen() {
+  const navigation = useNavigation();
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scroll}>
@@ -31,6 +33,10 @@ export default function AboutScreen() {
           It builds muscle, conditioning and everyday strength through reps and effort —
           there&apos;s no weight to log and no numbers to chase.
         </Text>
+
+        <Pressable onPress={() => navigation.navigate('Tutorial')} style={{ marginTop: 14 }}>
+          <Text style={styles.link}>How Beansprout works →</Text>
+        </Pressable>
 
         <Rule style={{ marginVertical: 24 }} />
 

@@ -21,6 +21,7 @@ import EquipmentScreen from '../screens/EquipmentScreen';
 import SuggestionScreen from '../screens/SuggestionScreen';
 import RunSessionScreen from '../screens/RunSessionScreen';
 import ExerciseScreen from '../screens/ExerciseScreen';
+import TutorialScreen from '../screens/TutorialScreen';
 import { colors, fonts } from '../theme/colors';
 
 const Tab = createBottomTabNavigator();
@@ -97,6 +98,11 @@ export default function RootNavigator() {
           <Stack.Screen
             name="WorkoutRun"
             component={WorkoutRunScreen}
+            options={{ presentation: 'fullScreenModal', headerShown: false }}
+          />
+          <Stack.Screen
+            name="Tutorial"
+            component={TutorialScreen}
             options={{ presentation: 'fullScreenModal', headerShown: false }}
           />
           <Stack.Screen

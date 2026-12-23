@@ -9,6 +9,7 @@ import { formatLabel } from '../utils/formats';
 import { dayKey } from '../utils/streak';
 import { Masthead, Eyebrow, Card, Button } from '../components/ui';
 import Sprout from '../components/Sprout';
+import { shouldShowTutorial } from '../utils/tutorial';
 import { colors, fonts, sessionColor } from '../theme/colors';
 
 function greeting(date = new Date()) {
@@ -41,6 +42,17 @@ export default function WeekScreen() {
   const phase = weekPhase(weekIndex, fitnessLevel);
   const today = dayKey(new Date());
   const trainedToday = recentSessions.some((r) => r.completedAt && r.date === today);
+
+  // First visit (new install, or first launch after an update): the starter tutorial.
+  useEffect(() => {
+    let live = true;
+    shouldShowTutorial().then((show) => {
+      if (live && show) navigation.navigate('Tutorial');
+    });
+    return () => {
+      live = false;
+    };
+  }, [navigation]);
 
   // Sprout says hello when you arrive, then settles into whatever fits the day.
   const [greeted, setGreeted] = useState(false);
