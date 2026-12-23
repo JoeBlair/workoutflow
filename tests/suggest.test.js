@@ -236,3 +236,27 @@ test('swapExercise applies the same EMOM cap', () => {
     assert.ok(slotSeconds(cur[i].movement, cur[i].unit, cur[i].target) <= 30, cur[i].movement.id);
   }
 });
+
+test('beginners never get high-skill moves, generated or swapped', () => {
+  const lib = [
+    mv('pistol', 'squat', 'bodyweight', 'high', 'quads'),
+    mv('bw_squat', 'squat', 'bodyweight', 'low', 'quads'),
+    mv('split', 'lunge', 'bodyweight', 'medium', 'quads', { unilateral: true }),
+    mv('hspu', 'press', 'bodyweight', 'high', 'shoulders'),
+    mv('pike', 'press', 'bodyweight', 'medium', 'shoulders'),
+  ];
+  for (let roll = 0; roll < 6; roll++) {
+    const w = buildWorkout({ format: 'amrap', gap, movements: lib, selectedEquip: new Set(), roll, level: 'new' });
+    assert.ok(w.exercises.every((x) => x.movement.complexity !== 'high'), `roll ${roll}`);
+    w.exercises.forEach((_, i) => {
+      let cur = w.exercises;
+      for (let n = 0; n < 3; n++) {
+        cur = swapExercise({ exercises: cur, index: i, movements: lib, selectedEquip: new Set(), level: 'new' }) || cur;
+        assert.notEqual(cur[i].movement.complexity, 'high');
+      }
+    });
+  }
+  // Other levels can still get them.
+  const strong = buildWorkout({ format: 'amrap', gap, movements: lib, selectedEquip: new Set(), level: 'strong' });
+  assert.equal(strong.exercises.length, 4);
+});

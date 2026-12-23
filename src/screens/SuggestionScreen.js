@@ -25,7 +25,8 @@ export default function SuggestionScreen() {
   const navigation = useNavigation();
   const route = useRoute();
   const { equipmentIds, selectedCategories, modes, session } = route.params || {};
-  const { gap, movements, recentSessions, progress } = useApp();
+  const { gap, movements, recentSessions, progress, fitnessLevel } = useApp();
+  const level = session?.level ?? fitnessLevel ?? null;
 
   const selectedEquip = useMemo(() => new Set(selectedCategories || []), [selectedCategories]);
 
@@ -48,8 +49,9 @@ export default function SuggestionScreen() {
         focusGroups: session?.focusGroups ?? null,
         roll: session?.seed ?? 0, // variety: same-focus days pick different movements
         phaseType: session?.phaseType ?? 'build',
+        level,
       }),
-    [format, gap, movements, selectedEquip, session, progress]
+    [format, gap, movements, selectedEquip, session, progress, level]
   );
 
   // Swaps are local to this preview: the user's edited list, reset whenever the
@@ -69,6 +71,7 @@ export default function SuggestionScreen() {
       progress,
       format,
       phaseType: session?.phaseType ?? 'build',
+      level,
     });
     if (!next) {
       setNoAlt(exercises[index].movement.id);

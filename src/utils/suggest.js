@@ -25,6 +25,12 @@ function stationTarget(movement, intensity = 1, progress = null, cap = null) {
   return { unit, target: Math.max(1, Math.min(target, maxTargetFor(movement, unit, cap))) };
 }
 
+// "Just starting" users never get high-skill moves (pull-ups, pistols, handstand
+// push-ups, double unders…), in generated sessions or swaps.
+function skillOk(movement, level) {
+  return !(level === 'new' && movement.complexity === 'high');
+}
+
 // Can at least one rep (or a 10 s hold) of this move fit the slot?
 function fitsCap(movement, cap) {
   if (cap == null) return true;
@@ -57,6 +63,7 @@ function pickExercises({
   focusGroups = null,
   mobilityCount = 0,
   cap = null,
+  level = null,
 }) {
   const used = new Set();
   const usedPatterns = new Set();
@@ -76,7 +83,8 @@ function pickExercises({
     !mv.complexOnly &&
     !!mv.mobility === wantMobility &&
     matchesEquipment(mv.category, selectedEquip) &&
-    fitsCap(mv, cap);
+    fitsCap(mv, cap) &&
+    skillOk(mv, level);
 
   // One pass over the target groups picking either mobility or strength movements.
   // `wantMobility` keeps mobility drills OUT of hard formats and reserves them for
@@ -123,7 +131,7 @@ function pickExercises({
 // Swap repeatedly walks the options and eventually comes back round. Never
 // duplicates another move already in the session. Returns the new exercises
 // array, or null when there is no alternative.
-function swapExercise({ exercises, index, movements, selectedEquip, intensity = 1, progress = null, format = null, phaseType = 'build' }) {
+function swapExercise({ exercises, index, movements, selectedEquip, intensity = 1, progress = null, format = null, phaseType = 'build', level = null }) {
   const cap = workCapSeconds(format, phaseType);
   const current = exercises[index];
   if (!current) return null;
@@ -139,6 +147,7 @@ function swapExercise({ exercises, index, movements, selectedEquip, intensity = 
         !!mv.mobility === wantMobility &&
         matchesEquipment(mv.category, selectedEquip) &&
         fitsCap(mv, cap) &&
+        (skillOk(mv, level) || mv.id === current.movement.id) &&
         mv.muscles.some((mm) => mm.name === group && mm.emphasis === 'primary') &&
         (mv.id === current.movement.id || !others.has(mv.id))
     )
@@ -155,12 +164,13 @@ function swapExercise({ exercises, index, movements, selectedEquip, intensity = 
 
 // Build today's workout for an app-chosen format. Returns { format, exercises }.
 // `phaseType` ('build' | 'peak' | 'deload') sets the EMOM work cap for the week.
-function buildWorkout({ format, gap, movements, selectedEquip, roll = 0, intensity = 1, progress = null, focusGroups = null, phaseType = 'build' }) {
+// `level` is the onboarding fitness level ('new' | 'returning' | 'strong').
+function buildWorkout({ format, gap, movements, selectedEquip, roll = 0, intensity = 1, progress = null, focusGroups = null, phaseType = 'build', level = null }) {
   const count = exerciseCount(format);
   const cap = workCapSeconds(format, phaseType);
   // Quality days blend in ~2 mobility drills; every other format stays strength-only.
   const mobilityCount = format === 'quality' ? Math.min(2, count) : 0;
-  const exercises = pickExercises({ gap, movements, selectedEquip, count, roll, intensity, progress, focusGroups, mobilityCount, cap });
+  const exercises = pickExercises({ gap, movements, selectedEquip, count, roll, intensity, progress, focusGroups, mobilityCount, cap, level });
   return { format, exercises };
 }
 
@@ -170,4 +180,5 @@ module.exports = {
   pickExercises,
   buildWorkout,
   swapExercise,
+  skillOk,
 };
