@@ -91,8 +91,9 @@ function ReadyView({ timeline, onPlay, onClose }) {
             <Text key={x.movement.id} style={styles.roundRow}>
               {i + 1}. {x.movement.name}{'  '}
               <Text style={[styles.roundTarget, { color: tone.main }]}>
-                {x.unit === 'sec' ? `${x.target}s` : `× ${x.target}`}
-                {x.movement.unilateral ? '/side' : ''}
+                {timeline.format === 'tabata'
+                  ? '20s max'
+                  : `${x.unit === 'sec' ? `${x.target}s` : `× ${x.target}`}${x.movement.unilateral ? '/side' : ''}`}
               </Text>
             </Text>
           ))}
@@ -261,6 +262,12 @@ function WalkRun({ timeline, onFinish, onClose }) {
   const [idx, setIdx] = useState(0);
   const [left, setLeft] = useState(segments[0]?.seconds ?? 0);
   const [reps, setReps] = useState(segments[0]?.targetReps ?? 0);
+  // Tabata block logging is optional: only a number the user actually dialled is saved.
+  const touchedRef = useRef(false);
+  const dialChange = (v) => {
+    touchedRef.current = true;
+    setReps(v);
+  };
   const [paused, setPaused] = useState(false);
   const repsRef = useRef(reps);
   repsRef.current = reps;
@@ -284,9 +291,10 @@ function WalkRun({ timeline, onFinish, onClose }) {
   };
 
   const seg = segments[idx];
-  // Dial appears wherever a segment carries a rep target: EMOM work minutes, and
-  // TABATA rests (log the round you just did).
-  const showDial = seg && seg.targetReps != null;
+  // Dial appears on EMOM work minutes (rep target) and, optionally, after each
+  // TABATA block (no target — log about how many reps per round, or skip it).
+  const logging = !!seg?.logExercise;
+  const showDial = seg && (seg.targetReps != null || logging);
 
   useEffect(() => {
     if (!seg) {
@@ -301,6 +309,8 @@ function WalkRun({ timeline, onFinish, onClose }) {
     skippedRef.current = false;
     setSkipped(false);
     if (seg.targetReps != null) setReps(seg.targetReps);
+    else if (seg.logExercise) setReps(0);
+    touchedRef.current = false;
     Haptics.impactAsync(
       seg.phase === 'work' ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Light
     ).catch(() => {});
@@ -314,10 +324,18 @@ function WalkRun({ timeline, onFinish, onClose }) {
       if (next <= 0) {
         clearInterval(id);
         beepEnd();
-        // Log reps for segments that carry a target (EMOM work; TABATA block-rest).
+        // EMOM: log the minute (unless skipped). TABATA: log the block only if the
+        // user dialled a number — untouched defaults never reach progression.
         if (seg.exercise?.movement && seg.targetReps != null && !skippedRef.current) {
           rowsRef.current.push({
             movementId: seg.exercise.movement.id,
+            setNumber: rowsRef.current.length + 1,
+            reps: repsRef.current,
+            seconds: null,
+          });
+        } else if (seg.logExercise?.movement && touchedRef.current && repsRef.current > 0) {
+          rowsRef.current.push({
+            movementId: seg.logExercise.movement.id,
             setNumber: rowsRef.current.length + 1,
             reps: repsRef.current,
             seconds: null,
@@ -393,9 +411,11 @@ function WalkRun({ timeline, onFinish, onClose }) {
         {showDial && !resting ? (
           <View style={styles.dialWrap}>
             <Text style={styles.targetHint}>
-              {seg.phase === 'rest' ? `${exName} — reps that round` : `target ${seg.targetReps} — dial what you did`}
+              {logging
+                ? `Optional: ${seg.logExercise.movement.name} — about how many reps per round?`
+                : `target ${seg.targetReps} — dial what you did`}
             </Text>
-            <DialLogger value={reps} onChange={setReps} onLog={() => {}} min={0} max={40} unit="reps" />
+            <DialLogger value={reps} onChange={dialChange} onLog={() => {}} min={0} max={40} unit="reps" />
           </View>
         ) : null}
       </View>

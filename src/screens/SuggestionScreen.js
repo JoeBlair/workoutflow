@@ -117,9 +117,15 @@ export default function SuggestionScreen() {
                         <Text style={[styles.demoHint, { color: tone.main }]}>  ⓘ</Text>
                       </Text>
                       <Text style={[styles.sets, { color: tone.main }]}>
-                        {adj ? `${adj} ` : ''}
-                        {x.unit === 'sec' ? `${x.target}s` : `× ${x.target}`}
-                        {x.movement.unilateral ? '/side' : ''}
+                        {format === 'tabata' ? (
+                          '20s max'
+                        ) : (
+                          <>
+                            {adj ? `${adj} ` : ''}
+                            {x.unit === 'sec' ? `${x.target}s` : `× ${x.target}`}
+                            {x.movement.unilateral ? '/side' : ''}
+                          </>
+                        )}
                       </Text>
                     </Pressable>
                     <Pressable
