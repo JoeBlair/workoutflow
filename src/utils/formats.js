@@ -13,6 +13,7 @@ const TAB_WORK = 20;
 const TAB_REST = 10;
 const TAB_ROUNDS = 8;
 const TAB_BLOCK_REST = 60;
+const TAB_FINAL_LOG = 20; // short beat after the last block to (optionally) log it
 
 // A segment the execution screen walks: { phase, seconds, exercise?, targetReps?, label, ... }
 // phase ∈ 'work' | 'rest' | 'block-rest'.
@@ -51,12 +52,15 @@ function buildEmom(exercises) {
   };
 }
 
+// Tabata has NO rep targets: 20 s all-out is the prescription. After each block
+// you can optionally log one number (about how many reps per round); untouched
+// values are never logged, so they can't skew progression.
 function buildTabata(exercises) {
   const blocks = Math.min(4, Math.max(1, exercises.length));
   const segments = [];
   for (let b = 0; b < blocks; b++) {
     const ex = exercises[b % exercises.length];
-    const reps = ex?.unit === 'sec' ? null : ex?.target ?? null;
+    const loggable = ex?.unit !== 'sec'; // holds have nothing to count
     for (let r = 0; r < TAB_ROUNDS; r++) {
       // work: just move + watch the clock (no dial)
       segments.push({
@@ -68,30 +72,30 @@ function buildTabata(exercises) {
         round: r + 1,
         rounds: TAB_ROUNDS,
       });
-      // the 10s rest is where you log the round you just did (carries reps target)
+      // 10 s rest: just breathe (no dial, no target)
       segments.push({
         phase: 'rest',
         seconds: TAB_REST,
         exercise: ex,
-        targetReps: reps,
         label: 'Rest',
         blockIndex: b,
         round: r + 1,
         rounds: TAB_ROUNDS,
       });
     }
-    // 60s break between blocks (not after the last) — pure rest, previews next block
-    if (b < blocks - 1) {
-      segments.push({
-        phase: 'block-rest',
-        seconds: TAB_BLOCK_REST,
-        exercise: exercises[(b + 1) % exercises.length],
-        label: 'Block rest',
-        blockIndex: b,
-        round: TAB_ROUNDS,
-        rounds: TAB_ROUNDS,
-      });
-    }
+    // 60 s between blocks (previews the next block), or a short beat after the
+    // last one — either way the place to optionally log the block just done.
+    const last = b === blocks - 1;
+    segments.push({
+      phase: last ? 'block-log' : 'block-rest',
+      seconds: last ? TAB_FINAL_LOG : TAB_BLOCK_REST,
+      exercise: last ? ex : exercises[(b + 1) % exercises.length],
+      logExercise: loggable ? ex : null,
+      label: last ? 'Log that block' : 'Block rest',
+      blockIndex: b,
+      round: TAB_ROUNDS,
+      rounds: TAB_ROUNDS,
+    });
   }
   const totalSeconds = segments.reduce((s, seg) => s + seg.seconds, 0);
   return { format: 'tabata', roundCounted: false, totalSeconds, exercises, segments, blocks };
@@ -155,6 +159,35 @@ function formatLabel(format) {
   return FORMAT_LABELS[format] || String(format).toUpperCase();
 }
 
+// ── Dose: how much work one slot may ask for ──
+// EMOM work must leave rest inside the minute. Easier (deload) weeks get a lower
+// cap, so they really are easier — a flat cap would give the same reps every week.
+const EMOM_WORK_CAP = { build: 40, peak: 40, deload: 30 };
+
+// Max seconds of work per slot for this format/week, or null when uncapped.
+function workCapSeconds(format, phaseType = 'build') {
+  if (format === 'emom') return EMOM_WORK_CAP[phaseType] ?? EMOM_WORK_CAP.build;
+  return null;
+}
+
+// Fallback for movements without a measured pace.
+const DEFAULT_SECONDS_PER_REP = 2.5;
+const sidesOf = (movement) => (movement && movement.unilateral ? 2 : 1);
+
+// Seconds of work a prescription takes, counting both sides of unilateral moves.
+function slotSeconds(movement, unit, target) {
+  if (unit === 'sec') return target * sidesOf(movement);
+  return target * (movement.secondsPerRep || DEFAULT_SECONDS_PER_REP) * sidesOf(movement);
+}
+
+// Largest target (reps, or seconds per side for holds) that fits in `cap` seconds.
+// 0 means not even one rep fits — the move can't be used in that slot.
+function maxTargetFor(movement, unit, cap) {
+  if (cap == null) return Infinity;
+  if (unit === 'sec') return Math.floor(cap / sidesOf(movement));
+  return Math.floor(cap / ((movement.secondsPerRep || DEFAULT_SECONDS_PER_REP) * sidesOf(movement)));
+}
+
 // How many exercises a format wants (≤5, simple).
 function exerciseCount(format) {
   if (format === 'amrap') return 4; // a round of 4
@@ -174,5 +207,9 @@ module.exports = {
   emomMinuteMoves,
   formatLabel,
   FORMAT_LABELS,
+  EMOM_WORK_CAP,
+  workCapSeconds,
+  slotSeconds,
+  maxTargetFor,
   FORMATS,
 };

@@ -70,6 +70,7 @@ export default function WorkoutRunScreen() {
   const [minute, setMinute] = useState(1); // EMOM: current minute
   const [secLeft, setSecLeft] = useState(60); // EMOM: seconds left this minute
   const [countLeft, setCountLeft] = useState(LEAD_IN); // get-ready countdown
+  const [skippedMinute, setSkippedMinute] = useState(null); // EMOM: minute the user chose to rest
   const pausedRef = useRef(false);
   const secRef = useRef(60);
   const minRef = useRef(1);
@@ -220,21 +221,36 @@ export default function WorkoutRunScreen() {
 
   if (phase === 'run' && isEmom) {
     const moves = emomMinuteMoves(workout, minute);
+    const resting = skippedMinute === minute;
+    const toggleSkip = () => {
+      setSkippedMinute(resting ? null : minute);
+      Haptics.selectionAsync().catch(() => {});
+    };
     return (
       <SafeAreaView style={styles.safe}>
         <TopBar label={workout.name} onClose={close} />
         <View style={styles.hero}>
-          {paused && <Sprout mode="pause" size={100} />}
-          <Eyebrow color={colors.sage}>MINUTE {minute} / {emomTotal}</Eyebrow>
+          {paused ? <Sprout mode="pause" size={100} /> : resting ? <Sprout mode="hydrate" size={100} /> : null}
+          <Eyebrow color={resting ? colors.muted : colors.sage}>
+            MINUTE {minute} / {emomTotal}
+            {resting ? ' · SKIPPED' : ''}
+          </Eyebrow>
           <Text style={[styles.clock, secLeft <= 3 && { color: colors.sage }]}>{mmss(Math.max(0, secLeft))}</Text>
-          <View style={styles.emomMoves}>
-            {moves.map((m, i) => (
-              <Text key={i} style={styles.emomMove}>
-                {m.reps != null ? `${m.reps}  ` : ''}
-                {m.name}
-              </Text>
-            ))}
-          </View>
+          {resting ? (
+            <Text style={styles.cue}>Rest until the next minute starts.</Text>
+          ) : (
+            <View style={styles.emomMoves}>
+              {moves.map((m, i) => (
+                <Text key={i} style={styles.emomMove}>
+                  {m.reps != null ? `${m.reps}  ` : ''}
+                  {m.name}
+                </Text>
+              ))}
+            </View>
+          )}
+          <Pressable onPress={toggleSkip} hitSlop={8} style={{ marginTop: 14 }}>
+            <Text style={styles.skipText}>{resting ? 'I did it anyway' : 'Skip this minute'}</Text>
+          </Pressable>
         </View>
         <View style={styles.bottom}>
           <Pressable onPress={togglePause} style={styles.pauseBtn}>
@@ -356,4 +372,5 @@ const styles = StyleSheet.create({
   pauseText: { fontSize: 14, color: colors.charcoal, fontWeight: fonts.weightBold },
   primaryBtn: { alignSelf: 'stretch', backgroundColor: colors.sage, borderRadius: 18, paddingVertical: 18, alignItems: 'center' },
   primaryText: { color: colors.white, fontSize: 15, fontWeight: fonts.weightBold, letterSpacing: 2 },
+  skipText: { fontSize: 14, color: colors.muted, fontWeight: fonts.weightBold, textDecorationLine: 'underline' },
 });

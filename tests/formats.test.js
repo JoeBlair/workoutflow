@@ -26,26 +26,33 @@ test('EMOM: 20 one-minute work intervals = 1200s, each with a station + target',
   assert.equal(t.segments[4].exercise.movement.name, 'Squat'); // wraps every 4
 });
 
-test('TABATA: 4 blocks of 8×(20/10) + 60s between blocks; rests carry reps for logging', () => {
+test('TABATA: 4 blocks of 8×(20/10), a 60s rest between blocks and a 20s log beat at the end', () => {
   const t = buildTimeline('tabata', ex);
   assert.equal(t.blocks, 4);
-  // 4 blocks × 16 (8 work + 8 rest) + 3 block-rests = 67
-  assert.equal(t.segments.length, 4 * 16 + 3);
-  assert.equal(t.totalSeconds, 4 * 240 + 3 * 60); // 960 + 180 = 1140
+  // 4 blocks × 16 (8 work + 8 rest) + 3 block-rests + 1 final log beat = 68
+  assert.equal(t.segments.length, 4 * 16 + 4);
+  assert.equal(t.totalSeconds, 4 * 240 + 3 * 60 + 20);
   const work = t.segments.filter((s) => s.phase === 'work');
   assert.equal(work.length, 32);
-  assert.ok(work.every((s) => s.seconds === 20 && !s.targetReps)); // no dial during work
+  assert.ok(work.every((s) => s.seconds === 20));
   const rests = t.segments.filter((s) => s.phase === 'rest');
   assert.equal(rests.length, 32);
   assert.ok(rests.every((s) => s.exercise)); // exercise always shown in rest
-  // rep-based blocks (Squat/Push-Up/Swing) log reps; the time-based block (Plank) doesn't
-  assert.equal(rests.filter((s) => typeof s.targetReps === 'number').length, 24);
 });
 
-test('TABATA single exercise = one block, no block-rest', () => {
+test('TABATA has no rep targets anywhere; each rep block offers one optional log', () => {
+  const t = buildTimeline('tabata', ex);
+  assert.ok(t.segments.every((s) => s.targetReps == null));
+  const logs = t.segments.filter((s) => s.logExercise);
+  // Squat, Push-Up, Swing are loggable; the Plank (timed) block isn't.
+  assert.deepStrictEqual(logs.map((s) => s.logExercise.movement.name), ['Squat', 'Push-Up', 'Swing']);
+  assert.equal(t.segments[t.segments.length - 1].phase, 'block-log');
+});
+
+test('TABATA single exercise = one block plus its log beat', () => {
   const t = buildTimeline('tabata', [ex[0]]);
   assert.equal(t.blocks, 1);
-  assert.equal(t.totalSeconds, 240);
+  assert.equal(t.totalSeconds, 240 + 20);
 });
 
 test('QUALITY: round-counted 20-min block (AMRAP-shaped, own format tag)', () => {

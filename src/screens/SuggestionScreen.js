@@ -1,10 +1,11 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
+import * as Haptics from 'expo-haptics';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useRoute } from '@react-navigation/native';
 
 import { useApp } from '../context/AppContext';
-import { buildWorkout } from '../utils/suggest';
+import { buildWorkout, swapExercise } from '../utils/suggest';
 import { pickFormat, formatLabel } from '../utils/formats';
 import { Masthead, Eyebrow, Card, Button, Rule } from '../components/ui';
 import { colors, fonts, sessionColor } from '../theme/colors';
@@ -24,7 +25,8 @@ export default function SuggestionScreen() {
   const navigation = useNavigation();
   const route = useRoute();
   const { equipmentIds, selectedCategories, modes, session } = route.params || {};
-  const { gap, movements, recentSessions, progress } = useApp();
+  const { gap, movements, recentSessions, progress, fitnessLevel } = useApp();
+  const level = session?.level ?? fitnessLevel ?? null;
 
   const selectedEquip = useMemo(() => new Set(selectedCategories || []), [selectedCategories]);
 
@@ -46,12 +48,43 @@ export default function SuggestionScreen() {
         progress,
         focusGroups: session?.focusGroups ?? null,
         roll: session?.seed ?? 0, // variety: same-focus days pick different movements
+        phaseType: session?.phaseType ?? 'build',
+        level,
       }),
-    [format, gap, movements, selectedEquip, session, progress]
+    [format, gap, movements, selectedEquip, session, progress, level]
   );
 
+  // Swaps are local to this preview: the user's edited list, reset whenever the
+  // generated workout itself changes.
+  const [edited, setEdited] = useState(null);
+  const [noAlt, setNoAlt] = useState(null); // movement id with no alternative (brief hint)
+  useEffect(() => setEdited(null), [workout]);
+  const exercises = edited || workout.exercises;
+
+  const swap = (index) => {
+    const next = swapExercise({
+      exercises,
+      index,
+      movements,
+      selectedEquip,
+      intensity: session?.intensity ?? 1,
+      progress,
+      format,
+      phaseType: session?.phaseType ?? 'build',
+      level,
+    });
+    if (!next) {
+      setNoAlt(exercises[index].movement.id);
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+      return;
+    }
+    setNoAlt(null);
+    Haptics.selectionAsync().catch(() => {});
+    setEdited(next);
+  };
+
   const tone = sessionColor(format);
-  const canStart = workout.exercises.length > 0;
+  const canStart = exercises.length > 0;
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -66,7 +99,7 @@ export default function SuggestionScreen() {
 
         <Card style={{ marginTop: 18 }}>
           {canStart ? (
-            workout.exercises.map((x, i) => {
+            exercises.map((x, i) => {
               // Show ↑/↓ when the progression engine has tuned this move from its
               // baseline — so you can see the app adapting to your effort.
               const learned = progress?.[x.movement.id];
@@ -74,23 +107,44 @@ export default function SuggestionScreen() {
                 ? (learned > x.movement.target ? '↑' : '↓')
                 : '';
               return (
-                <Pressable
-                  key={x.movement.id}
-                  style={styles.exRow}
-                  onPress={() =>
-                    navigation.navigate('Exercise', { movement: x.movement, target: x.target, unit: x.unit })
-                  }
-                >
-                  <Text style={styles.row}>
-                    {i + 1}. {x.movement.name}
-                    <Text style={[styles.demoHint, { color: tone.main }]}>  ⓘ</Text>
-                  </Text>
-                  <Text style={[styles.sets, { color: tone.main }]}>
-                    {adj ? `${adj} ` : ''}
-                    {x.unit === 'sec' ? `${x.target}s` : `× ${x.target}`}
-                    {x.movement.unilateral ? '/side' : ''}
-                  </Text>
-                </Pressable>
+                <View key={`${i}-${x.movement.id}`}>
+                  <View style={styles.exRow}>
+                    <Pressable
+                      style={styles.exMain}
+                      onPress={() =>
+                        navigation.navigate('Exercise', { movement: x.movement, target: x.target, unit: x.unit })
+                      }
+                    >
+                      <Text style={styles.row}>
+                        {i + 1}. {x.movement.name}
+                        <Text style={[styles.demoHint, { color: tone.main }]}>  ⓘ</Text>
+                      </Text>
+                      <Text style={[styles.sets, { color: tone.main }]}>
+                        {format === 'tabata' ? (
+                          '20s max'
+                        ) : (
+                          <>
+                            {adj ? `${adj} ` : ''}
+                            {x.unit === 'sec' ? `${x.target}s` : `× ${x.target}`}
+                            {x.movement.unilateral ? '/side' : ''}
+                          </>
+                        )}
+                      </Text>
+                    </Pressable>
+                    <Pressable
+                      onPress={() => swap(i)}
+                      hitSlop={10}
+                      style={styles.swapBtn}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Swap ${x.movement.name} for a different exercise`}
+                    >
+                      <Text style={styles.swapText}>⇄ Swap</Text>
+                    </Pressable>
+                  </View>
+                  {noAlt === x.movement.id && (
+                    <Text style={styles.noAlt}>No other option with your kit for this one.</Text>
+                  )}
+                </View>
               );
             })
           ) : (
@@ -99,7 +153,7 @@ export default function SuggestionScreen() {
           {canStart && (
             <>
               <Rule style={{ marginVertical: 12 }} />
-              <Text style={styles.muted}>Tap a move (ⓘ) to see how it’s done.</Text>
+              <Text style={styles.muted}>Tap a move (ⓘ) to see how it’s done, or Swap it for another.</Text>
             </>
           )}
         </Card>
@@ -112,7 +166,7 @@ export default function SuggestionScreen() {
           onPress={() =>
             navigation.navigate('Run', {
               format,
-              exercises: workout.exercises,
+              exercises,
               equipmentIds,
               modes,
               planSlot: session?.id ?? null,
@@ -130,7 +184,19 @@ const styles = StyleSheet.create({
   blurb: { fontSize: 15, color: colors.charcoal, marginTop: 8 },
   previewHint: { fontSize: 11, color: colors.muted, marginTop: 4, fontStyle: 'italic' },
   muted: { fontSize: 13, color: colors.muted },
-  exRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 7 },
+  exRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 7 },
+  exMain: { flex: 1, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  swapBtn: {
+    marginLeft: 12,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    borderRadius: 10,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.line,
+    backgroundColor: colors.bg,
+  },
+  swapText: { fontSize: 12.5, fontWeight: fonts.weightBold, color: colors.charcoal },
+  noAlt: { fontSize: 12.5, color: colors.muted, marginTop: -2, marginBottom: 6, marginLeft: 18 },
   row: { fontSize: 16, color: colors.ink, flexShrink: 1, paddingRight: 10 },
   demoHint: { color: colors.accent, fontSize: 14 },
   sets: { fontSize: 15, fontWeight: fonts.weightBold, color: colors.accent },

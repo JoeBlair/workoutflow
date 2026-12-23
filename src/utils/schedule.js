@@ -56,12 +56,15 @@ const levelScalar = (level) => LEVEL_SCALAR[level] ?? 1.0;
 // Returning = the validated −25% default.
 const DELOAD_BY_LEVEL = { new: 0.8, returning: 0.75, strong: 0.65 };
 
-// ── Periodisation: 4-week mesocycles. Weeks 1-3 build (ramping), week 4 deloads.
-// intensity scales workout rep targets; it rises across the block, with a clear
-// easy week every 4th week (depth set by the user's level).
+// ── Periodisation: an 8-week block of two 4-week mesocycles. Weeks 1-3 build
+// (ramping), week 4 deloads; the second mesocycle sits a notch higher. The block
+// then RESETS — week 9 is as hard as week 1 — so difficulty can't climb forever
+// (it used to keep rising with every calendar month, trained or not). Real
+// progress carries over through the per-movement progression targets instead.
 function weekPhase(weekIndex, level = 'returning') {
-  const wim = weekIndex % 4; // 0,1,2 build; 3 deload
-  const meso = Math.floor(weekIndex / 4);
+  const blockWeek = ((weekIndex % BLOCK_WEEKS) + BLOCK_WEEKS) % BLOCK_WEEKS;
+  const wim = blockWeek % 4; // 0,1,2 build; 3 deload
+  const meso = Math.floor(blockWeek / 4); // 0 or 1 within the block
   const type = wim === 3 ? 'deload' : wim === 2 ? 'peak' : 'build';
   const deloadBase = DELOAD_BY_LEVEL[level] ?? 0.75;
   const base = wim === 3 ? deloadBase : [0.9, 1.0, 1.1][wim];
@@ -110,6 +113,8 @@ function weekSessions(days, weekIndex, level = 'returning') {
       focus,
       focusGroups: FOCUS_GROUPS[focus] || null,
       seed: variant + weekIndex,
+      phaseType: ph.type, // build | peak | deload — sets the EMOM work cap
+      level,
       intensity: Math.round(ph.intensity * scalar * 100) / 100, // periodisation × level
       label: `${formatLabel(format)} · ${focus}`,
     };

@@ -127,3 +127,16 @@ test('LEVELS expose three ascending options with scalars', () => {
   assert.deepEqual(LEVELS.map((l) => l.key), ['new', 'returning', 'strong']);
   assert.ok(LEVELS[0].scalar < LEVELS[2].scalar);
 });
+
+test('difficulty resets at the start of every 8-week block', () => {
+  for (const level of ['new', 'returning', 'strong']) {
+    for (let w = 0; w < 8; w++) {
+      assert.equal(weekPhase(w + 8, level).intensity, weekPhase(w, level).intensity, `${level} week ${w + 9}`);
+      assert.equal(weekPhase(w + 16, level).intensity, weekPhase(w, level).intensity);
+      assert.equal(weekPhase(w + 8, level).type, weekPhase(w, level).type);
+    }
+  }
+  // Half a year in, it's no harder than the hardest week of the first block.
+  const maxFirstBlock = Math.max(...[0, 1, 2, 3, 4, 5, 6, 7].map((w) => weekPhase(w).intensity));
+  assert.ok(weekPhase(25).intensity <= maxFirstBlock);
+});

@@ -91,6 +91,10 @@ export default function OnboardingScreen() {
             <View style={{ marginTop: 24 }}>
               <DaysPicker value={pickDays} onChange={setPickDays} />
             </View>
+            <Text style={styles.safety}>
+              Stop if something hurts. If you have an injury or a health condition, or you&apos;re
+              not sure, check with a doctor before you start.
+            </Text>
           </>
         )}
 
@@ -169,6 +173,7 @@ const styles = StyleSheet.create({
   back: { fontSize: 14, color: colors.muted, fontWeight: fonts.weightMed },
   scroll: { padding: 22, paddingTop: 14, paddingBottom: 20 },
   logo: { alignSelf: 'center', marginBottom: 8 },
+  safety: { fontSize: 12.5, color: colors.muted, lineHeight: 18, marginTop: 22 },
   title: { marginTop: 6 },
   sub: { fontSize: 14, color: colors.muted, marginTop: 10, lineHeight: 20 },
   list: { marginTop: 22, gap: 12 },
