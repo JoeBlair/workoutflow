@@ -34,6 +34,13 @@ export default function AboutScreen() {
 
         <Rule style={{ marginVertical: 24 }} />
 
+        <Text style={styles.section}>STAY SAFE</Text>
+        <Text style={styles.body}>
+          Beansprout is general fitness guidance, not medical advice. Stop if something hurts.
+          If you have an injury or a health condition, are pregnant, or aren&apos;t sure an
+          exercise is right for you, check with a doctor or physio first.
+        </Text>
+
         <Text style={styles.section}>YOUR PRIVACY</Text>
         <Text style={styles.body}>
           Everything stays on this device. No account, no sign-up, no tracking, and nothing
