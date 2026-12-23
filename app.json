@@ -53,7 +53,8 @@
           "savePhotosPermission": "Beansprout saves your progress photos to your camera roll.",
           "isAccessMediaLocationEnabled": false
         }
-      ]
+      ],
+      "expo-font"
     ],
     "extra": {
       "eas": {
